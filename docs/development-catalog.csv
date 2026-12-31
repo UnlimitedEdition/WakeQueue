@@ -19,7 +19,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 18,Responsive coverage,E,W3,91;92;94,,partial
 19,Visual regressions,E,W3,91;92;94,,planned
 20,Accessibility checks,E,W3,91;92;94,,planned
-21,Console and link checks,E,W3,91;92;94,,planned
+21,Console and link checks,E,W3,91;92;94,,partial
 22,Technical SEO and structured data,E,W3,91;92;94,,partial
 23,Translation consistency,E,W3,91;92;94,,partial
 24,End-to-end user workflows,E,W2,81;84;85;87;89;106;105;107,91;94,planned
@@ -63,7 +63,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 62,Mail delivery,C,W3,91;92;94,105,planned
 63,Registration and onboarding,C,W3,91;92;94,,planned
 64,Tenant plans and quotas,C,W3,91;92;94,3;11;12,planned
-65,Schema documentation drift,B,W3,91;92;94,,planned
+65,Schema documentation drift,B,W3,91;92;94,,partial
 66,Data purpose inventory,B,W3,91;92;94,,planned
 67,Data export,B,W3,91;92;94,,planned
 68,Retention and erasure,B,W3,91;92;94,,planned
@@ -107,7 +107,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 106,Adapter contract and conformance,A,W1,79,84,partial
 107,Public evidence privacy,D,W1,79,84,partial
 108,Portable project exchange,A,W4,91;92;94,85;107,planned
-109,Aggregate budget,A,W4,91;92;94,84,planned
+109,Aggregate budget,A,W4,91;92;94,84,partial
 110,Cost of waiting,A,W4,91;92;94,35;87;109,planned
 111,Failure minimization,A,W4,91;92;94,83;109,planned
 112,Property and metamorphic checks,A,W4,91;92;94,84;111,planned

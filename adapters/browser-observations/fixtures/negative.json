@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "expected": [
+    {
+      "route_id": "private-route-list",
+      "state_id": "ready",
+      "occurrence": 1,
+      "required": true,
+      "policy": {
+        "console_errors": [],
+        "page_errors": [],
+        "http_requests": {
+          "default_response": "success_or_redirect",
+          "targets": []
+        },
+        "links": {
+          "default_response": "success_only",
+          "targets": []
+        }
+      }
+    },
+    {
+      "route_id": "private-route-restricted",
+      "state_id": "role-test",
+      "occurrence": 1,
+      "required": false,
+      "policy": {
+        "console_errors": [],
+        "page_errors": null,
+        "http_requests": {
+          "default_response": "success_or_redirect",
+          "targets": []
+        },
+        "links": {
+          "default_response": null,
+          "targets": [
+            {
+              "target_id": "listed",
+              "allowed_statuses": [
+                200
+              ],
+              "allow_network_error": false
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "route_id": "private-route-list",
+      "state_id": "ready",
+      "occurrence": 1,
+      "capture": "recorded",
+      "categories": {
+        "console_errors": {
+          "completeness": "complete",
+          "events": [
+            {
+              "event_id": "unexpected-console",
+              "message": "PRIVATE-CONSOLE-MESSAGE-X"
+            }
+          ]
+        },
+        "page_errors": {
+          "completeness": "complete",
+          "events": [
+            {
+              "event_id": "unexpected-page",
+              "message": "PRIVATE-PAGE-MESSAGE-X"
+            }
+          ]
+        },
+        "http_requests": {
+          "completeness": "complete",
+          "events": [
+            {
+              "target_id": "api",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": 500
+            },
+            {
+              "target_id": "broken-resource",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "network_error",
+              "status_code": null
+            }
+          ]
+        },
+        "links": {
+          "completeness": "complete",
+          "events": [
+            {
+              "target_id": "missing-page",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": 404
+            }
+          ]
+        }
+      }
+    },
+    {
+      "route_id": "private-route-restricted",
+      "state_id": "role-test",
+      "occurrence": 1,
+      "capture": "recorded",
+      "categories": {
+        "console_errors": {
+          "completeness": "complete",
+          "events": []
+        },
+        "page_errors": {
+          "completeness": "unknown",
+          "events": []
+        },
+        "http_requests": {
+          "completeness": "complete",
+          "events": [
+            {
+              "target_id": "assets",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": 200
+            }
+          ]
+        },
+        "links": {
+          "completeness": "complete",
+          "events": [
+            {
+              "target_id": "listed",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": 503
+            },
+            {
+              "target_id": "unlisted",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": 404
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

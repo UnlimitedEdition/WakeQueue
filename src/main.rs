@@ -109,6 +109,11 @@ enum Commands {
         #[arg(long)]
         input: PathBuf,
     },
+    /// Replay declared budget reservations; never authorize or spend resources.
+    BudgetSimulation {
+        #[arg(long)]
+        input: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -302,6 +307,10 @@ fn execute(cli: Cli) -> Result<i32> {
         }
         Commands::DebtTriage { input } => {
             let summary = wakequeue::check_import::import_triage(&input)?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::BudgetSimulation { input } => {
+            let summary = wakequeue::check_import::import_budget(&input)?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {

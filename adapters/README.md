@@ -25,6 +25,8 @@ laboratory remain separate work.
 | [doc-links](doc-links/README.md) | relative Markdown links within a declared tree | no target filesystem reads, URLs, snippet execution or full Markdown grammar |
 | [license-inventory](license-inventory/README.md) | declared component/notice consistency | no SPDX validation or legal/redistribution approval |
 | [responsive](responsive/README.md) | declared viewport/overflow/touch/sticky measurements | no actual browser or every-width coverage claim |
+| [schema-drift](schema-drift/README.md) | normalized declared schema/documentation comparison | no database queries, live metadata or verified schema |
+| [browser-observations](browser-observations/README.md) | explicitly declared console, page, HTTP and link observations | no browser execution, navigation or actual route observation |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

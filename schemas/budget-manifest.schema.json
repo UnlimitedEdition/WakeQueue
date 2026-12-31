@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "budget-manifest.schema.json",
+  "title": "WakeQueue v1 declared budget reservation simulation",
+  "description": "Pure offline replay of supplied reservation, settlement and explicit zero-consumption release declarations. This schema is not a cost enforcement or authorization protocol. The parser additionally checks original JSON byte size, strict integer literal syntax, duplicate members, unique event IDs, and safe identifier byte length. Transition and budget outcomes are evaluated separately.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "total_cap", "per_attempt_cap", "events"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "total_cap": {"$ref": "#/$defs/resources"},
+    "per_attempt_cap": {"$ref": "#/$defs/resources"},
+    "events": {
+      "type": "array",
+      "maxItems": 1000,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/event"}
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "pattern": "^(?!.*\\.\\.)[a-z0-9](?:[a-z0-9._-]{0,78}[a-z0-9_-])?$(?![\\s\\S])"
+    },
+    "quantity": {"type": "integer", "minimum": 0, "maximum": 1000000000000},
+    "nullable_quantity": {"anyOf": [{"$ref": "#/$defs/quantity"}, {"type": "null"}]},
+    "resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "usd_micros", "runtime_ms"],
+      "properties": {
+        "tokens": {"$ref": "#/$defs/quantity"},
+        "usd_micros": {"$ref": "#/$defs/quantity"},
+        "runtime_ms": {"$ref": "#/$defs/quantity"}
+      }
+    },
+    "declared_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "usd_micros", "runtime_ms"],
+      "properties": {
+        "tokens": {"$ref": "#/$defs/nullable_quantity"},
+        "usd_micros": {"$ref": "#/$defs/nullable_quantity"},
+        "runtime_ms": {"$ref": "#/$defs/nullable_quantity"}
+      }
+    },
+    "zero_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tokens", "usd_micros", "runtime_ms"],
+      "properties": {
+        "tokens": {"type": "integer", "const": 0},
+        "usd_micros": {"type": "integer", "const": 0},
+        "runtime_ms": {"type": "integer", "const": 0}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "attempt_id", "kind", "amount"],
+      "properties": {
+        "event_id": {"$ref": "#/$defs/id"},
+        "attempt_id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["reserve", "settle", "release"]},
+        "amount": {"$ref": "#/$defs/declared_usage"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"kind": {"const": "reserve"}}, "required": ["kind"]},
+          "then": {"properties": {"amount": {"$ref": "#/$defs/resources"}}}
+        },
+        {
+          "if": {"properties": {"kind": {"const": "release"}}, "required": ["kind"]},
+          "then": {"properties": {"amount": {"$ref": "#/$defs/zero_usage"}}}
+        }
+      ]
+    }
+  }
+}

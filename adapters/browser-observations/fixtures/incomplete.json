@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "expected": [
+    {
+      "route_id": "private-route-list",
+      "state_id": "ready",
+      "occurrence": 1,
+      "required": true,
+      "policy": {
+        "console_errors": null,
+        "page_errors": [],
+        "http_requests": {
+          "default_response": "success_or_redirect",
+          "targets": []
+        },
+        "links": {
+          "default_response": "success_only",
+          "targets": []
+        }
+      }
+    },
+    {
+      "route_id": "private-route-missing",
+      "state_id": "ready",
+      "occurrence": 1,
+      "required": true,
+      "policy": {
+        "console_errors": [],
+        "page_errors": [],
+        "http_requests": {
+          "default_response": "success_or_redirect",
+          "targets": []
+        },
+        "links": {
+          "default_response": "success_only",
+          "targets": []
+        }
+      }
+    },
+    {
+      "route_id": "private-route-blocked",
+      "state_id": "loading",
+      "occurrence": 1,
+      "required": true,
+      "policy": {
+        "console_errors": [],
+        "page_errors": [],
+        "http_requests": {
+          "default_response": "success_or_redirect",
+          "targets": []
+        },
+        "links": {
+          "default_response": "success_only",
+          "targets": []
+        }
+      }
+    },
+    {
+      "route_id": "private-route-not-run",
+      "state_id": "ready",
+      "occurrence": 1,
+      "required": false,
+      "policy": {
+        "console_errors": [],
+        "page_errors": [],
+        "http_requests": {
+          "default_response": "success_or_redirect",
+          "targets": []
+        },
+        "links": {
+          "default_response": "success_only",
+          "targets": []
+        }
+      }
+    }
+  ],
+  "observations": [
+    {
+      "route_id": "private-route-list",
+      "state_id": "ready",
+      "occurrence": 1,
+      "capture": "recorded",
+      "categories": {
+        "console_errors": {
+          "completeness": "unknown",
+          "events": null
+        },
+        "page_errors": {
+          "completeness": "complete",
+          "events": []
+        },
+        "http_requests": {
+          "completeness": "partial",
+          "events": [
+            {
+              "target_id": "interim",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": 103
+            },
+            {
+              "target_id": "status-missing",
+              "url": "https://fixture.invalid/private-marker",
+              "outcome": "response",
+              "status_code": null
+            },
+            {
+              "target_id": "unknown-outcome",
+              "url": null,
+              "outcome": "unknown",
+              "status_code": null
+            }
+          ]
+        },
+        "links": {
+          "completeness": "complete",
+          "events": []
+        }
+      }
+    },
+    {
+      "route_id": "private-route-blocked",
+      "state_id": "loading",
+      "occurrence": 1,
+      "capture": "blocked",
+      "categories": null
+    },
+    {
+      "route_id": "private-route-not-run",
+      "state_id": "ready",
+      "occurrence": 1,
+      "capture": "not_run",
+      "categories": null
+    }
+  ]
+}

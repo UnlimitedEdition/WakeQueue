@@ -118,7 +118,19 @@ Use [evidence-freshness](docs/evidence-freshness.md) for explicit declared
 artifact digests, not real Git or file provenance. See
 [alpha 4 evidence](docs/development-evidence-alpha4.md) and
 [alpha 5 evidence](docs/development-evidence-alpha5.md) and
-[alpha 6 evidence](docs/development-evidence-alpha6.md).
+[alpha 6 evidence](docs/development-evidence-alpha6.md) and
+[alpha 7 evidence](docs/development-evidence-alpha7.md).
+Replay declared reservations with [budget-simulation](docs/budget-simulation.md);
+this never authorizes actual spending or execution.
+
+```sh
+wakequeue budget-simulation --input examples/budget-manifest.json
+```
+
+Exit 0 means the local declaration was replayed, not that a budget was
+verified or a task is authorized. Invalid or unreadable input exits 1
+with a fixed error. The import uses the [bounded regular-file
+rules](docs/check-evidence.md); the global queue option has no effect.
 
 ## The boundary
 

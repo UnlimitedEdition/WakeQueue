@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "total_cap": {"tokens": 10000, "usd_micros": 1000000, "runtime_ms": 120000},
+  "per_attempt_cap": {"tokens": 5000, "usd_micros": 500000, "runtime_ms": 60000},
+  "events": [
+    {"event_id": "event-1", "attempt_id": "sample-a", "kind": "reserve", "amount": {"tokens": 4000, "usd_micros": 300000, "runtime_ms": 40000}},
+    {"event_id": "event-2", "attempt_id": "sample-b", "kind": "reserve", "amount": {"tokens": 5000, "usd_micros": 500000, "runtime_ms": 60000}},
+    {"event_id": "event-3", "attempt_id": "sample-a", "kind": "settle", "amount": {"tokens": 3500, "usd_micros": 280000, "runtime_ms": 30000}},
+    {"event_id": "event-4", "attempt_id": "sample-b", "kind": "release", "amount": {"tokens": 0, "usd_micros": 0, "runtime_ms": 0}}
+  ]
+}

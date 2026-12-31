@@ -1,0 +1,254 @@
+{
+  "documented": {
+    "scope_id": "demo-scope",
+    "table_coverage": "complete",
+    "tables": [
+      {
+        "column_coverage": "complete",
+        "columns": [
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "id",
+            "nullable": false,
+            "type_id": "type_bigint"
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "label",
+            "nullable": false,
+            "type_id": "type_text"
+          },
+          {
+            "default_kind": "fingerprint",
+            "default_sha256": "43d4900e088d0a73f51df2db54b224b46257f48a9a94f688c9b4a5f350bb92f0",
+            "id": "hours",
+            "nullable": false,
+            "type_id": "type_integer"
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "obsolete",
+            "nullable": false,
+            "type_id": "type_text"
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "maybe",
+            "nullable": false,
+            "type_id": "type_text"
+          },
+          {
+            "default_kind": "unknown",
+            "default_sha256": null,
+            "id": "unknown_default",
+            "nullable": false,
+            "type_id": "type_text"
+          }
+        ],
+        "constraint_coverage": "complete",
+        "constraints": [
+          {
+            "column_ids": [
+              "id"
+            ],
+            "definition_sha256": "5ae0c77aa467430be2fcf742b5dadf1f96f4312f83c2e26cf5c838136d0e5c98",
+            "id": "pk",
+            "kind": "primary_key"
+          },
+          {
+            "column_ids": [
+              "hours"
+            ],
+            "definition_sha256": "a67110b8be8009964268bf9c931082391ec3b86c185adbfb687a5d3a02b5c978",
+            "id": "old_check",
+            "kind": "check"
+          },
+          {
+            "column_ids": [
+              "id"
+            ],
+            "definition_sha256": "c5d67a8b69d19d75bce794b829f614b7be07591295c653ff6136a066d9d2deab",
+            "id": "ref",
+            "kind": "foreign_key"
+          },
+          {
+            "column_ids": null,
+            "definition_sha256": null,
+            "id": "mystery",
+            "kind": "unknown"
+          }
+        ],
+        "id": "asset"
+      },
+      {
+        "column_coverage": "complete",
+        "columns": [
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "id",
+            "nullable": false,
+            "type_id": "type_text"
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "not_observed",
+            "nullable": false,
+            "type_id": "type_text"
+          }
+        ],
+        "constraint_coverage": "complete",
+        "constraints": [
+          {
+            "column_ids": [
+              "id"
+            ],
+            "definition_sha256": "b86bd2fe1506de19ef98d752b119345fe1db041f48169a1f053838899d5944d6",
+            "id": "not_observed_check",
+            "kind": "check"
+          }
+        ],
+        "id": "partial"
+      },
+      {
+        "column_coverage": "complete",
+        "columns": [
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "id",
+            "nullable": false,
+            "type_id": "type_text"
+          }
+        ],
+        "constraint_coverage": "complete",
+        "constraints": [],
+        "id": "removed_table"
+      }
+    ]
+  },
+  "observed": {
+    "scope_id": "demo-scope",
+    "table_coverage": "complete",
+    "tables": [
+      {
+        "column_coverage": "complete",
+        "columns": [
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "id",
+            "nullable": false,
+            "type_id": "type_bigint"
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "label",
+            "nullable": true,
+            "type_id": "type_varchar"
+          },
+          {
+            "default_kind": "fingerprint",
+            "default_sha256": "3eadb75a1598cfdcef564d019cfe3aeb6e7b51a9731819638d54034d92ba1a14",
+            "id": "hours",
+            "nullable": false,
+            "type_id": "type_integer"
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "added",
+            "nullable": false,
+            "type_id": "type_text"
+          },
+          {
+            "default_kind": "unknown",
+            "default_sha256": null,
+            "id": "maybe",
+            "nullable": null,
+            "type_id": null
+          },
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "unknown_default",
+            "nullable": false,
+            "type_id": "type_text"
+          }
+        ],
+        "constraint_coverage": "complete",
+        "constraints": [
+          {
+            "column_ids": [
+              "id"
+            ],
+            "definition_sha256": "5ae0c77aa467430be2fcf742b5dadf1f96f4312f83c2e26cf5c838136d0e5c98",
+            "id": "pk",
+            "kind": "primary_key"
+          },
+          {
+            "column_ids": [
+              "hours"
+            ],
+            "definition_sha256": "cec4e0530dcd3d613bd7129cc03f1af3f1e419f330938444d0ff9db99f6073b0",
+            "id": "new_check",
+            "kind": "check"
+          },
+          {
+            "column_ids": [
+              "id"
+            ],
+            "definition_sha256": "b3ba4310ccb847c223b2d46d4d668e1e9f276b51e5951ebec455889c23af412b",
+            "id": "ref",
+            "kind": "foreign_key"
+          },
+          {
+            "column_ids": null,
+            "definition_sha256": null,
+            "id": "mystery",
+            "kind": "check"
+          }
+        ],
+        "id": "asset"
+      },
+      {
+        "column_coverage": "partial",
+        "columns": [
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "id",
+            "nullable": false,
+            "type_id": "type_text"
+          }
+        ],
+        "constraint_coverage": "unknown",
+        "constraints": [],
+        "id": "partial"
+      },
+      {
+        "column_coverage": "complete",
+        "columns": [
+          {
+            "default_kind": "none",
+            "default_sha256": null,
+            "id": "id",
+            "nullable": false,
+            "type_id": "type_text"
+          }
+        ],
+        "constraint_coverage": "complete",
+        "constraints": [],
+        "id": "added_table"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "source": "synthetic"
+}

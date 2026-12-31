@@ -1,4 +1,7 @@
 //! Import-only file boundary for check reports. No commands, network or queue writes.
+use crate::budget_simulation::{
+    evaluate_budget, parse_budget_manifest, BudgetSummary, MAX_BUDGET_BYTES,
+};
 use crate::check_comparison::{compare_declared, CheckComparison};
 use crate::checks::{evaluate_run, parse_run, CheckRun, CheckSummary};
 use crate::debt_triage::{evaluate_triage, parse_triage_manifest, TriageSummary, MAX_TRIAGE_BYTES};
@@ -59,6 +62,15 @@ pub fn import_triage(path: &Path) -> Result<TriageSummary> {
         evaluate_triage(&parse_triage_manifest(&bytes)?)
     };
     operation().map_err(|_| anyhow::anyhow!("invalid or unreadable triage manifest"))
+}
+
+/// Replay explicitly declared budget events, never authorize spending.
+pub fn import_budget(path: &Path) -> Result<BudgetSummary> {
+    let operation = || -> Result<BudgetSummary> {
+        let bytes = read_bounded(path, MAX_BUDGET_BYTES as u64)?;
+        evaluate_budget(&parse_budget_manifest(&bytes)?)
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable budget manifest"))
 }
 
 fn load(path: &Path) -> Result<CheckRun> {

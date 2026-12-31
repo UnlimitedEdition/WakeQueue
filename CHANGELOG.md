@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.7 — development preview
+
+- Compare normalized declared schema and documentation inventories.
+- Evaluate declared browser console, request and link observations, preserving unknowns.
+- Replay declared resource reservations and settlements, with unresolved holds and no real spending.
+
 ## 0.2.0-alpha.6 — development preview
 
 - Add declared technical debt triage for human review, never automatic scheduling.
