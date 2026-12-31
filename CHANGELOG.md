@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Optional task `paths` and `wake --repo` report committed changes since each task's base revision.
+
 ## 0.1.0 — 2026-12-31 (first public preview)
 
 - Rust CLI for local queues, versioned task inputs, attempt recording, and

@@ -97,6 +97,16 @@
     },
     "demo": {
       "type": "boolean"
+    },
+    "paths": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 2048
+      },
+      "maxItems": 64,
+      "description": "Optional repository-relative files or directories for wake --repo. Must be relative, without '..'; an empty or absent list is allowed."
     }
   },
   "required": [

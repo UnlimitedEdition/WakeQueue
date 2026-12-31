@@ -586,3 +586,194 @@ fn post_execution_receipt_failure_warns_before_retry() {
     );
     assert_eq!(fs::read(&queue).unwrap(), before);
 }
+
+fn git_in(dir: &Path, args: &[&str]) -> String {
+    let output = Command::new("git")
+        .arg("-C")
+        .arg(dir)
+        .args([
+            "-c",
+            "user.name=WakeQueue Test",
+            "-c",
+            "user.email=test@example.invalid",
+            "-c",
+            "commit.gpgsign=false",
+        ])
+        .args(args)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "git {args:?} failed: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8_lossy(&output.stdout).trim().to_string()
+}
+fn write_file(dir: &Path, name: &str, contents: &str) {
+    let path = dir.join(name);
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(path, contents).unwrap();
+}
+fn commit_all(dir: &Path, message: &str) {
+    git_in(dir, &["add", "-A"]);
+    git_in(dir, &["commit", "-q", "-m", message]);
+}
+fn task_with_paths(dir: &Path, id: &str, base: &str, paths: Option<&[&str]>) -> PathBuf {
+    let mut task = serde_json::json!({
+        "id": id,
+        "title": format!("Task {id}"),
+        "description": "Synthetic task for change checks.",
+        "base_revision": base,
+        "requirements": ["Keep behavior."],
+        "acceptance_criteria": ["Tests pass."],
+        "risk": "low",
+        "review_on": "2026-12-01",
+        "deadline": null,
+        "budget": {"max_runtime_seconds": 60, "max_cost_micros": 0, "max_tokens": 0},
+        "demo": false
+    });
+    if let Some(paths) = paths {
+        task["paths"] = serde_json::json!(paths);
+    }
+    let file = dir.join(format!("{id}.json"));
+    fs::write(&file, serde_json::to_vec(&task).unwrap()).unwrap();
+    file
+}
+fn wake_with_repo(queue: &Path, repo: &Path) -> Output {
+    run(
+        queue,
+        &[
+            "wake",
+            "--model",
+            "demo-model-v2",
+            "--date",
+            "2026-12-31",
+            "--repo",
+            path_str(repo),
+        ],
+    )
+}
+
+#[test]
+fn wake_repo_reports_committed_changes_per_task_and_fails_only_bad_checks() {
+    let dir = TempDir::new().unwrap();
+    let repo = dir.path().join("repo");
+    fs::create_dir_all(&repo).unwrap();
+    git_in(&repo, &["init", "-q"]);
+    write_file(&repo, "src/a.rs", "fn a() {}\n");
+    write_file(&repo, "docs/b.md", "base\n");
+    commit_all(&repo, "base");
+    let base = git_in(&repo, &["rev-parse", "HEAD"]);
+    write_file(&repo, "src/a.rs", "fn a() { 1; }\n");
+    commit_all(&repo, "change src");
+    write_file(&repo, "docs/b.md", "uncommitted\n");
+
+    let queue = setup(&dir);
+    let unknown = "0123456789abcdef0123456789abcdef01234567";
+    let tasks = [
+        ("task-src", base.as_str(), Some(&["src"][..])),
+        ("task-docs", base.as_str(), Some(&["docs/b.md"][..])),
+        ("task-none", base.as_str(), None),
+        ("task-bad", unknown, Some(&["src/a.rs"][..])),
+    ];
+    for (id, rev, paths) in tasks {
+        let file = task_with_paths(dir.path(), id, rev, paths);
+        success(run(&queue, &["add", "--file", path_str(&file)]));
+    }
+
+    let output = wake_with_repo(&queue, &repo);
+    assert!(
+        !output.status.success(),
+        "a failed check must set a non-zero exit"
+    );
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    let lines: Vec<&str> = stdout.lines().collect();
+    let after = |id: &str| {
+        let index = lines
+            .iter()
+            .position(|line| line.starts_with(&format!("{id} [")))
+            .unwrap_or_else(|| panic!("missing task line for {id}: {stdout}"));
+        lines[index + 1]
+    };
+    assert_eq!(after("task-src"), format!("  changed since {base}: src"));
+    assert_eq!(after("task-docs"), "  no committed changes in listed paths");
+    assert_eq!(after("task-none"), "  no paths listed");
+    let failed = after("task-bad");
+    assert!(
+        failed.starts_with("  change check failed: ") && !failed.contains("changed since"),
+        "{failed}"
+    );
+    assert!(
+        stdout.contains("task-src ["),
+        "other tasks must still be listed"
+    );
+}
+
+#[test]
+fn wake_repo_conflicts_with_json_and_leaves_json_unchanged() {
+    let dir = TempDir::new().unwrap();
+    let queue = setup(&dir);
+    let file = fixture("task.json");
+    success(run(&queue, &["add", "--file", path_str(&file)]));
+    let conflict = run(
+        &queue,
+        &[
+            "wake",
+            "--model",
+            "demo-model-v2",
+            "--date",
+            "2026-12-31",
+            "--json",
+            "--repo",
+            path_str(dir.path()),
+        ],
+    );
+    assert!(!conflict.status.success());
+    assert!(String::from_utf8_lossy(&conflict.stderr).contains("cannot be used with"));
+    let plain = json(success(run(
+        &queue,
+        &[
+            "wake",
+            "--model",
+            "demo-model-v2",
+            "--date",
+            "2026-12-31",
+            "--json",
+        ],
+    )));
+    assert!(plain["tasks"][0]["task"].get("paths").is_none());
+}
+
+#[test]
+fn task_paths_are_optional_validated_and_round_trip() {
+    let dir = TempDir::new().unwrap();
+    let queue = setup(&dir);
+    let base = "1111111111111111111111111111111111111111";
+    for bad in [
+        &["../secret"][..],
+        &["/etc/passwd"][..],
+        &["a\nb"][..],
+        &[""][..],
+    ] {
+        let file = task_with_paths(dir.path(), "task-bad-path", base, Some(bad));
+        assert!(!run(&queue, &["add", "--file", path_str(&file)])
+            .status
+            .success());
+    }
+    let file = task_with_paths(dir.path(), "task-empty", base, Some(&[]));
+    success(run(&queue, &["add", "--file", path_str(&file)]));
+    let file = task_with_paths(dir.path(), "task-dir", base, Some(&["src/"]));
+    success(run(&queue, &["add", "--file", path_str(&file)]));
+    let stored = json(success(run(&queue, &["list", "--json"])));
+    let by_id = |id: &str| {
+        stored["tasks"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|entry| entry["task"]["id"] == id)
+            .unwrap()["task"]
+            .clone()
+    };
+    assert!(by_id("task-empty").get("paths").is_none());
+    assert_eq!(by_id("task-dir")["paths"], serde_json::json!(["src/"]));
+}

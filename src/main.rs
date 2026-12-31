@@ -4,7 +4,7 @@ use jiff::{civil::Date, tz::TimeZone, Timestamp};
 use std::io::{self, Write};
 use std::path::PathBuf;
 use wakequeue::{
-    comparison, decision,
+    changes, comparison, decision,
     model::{Attempt, Outcome, Task, MAX_REPORT_BYTES},
     store, verifier,
 };
@@ -49,6 +49,9 @@ enum Commands {
         model: String,
         #[arg(long, value_parser = parse_date_arg)]
         date: Option<Date>,
+        /// Check each task's `paths` for committed changes since its base revision.
+        #[arg(long, conflicts_with = "json")]
+        repo: Option<PathBuf>,
         #[arg(long)]
         json: bool,
     },
@@ -113,12 +116,54 @@ fn parse_date_arg(value: &str) -> std::result::Result<Date, String> {
     wakequeue::model::parse_date(value).map_err(|error| error.to_string())
 }
 
+/// Make a file name safe for one terminal line: control characters are escaped.
+fn display_path(path: &str) -> String {
+    path.chars()
+        .map(|c| {
+            if c.is_control() {
+                format!("\\u{{{:x}}}", c as u32)
+            } else {
+                c.to_string()
+            }
+        })
+        .collect()
+}
+
+/// One indented line describing committed changes for a task's listed paths.
+/// Returns the line and whether the check failed.
+fn change_line(repo: &std::path::Path, task: &Task) -> (String, bool) {
+    if task.paths.is_empty() {
+        return ("  no paths listed".to_string(), false);
+    }
+    match changes::changed_paths(repo, &task.base_revision, &task.paths) {
+        Ok(files) if files.is_empty() => {
+            ("  no committed changes in listed paths".to_string(), false)
+        }
+        Ok(files) => {
+            let names: Vec<String> = files.iter().map(|f| display_path(f)).collect();
+            (
+                format!(
+                    "  changed since {}: {}",
+                    display_path(&task.base_revision),
+                    names.join(", ")
+                ),
+                false,
+            )
+        }
+        Err(error) => {
+            let reason = display_path(&format!("{error:#}"));
+            (format!("  change check failed: {reason}"), true)
+        }
+    }
+}
+
 fn date_or_today(date: Option<Date>) -> Date {
     date.unwrap_or_else(|| Timestamp::now().to_zoned(TimeZone::UTC).date())
 }
 
 fn execute(cli: Cli) -> Result<i32> {
     let queue_path = cli.queue;
+    let mut exit_code = 0;
     match cli.command {
         Commands::Init => {
             store::init(&queue_path)?;
@@ -156,7 +201,12 @@ fn execute(cli: Cli) -> Result<i32> {
             store::mutate(&queue_path, |queue| queue.record(&task_id, attempt, true))?;
             println!("Recorded evidence for {task_id} ({model})");
         }
-        Commands::Wake { model, date, json } => {
+        Commands::Wake {
+            model,
+            date,
+            repo,
+            json,
+        } => {
             let queue = store::load(&queue_path)?;
             let report = decision::report(&queue, &model, date_or_today(date))?;
             if json {
@@ -185,6 +235,13 @@ fn execute(cli: Cli) -> Result<i32> {
                         entry.task.title,
                         entry.decision.reason
                     );
+                    if let Some(repo) = repo.as_deref() {
+                        let (line, failed) = change_line(repo, &entry.task);
+                        println!("{line}");
+                        if failed {
+                            exit_code = 1;
+                        }
+                    }
                 }
             }
         }
@@ -289,7 +346,7 @@ fn execute(cli: Cli) -> Result<i32> {
             });
         }
     }
-    Ok(0)
+    Ok(exit_code)
 }
 
 fn main() {

@@ -3,6 +3,7 @@ use anyhow::{bail, ensure, Context, Result};
 use jiff::{civil::Date, tz::TimeZone, Timestamp};
 use serde::{Deserialize, Deserializer, Serialize};
 use std::collections::HashSet;
+use std::path::Path;
 
 pub const SCHEMA_VERSION: u32 = 1;
 pub const MAX_TASKS: usize = 10_000;
@@ -94,6 +95,9 @@ pub struct Task {
     pub deadline: Option<Date>,
     pub budget: Budget,
     pub demo: bool,
+    /// Optional repository-relative files or directories checked by `wake --repo`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub paths: Vec<String>,
 }
 
 impl Task {
@@ -104,6 +108,7 @@ impl Task {
         validate_revision(&self.base_revision)?;
         validate_list("requirements", &self.requirements)?;
         validate_list("acceptance_criteria", &self.acceptance_criteria)?;
+        validate_paths(&self.paths)?;
         validate_date(self.review_on)?;
         if let Some(deadline) = self.deadline {
             validate_date(deadline)?;
@@ -363,6 +368,35 @@ fn validate_digest(digest: &str) -> Result<()> {
                 .all(|b| b.is_ascii_digit() || matches!(b, b'a'..=b'f')),
         "SHA-256 must be 64 lowercase hexadecimal characters"
     );
+    Ok(())
+}
+
+fn validate_paths(paths: &[String]) -> Result<()> {
+    ensure!(paths.len() <= 64, "paths must contain at most 64 entries");
+    for path in paths {
+        validate_text("paths", path, 2048, false)?;
+        ensure!(!path.contains('\0'), "paths must not contain NUL");
+        ensure!(
+            !path.starts_with(['/', '\\']) && !Path::new(path).has_root(),
+            "paths must be relative: {path:?}"
+        );
+        ensure!(
+            !path.split(['/', '\\']).any(|part| part == ".."),
+            "paths must not contain '..': {path:?}"
+        );
+        ensure!(
+            !path.trim_end_matches('/').is_empty(),
+            "paths must name a file or directory: {path:?}"
+        );
+        ensure!(
+            !path.contains('\\')
+                && !path
+                    .trim_end_matches('/')
+                    .split('/')
+                    .any(|part| part.is_empty() || part == "."),
+            "paths must use '/' separators without '.' or empty components: {path:?}"
+        );
+    }
     Ok(())
 }
 
