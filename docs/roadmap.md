@@ -13,3 +13,5 @@ describes what you can actually run.
 **Not on the default path:** a hosted account, silent uploads, automatic model spend,
 unreviewed merges, or treating a deadline or security incident as something to put
 to sleep.
+
+The detailed planned scope is maintained in the [development register](development-catalog.csv) and [wave plan](development-plan.md). These rows are not claims of implemented or verified features.
