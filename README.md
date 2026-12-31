@@ -95,6 +95,15 @@ acceptable, and was waiting worth it?** A verifier can answer only the first.
 A maintainer answers the second. The third requires real costs, including
 the cost of delay. Unknown cost is not a saving.
 
+## Development preview: check evidence
+
+The development branch adds an import-only check-report protocol. It exposes
+missing required cases and uninferable results without asserting that reported
+claims are independently verified. It is not a live API or database scanner.
+See [check evidence](docs/check-evidence.md) and the
+[development program](docs/development-plan.md) and
+[local preview evidence](docs/development-evidence-w1.md).
+
 ## The boundary
 
 WakeQueue does not call a model provider, ingest private repositories, merge

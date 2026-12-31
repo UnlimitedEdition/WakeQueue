@@ -1,6 +1,6 @@
 [package]
 name = "wakequeue"
-version = "0.1.0"
+version = "0.2.0-alpha.1"
 edition = "2021"
 rust-version = "1.85"
 description = "Local-first, evidence-driven deferred work queue for software projects"
@@ -12,11 +12,18 @@ include = [
   "/Cargo.toml", "/Cargo.lock", "/src/**/*.rs", "/tests/**/*.rs",
   "/schemas/*.schema.json",
   "/examples/task.json", "/examples/attempt.json", "/examples/attempt-passed.json",
-  "/examples/demo/queue.json", "/README.md", "/LICENSE", "/CHANGELOG.md",
+  "/examples/demo/queue.json", "/examples/check-run.json", "/README.md", "/LICENSE", "/CHANGELOG.md",
   "/SECURITY.md", "/CONTRIBUTING.md", "/CODE_OF_CONDUCT.md",
   "/docs/architecture.md", "/docs/decision-policy.md", "/docs/experiment-protocol.md",
   "/docs/getting-started.md", "/docs/github-integration.md", "/docs/maintenance.md",
   "/docs/performance.md", "/docs/roadmap.md", "/docs/security-model.md",
+  "/docs/check-evidence.md", "/docs/development-plan.md", "/docs/development-catalog.csv",
+  "/docs/development-evidence-w1.md",
+  "/docs/decisions/*.md", "/scripts/check_development_catalog.py",
+  "/dashboard/index.html", "/dashboard/styles.css", "/dashboard/app.js",
+  "/dashboard/sample-data.js", "/dashboard/sample-report.json", "/dashboard/sample-queue.json",
+  "/dashboard/checks/index.html", "/dashboard/checks/styles.css", "/dashboard/checks/app.js",
+  "/dashboard/checks/summary.js",
   "/assets/banner.svg", "/assets/logo.svg", "/assets/review-desk.png"
 ]
 keywords = ["github", "developer-tools", "evaluation", "task-queue", "automation"]

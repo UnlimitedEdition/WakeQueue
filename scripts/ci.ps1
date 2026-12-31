@@ -7,6 +7,7 @@ function Invoke-Checked([string]$Program, [string[]]$Arguments) {
 }
 Push-Location (Join-Path $PSScriptRoot "..")
 $scratch = $null
+$conformanceIncomplete = $false
 try {
     $workflows = ".github/workflows"
     if ((Test-Path $workflows) -and (Get-ChildItem $workflows -File -Recurse |
@@ -24,12 +25,14 @@ try {
     Invoke-Checked "cargo" @("clippy", "--workspace", "--locked", "--all-targets", "--", "-D", "warnings")
     Invoke-Checked "cargo" @("test", "--workspace", "--locked", "--all-targets")
     Invoke-Checked "cargo" @("test", "--workspace", "--locked", "--doc")
+    Invoke-Checked $python ($pythonArgs + @("-B", "scripts/check_development_catalog.py"))
     Invoke-Checked $python ($pythonArgs + @("-B", "-I", "scripts/ci_tests.py"))
     Invoke-Checked $python ($pythonArgs + @("-B", "-m", "unittest", "discover", "-s", "lab", "-p", "test_wqlab.py", "-v"))
     Invoke-Checked $python ($pythonArgs + @("-B", "lab/wqlab.py", "check"))
     Invoke-Checked $python ($pythonArgs + @("-B", "lab/wqlab.py", "audit", "lab/evidence/starter-v1.json"))
     if ($env:WQ_BROWSER_TEST -eq "1") {
         Invoke-Checked "node" @("--test", "dashboard/tests/browser.test.cjs")
+        Invoke-Checked "node" @("--test", "dashboard/checks/tests/browser.test.cjs")
     } else {
         Write-Host "Browser gate not requested (use WQ_BROWSER_TEST=1 with local Playwright and Chromium)."
     }
@@ -40,6 +43,23 @@ try {
     $ext = if ([Environment]::OSVersion.Platform -eq "Win32NT") { ".exe" } else { "" }
     $bin = Join-Path $target ("release/wakequeue" + $ext)
     Invoke-Checked $bin @("--help")
+    # A platform-specific unsupported path probe is not a product failure, but
+    # also is not a fully passed gate. Run remaining checks and return 2.
+    $conformanceArgs = $pythonArgs + @("-B", "tests/check-conformance/check_conformance.py", "--binary", $bin)
+    & $python @conformanceArgs
+    if ($LASTEXITCODE -eq 2) {
+        $conformanceIncomplete = $true
+        Write-Warning "Conformance has platform-specific skipped probes; full gate is incomplete."
+    } elseif ($LASTEXITCODE -ne 0) {
+        throw "Check conformance exited with code $LASTEXITCODE"
+    }
+    $oldWqCliPath = $env:WQ_CLI_PATH
+    try {
+        $env:WQ_CLI_PATH = $bin
+        Invoke-Checked "node" @("--test", "dashboard/checks/tests/summary.test.cjs", "dashboard/checks/tests/controller.test.cjs", "dashboard/checks/tests/cli-compat.test.cjs")
+    } finally {
+        $env:WQ_CLI_PATH = $oldWqCliPath
+    }
     $scratch = [IO.Path]::Combine([IO.Path]::GetTempPath(), "wakequeue-" + [Guid]::NewGuid())
     [void][IO.Directory]::CreateDirectory($scratch)
     $report = Join-Path $scratch "report.json"
@@ -48,7 +68,11 @@ try {
     $value = Get-Content -Raw -Encoding UTF8 $report | ConvertFrom-Json
     if ($null -eq $value) { throw "Missing JSON report" }
     Invoke-Checked "cargo" @("package", "--locked", "--list", "--allow-dirty")
-    Write-Host "Local quality gate passed. No hosted workflow or release was started."
+    if ($conformanceIncomplete) {
+        Write-Warning "All executed checks passed; full gate is incomplete due to platform-specific skips."
+    } else {
+        Write-Host "Local quality gate passed. No hosted workflow or release was started."
+    }
 } finally {
     if ($scratch -and (Test-Path $scratch)) {
         Remove-Item -LiteralPath (Join-Path $scratch "report.json") -ErrorAction SilentlyContinue
@@ -56,3 +80,5 @@ try {
     }
     Pop-Location
 }
+
+if ($conformanceIncomplete) { exit 2 }

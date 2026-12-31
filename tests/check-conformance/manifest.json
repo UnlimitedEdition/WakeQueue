@@ -1,0 +1,1140 @@
+{
+  "manifest_version": 1,
+  "contract": "CheckRun schema 1 / unverified import",
+  "fixtures_count": 94,
+  "fixtures": [
+    {
+      "name": "all-pass-measured",
+      "file": "cases/all-pass-measured.json",
+      "sha256": "d428d598ded765c955dcf6c0e152bacd9930532d8f79f3e971d6ea9b663da28d",
+      "bytes": 694,
+      "exit": 0,
+      "note": "Two complete claimed measured cases; import remains unverified.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 2,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "all-pass-reported",
+      "file": "cases/all-pass-reported.json",
+      "sha256": "a7210683a86df3e092a49be774a02a900394df332268788861f96fea2d2f23bf",
+      "bytes": 558,
+      "exit": 0,
+      "note": "Reported evidence is a declared claim, not locally verified.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "empty-results",
+      "file": "cases/empty-results.json",
+      "sha256": "8e89de801802803591696e20a454454cfa05c66d11b7da78e44835f72a42b456",
+      "bytes": 477,
+      "exit": 0,
+      "note": "No successful exit can turn missing tests into passing evidence.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 2,
+        "result_count": 0,
+        "missing_required": 2,
+        "skips": 0,
+        "declared_verdict": "not_run",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "missing-required",
+      "file": "cases/missing-required.json",
+      "sha256": "7719e55d73faf444f2a1a8ce7a02b39015bfb2de24260bdb5c6489ab8eed676d",
+      "bytes": 585,
+      "exit": 0,
+      "note": "One required case was not observed.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 2,
+        "result_count": 1,
+        "missing_required": 1,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "explicit-skip",
+      "file": "cases/explicit-skip.json",
+      "sha256": "8c2f7652d5e6e2aea66af89917d305b11d13e3fdead8a569c2e2de1de749ab03",
+      "bytes": 588,
+      "exit": 0,
+      "note": "Explicit skip counts separately from an absent result.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 1,
+        "declared_verdict": "not_run",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "skip-and-absent",
+      "file": "cases/skip-and-absent.json",
+      "sha256": "55099dca1b16adf31401aa2ab649edc124e5a380bd378a883cd8497e6542278f",
+      "bytes": 615,
+      "exit": 0,
+      "note": "All required cases unexecuted, one absent and one explicit skip.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 2,
+        "result_count": 1,
+        "missing_required": 1,
+        "skips": 1,
+        "declared_verdict": "not_run",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "stale-evidence",
+      "file": "cases/stale-evidence.json",
+      "sha256": "6c9ae7a3c7ee0c6aa2c778e3f1c3a9db38b1360c50e794b3acc1743745ae224b",
+      "bytes": 586,
+      "exit": 0,
+      "note": "Claimed pass with stale evidence is not a declared pass.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "unverified-evidence",
+      "file": "cases/unverified-evidence.json",
+      "sha256": "4882d3665881696bfb0ac2df7e98ea13b6d7cb0317a3e12e7aa5df7fb7ec113c",
+      "bytes": 560,
+      "exit": 0,
+      "note": "An unverified claim cannot satisfy the declared criterion.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "missing-evidence",
+      "file": "cases/missing-evidence.json",
+      "sha256": "4c61a51809e2598a2009520dafbacc3c6d466609be49c3ce0a1b20a75de75242",
+      "bytes": 557,
+      "exit": 0,
+      "note": "Executed case lacks evidence.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "demo-claimed-pass",
+      "file": "cases/demo-claimed-pass.json",
+      "sha256": "19ef1f41c8d38239f6fceca3c600b78dcf16d9bfbef2aa571e9b91dae8f533a5",
+      "bytes": 554,
+      "exit": 0,
+      "note": "Synthetic demo origin is not evidence of real success.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "failed-measured",
+      "file": "cases/failed-measured.json",
+      "sha256": "da72d5be03173665f2c549929a33cd9234c09ebd4392240be68ab681b975f302",
+      "bytes": 591,
+      "exit": 0,
+      "note": "Credible declared failure is not a process error.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "fail",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "failed-reported",
+      "file": "cases/failed-reported.json",
+      "sha256": "26c8a962ee3a6b9a80baa693bffb7a79e31c09935e9f9bd00d68d0a71dc414e1",
+      "bytes": 591,
+      "exit": 0,
+      "note": "Claimed externally verified failure remains unverified locally.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "fail",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "failed-without-evidence",
+      "file": "cases/failed-without-evidence.json",
+      "sha256": "26ff05a2f48e053cb3c2a32f0abdfff4f18fbfcee02840bfcbd221b73528f4e6",
+      "bytes": 590,
+      "exit": 0,
+      "note": "Unproved failure must not count as a declared credible failure.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "blocked",
+      "file": "cases/blocked.json",
+      "sha256": "a8f4cede5b17c774f8c79202a7a37174a57ce1ec9b973c2361e5ada32cc3ee7f",
+      "bytes": 597,
+      "exit": 0,
+      "note": "Infrastructure unavailable is not a product failure.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "blocked",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "timeout",
+      "file": "cases/timeout.json",
+      "sha256": "1abdd421a3eb97fa676e0a10ed670dffe670342e72c79350454e5eef23e2a93b",
+      "bytes": 588,
+      "exit": 0,
+      "note": "A timeout is incomplete measurement.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "cancelled",
+      "file": "cases/cancelled.json",
+      "sha256": "89de9097c6df4770b30a1de2fe211056fec564daff37fd9730c74df8ad16eefd",
+      "bytes": 592,
+      "exit": 0,
+      "note": "A cancelled case cannot confirm a criterion.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "completed-indeterminate",
+      "file": "cases/completed-indeterminate.json",
+      "sha256": "28b743f32e472af72006cd1a9c23e8d4e0b645f9c0752c7f492a4d270213d39d",
+      "bytes": 605,
+      "exit": 0,
+      "note": "A completed procedure may still have insufficient evidence.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "required-not-applicable",
+      "file": "cases/required-not-applicable.json",
+      "sha256": "3aca74f10a1c5d2da59307f692dd98a4717eee897e38d944087ad09def772a12",
+      "bytes": 599,
+      "exit": 0,
+      "note": "A required case is not cleared by declaring it inapplicable.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 1,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-absent",
+      "file": "cases/optional-absent.json",
+      "sha256": "6b5aa38effe9a429fcf19ea0246481763806912d71d0d96f2f2f7ebcb88bbf35",
+      "bytes": 586,
+      "exit": 0,
+      "note": "An absent optional case does not satisfy or block the required case.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-skipped",
+      "file": "cases/optional-skipped.json",
+      "sha256": "179e4f1314cbe476c6468cc03b029992aebde262d1cd14d3ddf0bacdb5d33d4e",
+      "bytes": 725,
+      "exit": 0,
+      "note": "Optional skip remains visible.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 1,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-not-applicable",
+      "file": "cases/optional-not-applicable.json",
+      "sha256": "26c5967fd68806da281fd6f6219de1b8898ec00659c2a70e44c219ffd3b721c4",
+      "bytes": 736,
+      "exit": 0,
+      "note": "Optional inapplicability is a visible exclusion with a reason.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 1,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-credible-fail",
+      "file": "cases/optional-credible-fail.json",
+      "sha256": "dfd3219c49c5f631235a8b2b9a90f82bd90889bbd37aaf8a463d86f8734161dd",
+      "bytes": 728,
+      "exit": 0,
+      "note": "An observed credible failure cannot be erased by optional designation.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "fail",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-only-completed",
+      "file": "cases/optional-only-completed.json",
+      "sha256": "c1d249fe056e985a81ebb9f8f961e8186941b7dcff8ec44ccac59de2c02743e3",
+      "bytes": 559,
+      "exit": 0,
+      "note": "Without a required case, there is no affirmative declared verdict.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 0,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-only-absent",
+      "file": "cases/optional-only-absent.json",
+      "sha256": "61f2594cc35d0afc685f4e18633094a9989f1a56e6f909287b2cc8005602f345",
+      "bytes": 451,
+      "exit": 0,
+      "note": "Nothing performed and no required cases.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 0,
+        "result_count": 0,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "not_run",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "fail-over-blocked",
+      "file": "cases/fail-over-blocked.json",
+      "sha256": "74639b8f05c6667632b71feb6c9105b4bd8c00230172610b5354aa72b49b86f4",
+      "bytes": 766,
+      "exit": 0,
+      "note": "Credible fail takes precedence; blocked does not erase it.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 2,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "fail",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-blocked",
+      "file": "cases/optional-blocked.json",
+      "sha256": "6632419d9a53ee38d6957bd14c1a65c254835aac6181411e2313623722252780",
+      "bytes": 734,
+      "exit": 0,
+      "note": "Submitted blocked result is not silently ignored.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "blocked",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "valid-boundaries",
+      "file": "cases/valid-boundaries.json",
+      "sha256": "e5b7d7479e16aaf9690bec3b25353f810700eb7d8692c01a85d92732ad58f0b1",
+      "bytes": 759,
+      "exit": 0,
+      "note": "80-character canonical ID, 64-hex commit, explicit null reason.",
+      "summary": {
+        "expected_count": 1,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "empty-expected",
+      "file": "cases/empty-expected.json",
+      "sha256": "5196b4e06bb79e2502a0ca2fcfed1302d0eacb20b65677e64cf294142c5002eb",
+      "bytes": 424,
+      "exit": 1,
+      "note": "No criteria manifest is invalid."
+    },
+    {
+      "name": "duplicate-expected",
+      "file": "cases/duplicate-expected.json",
+      "sha256": "5f1f8a9e0bcbcd9de486c7ab5211ef216650999d3fe9d4b271c0114c810ccf84",
+      "bytes": 586,
+      "exit": 1,
+      "note": "Duplicate expected IDs invalidate the contract."
+    },
+    {
+      "name": "duplicate-results",
+      "file": "cases/duplicate-results.json",
+      "sha256": "1320935a1b17c8a4d08927b3a2cd7fffbd81d4f387c58b9e98ec69e107c7c20a",
+      "bytes": 667,
+      "exit": 1,
+      "note": "Duplicate result IDs cannot manufacture coverage."
+    },
+    {
+      "name": "extra-result",
+      "file": "cases/extra-result.json",
+      "sha256": "1aef81f4091077c27c9a3675ab26ee5af00f31bcf706e7ade3cf412048184e45",
+      "bytes": 671,
+      "exit": 1,
+      "note": "Undeclared case must not count toward evidence."
+    },
+    {
+      "name": "known-type-missing",
+      "file": "cases/known-type-missing.json",
+      "sha256": "6bdca3743620b7bd881575f1466ac523579986e4d58066288adb0fde0a1adfad",
+      "bytes": 234,
+      "exit": 1,
+      "note": "Context cannot be inferred."
+    },
+    {
+      "name": "malformed-syntax",
+      "file": "cases/malformed-syntax.json",
+      "sha256": "f55dfa5a147990eda0d602179ee281c4c76f86e550f0e3412fa4753a51a5aa29",
+      "bytes": 21,
+      "exit": 1,
+      "note": "Truncated object."
+    },
+    {
+      "name": "trailing-document",
+      "file": "cases/trailing-document.json",
+      "sha256": "99a2f3c75eb0f874c133882a65a658b18e6785fdfb078c6d43e44598070c0df9",
+      "bytes": 561,
+      "exit": 1,
+      "note": "One JSON value only."
+    },
+    {
+      "name": "invalid-utf8",
+      "file": "cases/invalid-utf8.json",
+      "sha256": "1a877010fb3574d4a704b28d4437e31834aa0a4e6431212ca11933241f3119ee",
+      "bytes": 41,
+      "exit": 1,
+      "note": "Malformed UTF-8."
+    },
+    {
+      "name": "duplicate-key-top",
+      "file": "cases/duplicate-key-top.json",
+      "sha256": "c9c2ba50b87ebe7ae0b955a8c59e8debcf4d9dafa0e72c184dc24f8ff0bac7ec",
+      "bytes": 577,
+      "exit": 1,
+      "note": "Duplicate top-level field, even identical value."
+    },
+    {
+      "name": "duplicate-key-nested",
+      "file": "cases/duplicate-key-nested.json",
+      "sha256": "de3b342e4577f7e486ce107d0a0380c58e880a880efd499fd4227a7192370a28",
+      "bytes": 577,
+      "exit": 1,
+      "note": "Conflicting duplicate nested field."
+    },
+    {
+      "name": "duplicate-key-escaped",
+      "file": "cases/duplicate-key-escaped.json",
+      "sha256": "9333d2e474e1aecd97f26fbf054dfa3c3f752c1fe1a112f9095cecbec29264c3",
+      "bytes": 579,
+      "exit": 1,
+      "note": "Decoded key collision must be denied."
+    },
+    {
+      "name": "unexpected-external-verdict",
+      "file": "cases/unexpected-external-verdict.json",
+      "sha256": "a4bbc7c7c2c7c8f59b1f0da7d946fd6d905d699d2b56af5bb1f4325cd93dd12a",
+      "bytes": 598,
+      "exit": 1,
+      "note": "An imported document cannot dictate gate verification."
+    },
+    {
+      "name": "unexpected-adapter-command",
+      "file": "cases/unexpected-adapter-command.json",
+      "sha256": "152cd4cc928df2f3b49b89078031d93acb6646288421cbfcf6779776c6cf9800",
+      "bytes": 597,
+      "exit": 1,
+      "note": "Unknown adapter capability/command is rejected, not executed."
+    },
+    {
+      "name": "unexpected-context-field",
+      "file": "cases/unexpected-context-field.json",
+      "sha256": "7c645395d2bc102db7773b0517659c9cd5913d793e77c2f31868ca97bfec5ee1",
+      "bytes": 600,
+      "exit": 1,
+      "note": "Unregistered context field."
+    },
+    {
+      "name": "unexpected-result-field",
+      "file": "cases/unexpected-result-field.json",
+      "sha256": "99b7b3055cc2264f803e011798548f64b9ba66e65dc1ef5aca9a0e254331ee99",
+      "bytes": 595,
+      "exit": 1,
+      "note": "Unbounded raw diagnostic field is disallowed."
+    },
+    {
+      "name": "unexpected-evidence-field",
+      "file": "cases/unexpected-evidence-field.json",
+      "sha256": "9611b2dd6ccd5260002cb60c6bbb8001a5930667cfc1de6bb663246914393e0e",
+      "bytes": 594,
+      "exit": 1,
+      "note": "The schema carries no evidence file instructions."
+    },
+    {
+      "name": "unexpected-expected-field",
+      "file": "cases/unexpected-expected-field.json",
+      "sha256": "804b205ba9929f6ad42bf1da8e191b5ee671b5f43822694585170ac66da21299",
+      "bytes": 584,
+      "exit": 1,
+      "note": "Required status cannot be redefined."
+    },
+    {
+      "name": "invalid-sha-length",
+      "file": "cases/invalid-sha-length.json",
+      "sha256": "4d9a67970f2251b663af0c8a2d67b4476bdc1fe1d59d9f0d11cd43eac28b3ba3",
+      "bytes": 557,
+      "exit": 1,
+      "note": "SHA-256 must have 64 lowercase hexadecimal characters."
+    },
+    {
+      "name": "invalid-sha-character",
+      "file": "cases/invalid-sha-character.json",
+      "sha256": "5be9cdd725fd10feaf710d307f918994ed254bcadf1b41290ad02770c06d7d29",
+      "bytes": 558,
+      "exit": 1,
+      "note": "Digest must be hexadecimal."
+    },
+    {
+      "name": "invalid-sha-uppercase",
+      "file": "cases/invalid-sha-uppercase.json",
+      "sha256": "fe1167e20e2a10fe0d457ca42862d8de163df30d75adac947ca88bc7cbb926e3",
+      "bytes": 558,
+      "exit": 1,
+      "note": "Canonical lowercase digest required."
+    },
+    {
+      "name": "invalid-commit-length",
+      "file": "cases/invalid-commit-length.json",
+      "sha256": "99d8e62e1875e1ae6907b24f878a0ca421dd853f3557de5eb23d2264e895cb56",
+      "bytes": 557,
+      "exit": 1,
+      "note": "Full base commit identity, not abbreviation."
+    },
+    {
+      "name": "invalid-id-uppercase",
+      "file": "cases/invalid-id-uppercase.json",
+      "sha256": "8496271117b34ab0408f7d2ba85042f8c2ea04611bb9691567437b86d0a660d5",
+      "bytes": 558,
+      "exit": 1,
+      "note": "Canonical IDs are lowercase."
+    },
+    {
+      "name": "invalid-id-traversal",
+      "file": "cases/invalid-id-traversal.json",
+      "sha256": "c50cbea1d20592c3cd7c6b660c3fb4d236f6d51359c0d2f29c971f913ffb7898",
+      "bytes": 564,
+      "exit": 1,
+      "note": "No adjacent dots."
+    },
+    {
+      "name": "invalid-id-terminal-dot",
+      "file": "cases/invalid-id-terminal-dot.json",
+      "sha256": "a3c94b7f83d507d6d06c76244b0c0e428a1e806a0e36312c09a7a6a2c5bfd36a",
+      "bytes": 560,
+      "exit": 1,
+      "note": "No trailing dot."
+    },
+    {
+      "name": "invalid-id-first",
+      "file": "cases/invalid-id-first.json",
+      "sha256": "16f80809c72d32ae68ff9d29c6cce0dbf845b229406e7fdc809c24ebd47f03fe",
+      "bytes": 560,
+      "exit": 1,
+      "note": "Identifier cannot start with punctuation."
+    },
+    {
+      "name": "invalid-id-too-long",
+      "file": "cases/invalid-id-too-long.json",
+      "sha256": "df279291c7bfdb94f76d265840f739dd4b62b5bf0fadf69c688f5f2faf2c1ac6",
+      "bytes": 718,
+      "exit": 1,
+      "note": "ID limit is 80."
+    },
+    {
+      "name": "invalid-version",
+      "file": "cases/invalid-version.json",
+      "sha256": "a9422fe1e94db61495de25425ad4173bd00d39f116696b60e652f3ef2111342f",
+      "bytes": 561,
+      "exit": 1,
+      "note": "Adapter version is a safe bounded token."
+    },
+    {
+      "name": "invalid-reason",
+      "file": "cases/invalid-reason.json",
+      "sha256": "ee534208cbe88c220f0df45660006d932b0736b245c9b9d262dbe4c4c30faa40",
+      "bytes": 594,
+      "exit": 1,
+      "note": "Only enumerated safe diagnostics allowed."
+    },
+    {
+      "name": "invalid-execution",
+      "file": "cases/invalid-execution.json",
+      "sha256": "910ca70f5a58acd1b812849d6b4b11cba1ebdf4103fbba232fe317fc21a2f17d",
+      "bytes": 558,
+      "exit": 1,
+      "note": "Unknown process state."
+    },
+    {
+      "name": "invalid-criterion",
+      "file": "cases/invalid-criterion.json",
+      "sha256": "bb32e247e7d6e5e5f42dfdc985c131e954b6ea7bb894ff20cee8914ba48de6d9",
+      "bytes": 556,
+      "exit": 1,
+      "note": "Unknown criterion state."
+    },
+    {
+      "name": "invalid-origin",
+      "file": "cases/invalid-origin.json",
+      "sha256": "7cc3ddf3cbca366064263dbd2421da9009fde729bc5ef05e8fbb94ebb481fd90",
+      "bytes": 557,
+      "exit": 1,
+      "note": "External source cannot invent an evidence origin."
+    },
+    {
+      "name": "invalid-validity",
+      "file": "cases/invalid-validity.json",
+      "sha256": "bf39f8526e747ebffa71db7d2d782fefb2463a673571708a0dac1c5ffb262d00",
+      "bytes": 557,
+      "exit": 1,
+      "note": "Unknown evidence validity."
+    },
+    {
+      "name": "blocked-claim-pass",
+      "file": "cases/blocked-claim-pass.json",
+      "sha256": "74a6f8624afbd84e0085798c244b58415a31047d54649c8b5bfe4f2ff7bcec50",
+      "bytes": 588,
+      "exit": 1,
+      "note": "Non-completed execution cannot claim pass."
+    },
+    {
+      "name": "not-run-claim-fail",
+      "file": "cases/not-run-claim-fail.json",
+      "sha256": "c36ffe3d2be424efc974ed7663947530970aed7d62efb73a0af145980a2f35fe",
+      "bytes": 555,
+      "exit": 1,
+      "note": "Non-completed execution cannot claim fail."
+    },
+    {
+      "name": "timeout-claim-na",
+      "file": "cases/timeout-claim-na.json",
+      "sha256": "a0c70ec4c55ce06669576832543dda7ab04234717c7f6eafa7452a74c90a0811",
+      "bytes": 596,
+      "exit": 1,
+      "note": "NA requires completed execution."
+    },
+    {
+      "name": "completed-reason-skipped",
+      "file": "cases/completed-reason-skipped.json",
+      "sha256": "b8f3470b7a8dcee89f1facfc157a8779dbbf8b5d96144a374fbe451f76bd693d",
+      "bytes": 582,
+      "exit": 1,
+      "note": "Reason and execution must agree."
+    },
+    {
+      "name": "completed-reason-timeout",
+      "file": "cases/completed-reason-timeout.json",
+      "sha256": "aebff38233e3a0900788329cc79d249a11f0464c6e3171bca5ce915fcafc7ccc",
+      "bytes": 582,
+      "exit": 1,
+      "note": "Timeout reason requires timeout execution."
+    },
+    {
+      "name": "pass-reason-failed",
+      "file": "cases/pass-reason-failed.json",
+      "sha256": "32d0a7fc2ac1ad4d4507a65c5a2adf68acda79bf14e3da0a49d51aec7e8105a1",
+      "bytes": 591,
+      "exit": 1,
+      "note": "Failure reason requires fail criterion."
+    },
+    {
+      "name": "na-without-reason",
+      "file": "cases/na-without-reason.json",
+      "sha256": "09fd2532ee0c37e9750b4540234a80739a23f6f9dc51f8f3a80bc69090bf3e77",
+      "bytes": 568,
+      "exit": 1,
+      "note": "NA requires explicit reason."
+    },
+    {
+      "name": "pass-reason-na",
+      "file": "cases/pass-reason-na.json",
+      "sha256": "b11ded2eed86abdf8e34d2d9164694cdafda6b77d61a0bea05d79859f73a6923",
+      "bytes": 589,
+      "exit": 1,
+      "note": "NA reason reserved for NA criterion."
+    },
+    {
+      "name": "verified-reason-stale",
+      "file": "cases/verified-reason-stale.json",
+      "sha256": "ea03e484c206d84972106510b253a1a8ea459af631fc05c25f16eae9dd2ba14a",
+      "bytes": 589,
+      "exit": 1,
+      "note": "Stale reason requires stale evidence."
+    },
+    {
+      "name": "unsupported-schema",
+      "file": "cases/unsupported-schema.json",
+      "sha256": "6e3e5f3c8b82f88c84d5d910e2d929a63167edda6b220e9d30a6ba374569b683",
+      "bytes": 558,
+      "exit": 1,
+      "note": "Future schema cannot be interpreted silently."
+    },
+    {
+      "name": "wrong-required-type",
+      "file": "cases/wrong-required-type.json",
+      "sha256": "2b0b3d9fffd3df3553b6703f247eb50f6b43b470df59c05e17d3294ae6418f2a",
+      "bytes": 555,
+      "exit": 1,
+      "note": "Required must be boolean."
+    },
+    {
+      "name": "wrong-schema-type",
+      "file": "cases/wrong-schema-type.json",
+      "sha256": "8023c7ce26782ab5c03b58a4b384441cc9b65757031efb2b7e5b3a0211ca56b7",
+      "bytes": 561,
+      "exit": 1,
+      "note": "Version must be integer, not boolean."
+    },
+    {
+      "name": "wrong-result-type",
+      "file": "cases/wrong-result-type.json",
+      "sha256": "6424c67bb1f89fb226653d1c4a7bd1245c3b158f5a9414cd6854f6e1418db54d",
+      "bytes": 450,
+      "exit": 1,
+      "note": "Results must be an array."
+    },
+    {
+      "name": "input-size-exact",
+      "recipe": {
+        "kind": "pad_to_bytes",
+        "base": "cases/all-pass-measured.json",
+        "size": 1048576
+      },
+      "sha256": "c1cdbbc38b13f0f882cb182fc31be2180ab9d7df6b169f6c89d449b96de08e80",
+      "bytes": 1048576,
+      "exit": 0,
+      "note": "Valid JSON followed by whitespace; only the byte cap changes.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 2,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "input-size-over",
+      "recipe": {
+        "kind": "pad_to_bytes",
+        "base": "cases/all-pass-measured.json",
+        "size": 1048577
+      },
+      "sha256": "a47db1bdedc0ebc8333df0e43599312dc55594201841a652cea82fe2f0d86242",
+      "bytes": 1048577,
+      "exit": 1,
+      "note": "Valid JSON followed by whitespace; only the byte cap changes."
+    },
+    {
+      "name": "case-cap-exact",
+      "recipe": {
+        "kind": "many_cases",
+        "base": "cases/all-pass-measured.json",
+        "expected": 1000,
+        "results": 1000
+      },
+      "sha256": "f672e10c9aac030d9125430acdef98bdf5bd535963d5b5de8e14b1f6fdb993c7",
+      "bytes": 152422,
+      "exit": 0,
+      "note": "Independent list-size boundary; the result-list overflow necessarily also contains an extra ID.",
+      "summary": {
+        "expected_count": 1000,
+        "required_count": 1000,
+        "result_count": 1000,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "expected-cap-over",
+      "recipe": {
+        "kind": "many_cases",
+        "base": "cases/all-pass-measured.json",
+        "expected": 1001,
+        "results": 0
+      },
+      "sha256": "8345d165fe05ee3fba342c0d99cb02f3df9a05be147cfe002e7fecfb4b589aa4",
+      "bytes": 35458,
+      "exit": 1,
+      "note": "Independent list-size boundary; the result-list overflow necessarily also contains an extra ID."
+    },
+    {
+      "name": "result-cap-over",
+      "recipe": {
+        "kind": "many_cases",
+        "base": "cases/all-pass-measured.json",
+        "expected": 1000,
+        "results": 1001
+      },
+      "sha256": "faeaeed48b6a5714a6ff9fce4f029b148845f2997fa088c82a78416a89af88c6",
+      "bytes": 152539,
+      "exit": 1,
+      "note": "Independent list-size boundary; the result-list overflow necessarily also contains an extra ID."
+    },
+    {
+      "name": "optional-completed-indeterminate",
+      "file": "cases/optional-completed-indeterminate.json",
+      "sha256": "cd46d5cb040e380b2a58977a781252cd9b460f3b5b8898063e1b2dded9fd153a",
+      "bytes": 704,
+      "exit": 0,
+      "note": "An optional submitted outcome that cannot be judged blocks a declared pass.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-completed-stale",
+      "file": "cases/optional-completed-stale.json",
+      "sha256": "b613b717437dd9b766e92a2af56c45f6cf1067676fdfd1f6e99b43ecd1a83776",
+      "bytes": 692,
+      "exit": 0,
+      "note": "Optional stale evidence cannot be ignored once submitted.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "indeterminate",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-completed-pass",
+      "file": "cases/optional-completed-pass.json",
+      "sha256": "a8e03c2cbbee9a2642fbc992977b1caf57554c7f86bb2cdafc851ed3f025adbd",
+      "bytes": 695,
+      "exit": 0,
+      "note": "Required and optional completed claimed passes remain only declared.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 2,
+        "missing_required": 0,
+        "skips": 0,
+        "declared_verdict": "pass",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "optional-fail-required-absent",
+      "file": "cases/optional-fail-required-absent.json",
+      "sha256": "688f637cbdb9fe6ef01257c196e59bb4549332f300af0e43c1373b63e5d75b48",
+      "bytes": 586,
+      "exit": 0,
+      "note": "A credible observed optional failure takes precedence over a missing required case.",
+      "summary": {
+        "expected_count": 2,
+        "required_count": 1,
+        "result_count": 1,
+        "missing_required": 1,
+        "skips": 0,
+        "declared_verdict": "fail",
+        "verification": "unverified_import",
+        "gate": "indeterminate"
+      }
+    },
+    {
+      "name": "object-position-root-array",
+      "file": "cases/object-position-root-array.json",
+      "sha256": "5bf0d144d0bdeeb399d1827964427795e90fc1f26bb643c0d70b58ccd04fa377",
+      "bytes": 636,
+      "exit": 1,
+      "note": "The root schema is a named object, never a valid positional struct."
+    },
+    {
+      "name": "object-position-adapter-array",
+      "file": "cases/object-position-adapter-array.json",
+      "sha256": "c1314af33a5841659dbe8126ac3a1b5ad52f9e314d90975f44d31421ba4f14bd",
+      "bytes": 679,
+      "exit": 1,
+      "note": "Adapter requires a named object, even when array length/order matches fields."
+    },
+    {
+      "name": "object-position-context-array",
+      "file": "cases/object-position-context-array.json",
+      "sha256": "a4ff0ce7423d40fc1bcf4c3ee7d7ae7e1980b92380c8a530cf51e599dc30c609",
+      "bytes": 626,
+      "exit": 1,
+      "note": "Context cannot be represented by positional values."
+    },
+    {
+      "name": "object-position-expected-array",
+      "file": "cases/object-position-expected-array.json",
+      "sha256": "7d6b0cd58e5908eac841f7dfd1130c29dd7d2a043fb937af752b493df5bab9d8",
+      "bytes": 678,
+      "exit": 1,
+      "note": "Mixed object/array entries cannot satisfy expected object schema."
+    },
+    {
+      "name": "object-position-result-array-omitted-reason",
+      "file": "cases/object-position-result-array-omitted-reason.json",
+      "sha256": "9f277ec4b7f4c90d6fcb75e14219cbeb944496e10e84b77d3ff0943e4d3c0884",
+      "bytes": 654,
+      "exit": 1,
+      "note": "A result remains an object when optional reason is omitted."
+    },
+    {
+      "name": "object-position-result-array-null-reason",
+      "file": "cases/object-position-result-array-null-reason.json",
+      "sha256": "f9ff3cec369d08845e2261654b5f87ded4350d3ef4fbf8f6ba2493c38f9d7e9f",
+      "bytes": 659,
+      "exit": 1,
+      "note": "An explicit null reason cannot legalize positional fields."
+    },
+    {
+      "name": "object-position-result-array-code-reason",
+      "file": "cases/object-position-result-array-code-reason.json",
+      "sha256": "5644b342a7fda7f8878cb25d54cbffdde8e05f26ae451f107cdd4f9c42c362df",
+      "bytes": 673,
+      "exit": 1,
+      "note": "A valid failure reason cannot legalize positional fields."
+    },
+    {
+      "name": "object-position-evidence-array",
+      "file": "cases/object-position-evidence-array.json",
+      "sha256": "e51587df87ef716b90e699afacb58913d7078afa7170a3ebc91f68fd203c03a2",
+      "bytes": 674,
+      "exit": 1,
+      "note": "Evidence must be a named object, not two positional enum values."
+    },
+    {
+      "name": "enum-execution-null-object",
+      "file": "cases/enum-execution-null-object.json",
+      "sha256": "78d9c760fef64db898a7d1d289daaa5f0b7df5239cb617d775e73e76a1813637",
+      "bytes": 701,
+      "exit": 1,
+      "note": "Execution must be an enum string, not externally tagged unit variant."
+    },
+    {
+      "name": "enum-criterion-null-object",
+      "file": "cases/enum-criterion-null-object.json",
+      "sha256": "eb017b53f3d007f91509266817900863b3f7e876cdc6ab9e8ef8f5dbac036d05",
+      "bytes": 701,
+      "exit": 1,
+      "note": "Criterion must be an enum string."
+    },
+    {
+      "name": "enum-origin-null-object",
+      "file": "cases/enum-origin-null-object.json",
+      "sha256": "98b7bfe4bf91a116ba0380de124afd77fb21d247d14f44e81d2e96a4976f70dd",
+      "bytes": 701,
+      "exit": 1,
+      "note": "Origin must be an enum string."
+    },
+    {
+      "name": "enum-validity-null-object",
+      "file": "cases/enum-validity-null-object.json",
+      "sha256": "2b680a9d9f68a52710cc67c23d418ceae12ee9e338f749fb6046d891670e5161",
+      "bytes": 701,
+      "exit": 1,
+      "note": "Validity must be an enum string."
+    },
+    {
+      "name": "enum-reason-null-object",
+      "file": "cases/enum-reason-null-object.json",
+      "sha256": "901e4672866209710a9eff33710a96917f8a62d7e62fdfa5e5cef9bec0b009ce",
+      "bytes": 734,
+      "exit": 1,
+      "note": "Reason accepts a string or literal null, not a tagged object."
+    }
+  ],
+  "file_boundaries_count": 4,
+  "file_boundaries": [
+    {
+      "name": "nonexistent-input",
+      "kind": "missing",
+      "exit": 1,
+      "note": "Missing local path is rejected with a fixed sanitized error."
+    },
+    {
+      "name": "directory-input",
+      "kind": "directory",
+      "exit": 1,
+      "note": "A directory must not be read or traversed as a report."
+    },
+    {
+      "name": "final-symlink-input",
+      "kind": "symlink",
+      "target_fixture": "cases/all-pass-measured.json",
+      "exit": 1,
+      "note": "Reject the final symlink even when its local target is a valid report."
+    },
+    {
+      "name": "fifo-input",
+      "kind": "fifo",
+      "exit": 1,
+      "note": "Refuse FIFO without an open writer; bounded test detects blocking."
+    }
+  ]
+}

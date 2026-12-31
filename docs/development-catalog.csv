@@ -77,17 +77,17 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 76,Distribution integrity,D,W3,91;92;94,,planned
 77,Dependency graph changes,D,W3,91;92;94,,planned
 78,Technology lifecycle,F,W3,91;92;94,73;77,planned
-79,Architecture decision records,F,W0,,,planned
+79,Architecture decision records,F,W0,,,partial
 80,Independent handover rehearsal,F,W5,79;85;89;107;32,32;79,planned
-81,False green detection,A,W1,79,84;106,planned
+81,False green detection,A,W1,79,84;106,partial
 82,Mutation testing,A,W4,91;92;94,81;91,planned
 83,Flaky test detection,A,W3,91;92;94,84;87,planned
-84,Execution vs product outcome,A,W1,79,106,planned
-85,Business coverage matrix,A,W1,79,84,planned
+84,Execution vs product outcome,A,W1,79,106,partial
+85,Business coverage matrix,A,W1,79,84,partial
 86,Blind evaluation set,A,W4,91;92;94,85;87,planned
-87,Comparable conditions,A,W1,79,,planned
+87,Comparable conditions,A,W1,79,,partial
 88,Statistical uncertainty,A,W4,91;92;94,83;87,planned
-89,Stale evidence detection,A,W1,79,85;87,planned
+89,Stale evidence detection,A,W1,79,85;87,partial
 90,Independent reproduction,A,W4,91;92;94,87;107;108,planned
 91,Disposable laboratory,B,W2,81;84;85;87;89;106;105;107,105;106,planned
 92,Request to SQL correlation,B,W2,81;84;85;87;89;106;105;107,9;91,planned
@@ -103,9 +103,9 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 102,Task dependency graph,A,W3,91;92;94,84,planned
 103,Mixed version operation,D,W4,91;92;94,5;91;94,planned
 104,Alert routing,D,W4,91;92;94,48;95,planned
-105,Plugin isolation,D,W1,79,106,planned
-106,Adapter contract and conformance,A,W1,79,84,planned
-107,Public evidence privacy,D,W1,79,84,planned
+105,Plugin isolation,D,W1,79,106,partial
+106,Adapter contract and conformance,A,W1,79,84,partial
+107,Public evidence privacy,D,W1,79,84,partial
 108,Portable project exchange,A,W4,91;92;94,85;107,planned
 109,Aggregate budget,A,W4,91;92;94,84,planned
 110,Cost of waiting,A,W4,91;92;94,35;87;109,planned

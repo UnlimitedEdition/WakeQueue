@@ -1,5 +1,7 @@
 //! Local queue, validated data contracts, and explainable review decisions.
 //! No model calls, repository modifications, or network requests are made.
+pub mod check_import;
+pub mod checks;
 pub mod comparison;
 pub mod decision;
 pub mod model;

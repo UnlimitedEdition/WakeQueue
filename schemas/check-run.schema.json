@@ -1,0 +1,410 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "check-run.schema.json",
+  "title": "WakeQueue v1 imported check run",
+  "description": "Import-only producer declarations. Claims of measured/verified do not imply independent verification or permission to pass a gate. The importer additionally requires strict integer JSON syntax for schema_version, rejects duplicate object keys and duplicate case IDs (including different objects sharing an ID), requires every result ID in expected, and limits the original JSON to 1048576 bytes. IDs and digests are opaque metadata, not paths. An empty expected list is invalid; an empty results list is not a pass.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/token"
+        },
+        "version": {
+          "$ref": "#/$defs/token"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ]
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base_commit": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$(?![\\s\\S])"
+        },
+        "criteria_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "input_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "environment_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "base_commit",
+        "criteria_sha256",
+        "input_sha256",
+        "environment_sha256"
+      ]
+    },
+    "expected": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/expected"
+      },
+      "minItems": 1,
+      "maxItems": 1000,
+      "uniqueItems": true
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/result"
+      },
+      "maxItems": 1000,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "adapter",
+    "context",
+    "expected",
+    "results"
+  ],
+  "$defs": {
+    "token": {
+      "type": "string",
+      "maxLength": 80,
+      "minLength": 1,
+      "pattern": "^(?!.*\\.\\.)[a-z0-9](?:[a-z0-9._-]{0,78}[a-z0-9_-])?$(?![\\s\\S])"
+    },
+    "sha256": {
+      "type": "string",
+      "minLength": 64,
+      "maxLength": 64,
+      "pattern": "^[0-9a-f]{64}$(?![\\s\\S])"
+    },
+    "expected": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/token"
+        },
+        "required": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "required"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "enum": [
+            "measured",
+            "reported",
+            "demo"
+          ]
+        },
+        "validity": {
+          "enum": [
+            "verified",
+            "unverified",
+            "missing",
+            "stale"
+          ]
+        }
+      },
+      "required": [
+        "origin",
+        "validity"
+      ]
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/token"
+        },
+        "execution": {
+          "enum": [
+            "completed",
+            "blocked",
+            "cancelled",
+            "timeout",
+            "not_run"
+          ]
+        },
+        "criterion": {
+          "enum": [
+            "pass",
+            "fail",
+            "indeterminate",
+            "not_applicable"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "reason_code": {
+          "enum": [
+            null,
+            "not_applicable",
+            "tool_unavailable",
+            "environment_unavailable",
+            "input_unavailable",
+            "insufficient_evidence",
+            "cancelled",
+            "timeout",
+            "skipped",
+            "stale_evidence",
+            "invalid_evidence",
+            "criterion_failed"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "execution",
+        "criterion",
+        "evidence"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "execution"
+            ],
+            "properties": {
+              "execution": {
+                "not": {
+                  "const": "completed"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "criterion": {
+                "const": "indeterminate"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "criterion"
+            ],
+            "properties": {
+              "criterion": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "not_applicable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "criterion": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "tool_unavailable",
+                  "environment_unavailable",
+                  "input_unavailable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution": {
+                "const": "blocked"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "cancelled"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution": {
+                "const": "cancelled"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "timeout"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution": {
+                "const": "timeout"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "skipped"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "execution": {
+                "const": "not_run"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "stale_evidence"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evidence": {
+                "properties": {
+                  "validity": {
+                    "const": "stale"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "enum": [
+                  "invalid_evidence",
+                  "insufficient_evidence"
+                ]
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "criterion": {
+                    "const": "indeterminate"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "evidence": {
+                    "properties": {
+                      "validity": {
+                        "not": {
+                          "const": "verified"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reason_code"
+            ],
+            "properties": {
+              "reason_code": {
+                "const": "criterion_failed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "criterion": {
+                "const": "fail"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

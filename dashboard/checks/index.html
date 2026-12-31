@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Inspect the declared counts in a local WakeQueue check summary. Imported data is not verified evidence.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>WakeQueue · Check summary</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="summary.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to check summary</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">WQ</span>
+        <span><strong>WakeQueue</strong><small>Review desk</small></span>
+      </a>
+      <span class="local-label">Local · Offline</span>
+    </div>
+  </header>
+  <main id="main" class="container" tabindex="-1">
+    <section class="introduction" aria-labelledby="title">
+      <p class="eyebrow">CHECK SUMMARY / INSPECTOR</p>
+      <h1 id="title">Check the evidence gap.</h1>
+      <p class="description">Load a sanitized check summary from the WakeQueue CLI to inspect the counts and declared verdict. This viewer does not verify the execution, the evidence, or the release gate.</p>
+    </section>
+
+    <section class="trust-panel" aria-labelledby="trust-heading">
+      <div>
+        <p class="eyebrow">TRUST BOUNDARY</p>
+        <h2 id="trust-heading">Unverified import</h2>
+        <p>The summary's declaration is not an independent proof that checks passed. No imported summary can open the gate.</p>
+      </div>
+      <dl class="trust-states">
+        <div><dt>Verification</dt><dd id="verification">unverified_import</dd></div>
+        <div><dt>Gate</dt><dd id="gate">indeterminate</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel import-panel" aria-labelledby="import-heading">
+      <div>
+        <h2 id="import-heading">Import local JSON</h2>
+        <p>Choose a <code>CheckSummary</code> JSON file (up to 16 KiB). Only the eight specified summary fields are accepted. Raw reports, evidence, logs and paths are not accepted.</p>
+        <p class="import-guidance" id="file-guidance">No data is uploaded, executed, or persisted by this viewer.</p>
+      </div>
+      <div class="controls">
+        <button id="import-button" class="button primary" type="button" aria-describedby="file-guidance">Choose summary</button>
+        <button id="clear-button" class="button secondary" type="button" disabled>Clear summary</button>
+        <input id="summary-file" type="file" accept=".json,application/json" hidden aria-label="Choose a WakeQueue CheckSummary JSON file">
+      </div>
+      <p id="import-status" class="status" role="status">No summary loaded.</p>
+      <p id="import-error" class="error" role="alert" hidden></p>
+      <noscript><p class="error">JavaScript is required to inspect a local summary.</p></noscript>
+    </section>
+
+    <section id="summary" class="summary" aria-labelledby="summary-heading" hidden>
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">DECLARED DATA / NOT VERIFIED</p>
+          <h2 id="summary-heading">Imported counts</h2>
+        </div>
+        <div class="declared-verdict">
+          <span>Declared verdict</span>
+          <strong id="declared-verdict">—</strong>
+          <small>Not independently verified</small>
+        </div>
+      </div>
+      <dl class="metrics">
+        <div><dt>Expected</dt><dd id="expected-count">—</dd><span>Declared check count</span></div>
+        <div><dt>Required</dt><dd id="required-count">—</dd><span>Declared required checks</span></div>
+        <div><dt>Results</dt><dd id="result-count">—</dd><span>Declared result count</span></div>
+        <div><dt>Missing required</dt><dd id="missing-required">—</dd><span>Declared missing results</span></div>
+        <div><dt>Skips</dt><dd id="skips">—</dd><span>Declared skipped checks</span></div>
+      </dl>
+      <p class="caveat">These numbers describe the imported document, not observed test execution. Zero missing results does not establish that any required check passed.</p>
+    </section>
+  </main>
+  <footer class="container footer">
+    <span>WakeQueue · Check summary</span>
+    <a href="../index.html">Back to review desk</a>
+  </footer>
+</body>
+</html>

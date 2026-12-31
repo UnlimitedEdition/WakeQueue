@@ -54,3 +54,14 @@ rather than tying users to a new service.
 
 For public issues, use minimal reproducible examples. For a security issue,
 follow [SECURITY.md](../SECURITY.md) rather than publishing sensitive evidence.
+
+The development preview adds a small Node.js standard-library summary test suite to
+the manual gate. Real-browser checks additionally require a local Chromium and
+Playwright and remain opt-in via `WQ_BROWSER_TEST=1`.
+
+For a strictly offline Windows run use an already installed Rust toolchain and
+locally cached dependencies, set `$env:CARGO_NET_OFFLINE = "true"`, and do not
+install tools or packages as part of the gate. Platform-specific unsupported
+conformance probes cause a final exit code 2 (incomplete), after remaining
+checks execute. A nonzero failure remains a failure; a skipped FIFO probe on
+Windows is not a verified Unix file-boundary test.

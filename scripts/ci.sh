@@ -15,12 +15,14 @@ printf '\n[3/6] Rust tests\n'
 cargo test --workspace --locked --all-targets
 cargo test --workspace --locked --doc
 printf '\n[4/6] Integration boundaries, archives and evidence\n'
+python3 -B scripts/check_development_catalog.py
 python3 -B -I scripts/ci_tests.py
 python3 -B -m unittest discover -s lab -p test_wqlab.py -v
 python3 -B lab/wqlab.py check
 python3 -B lab/wqlab.py audit lab/evidence/starter-v1.json
 if [[ "${WQ_BROWSER_TEST:-0}" == 1 ]]; then
   node --test dashboard/tests/browser.test.cjs
+  node --test dashboard/checks/tests/browser.test.cjs
 else
   echo 'Browser gate not requested (set WQ_BROWSER_TEST=1 with local Playwright and Chromium).'
 fi
@@ -31,6 +33,8 @@ trap 'rm -f "$scratch/report.json"; rmdir "$scratch" 2>/dev/null || true' EXIT
 manifest="$(cargo metadata --locked --no-deps --format-version 1)"
 target="$(python3 -c 'import json,sys;print(json.load(sys.stdin)["target_directory"])' <<<"$manifest")"
 "$target/release/wakequeue" --help >/dev/null
+python3 -B tests/check-conformance/check_conformance.py --binary "$target/release/wakequeue"
+WQ_CLI_PATH="$target/release/wakequeue" node --test dashboard/checks/tests/summary.test.cjs dashboard/checks/tests/controller.test.cjs dashboard/checks/tests/cli-compat.test.cjs
 "$target/release/wakequeue" --queue examples/demo/queue.json report --model demo-model-v2 --date 2026-12-31 --out "$scratch/report.json"
 python3 -c 'import json,sys; assert isinstance(json.load(open(sys.argv[1], encoding="utf-8")),dict)' "$scratch/report.json"
 printf '\n[6/6] Distribution file manifest\n'

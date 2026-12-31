@@ -254,6 +254,12 @@ def build_package(out_dir, requested_target=None, toolchain_notices=None, test_t
     # Include the offline viewer so unpacking the archive is useful without Rust.
     for path in ("dashboard/index.html", "dashboard/styles.css", "dashboard/app.js",
                  "dashboard/sample-data.js", "dashboard/sample-report.json", "dashboard/sample-queue.json",
+                 "dashboard/checks/index.html", "dashboard/checks/styles.css",
+                 "dashboard/checks/app.js", "dashboard/checks/summary.js",
+                 "examples/check-run.json", "schemas/check-run.schema.json",
+                 "docs/check-evidence.md", "docs/development-plan.md", "docs/development-catalog.csv",
+                 "docs/development-evidence-w1.md",
+                 "docs/decisions/0001-import-only-check-evidence.md", "docs/decisions/0002-import-only-check-boundary.md",
                  "assets/logo.svg", "assets/banner.svg", "assets/review-desk.png",
                  "schemas/queue.schema.json", "schemas/attempt.schema.json",
                  "schemas/task.schema.json", "schemas/report.schema.json",

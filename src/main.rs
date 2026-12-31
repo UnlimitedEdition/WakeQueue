@@ -79,6 +79,14 @@ enum Commands {
         #[arg(long)]
         json: bool,
     },
+    /// Import a bounded check report and summarize its declared results (no verified pass).
+    ///
+    /// Exit 0 means the report was read, not that the product passed.
+    Check {
+        /// Local JSON report; never executes commands or updates the queue.
+        #[arg(long)]
+        input: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -251,6 +259,12 @@ fn execute(cli: Cli) -> Result<i32> {
                 }
                 println!("{}", snapshot.interpretation);
             }
+        }
+        Commands::Check { input } => {
+            // Do not propagate parser or I/O details: input is untrusted and may contain
+            // secrets even in syntactically valid identifiers or file names.
+            let summary = wakequeue::check_import::import(&input)?;
+            stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {
             task_id,

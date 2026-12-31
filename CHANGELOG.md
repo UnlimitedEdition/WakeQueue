@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.1 — development preview
+
+- Add a strictly bounded import-only check contract, independent conformance cases and a separate local check summary viewer. Imported evidence never opens a verified gate.
+- Document the staged audit development register; existing queue, report and verifier contracts remain unchanged. No live database checks or plugin execution are enabled.
+
 ## 0.1.0 — 2026-12-31 (first public preview)
 
 - Rust CLI for local queues, versioned task inputs, attempt recording, and
