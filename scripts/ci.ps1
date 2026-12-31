@@ -54,6 +54,7 @@ try {
     $ext = if ([Environment]::OSVersion.Platform -eq "Win32NT") { ".exe" } else { "" }
     $bin = Join-Path $target ("release/wakequeue" + $ext)
     Invoke-Checked $bin @("--help")
+    Invoke-Checked $python ($pythonArgs + @("-B", "-I", "scripts/check_result_projection.py", "--binary", $bin))
     # A platform-specific unsupported path probe is not a product failure, but
     # also is not a fully passed gate. Run remaining checks and return 2.
     $conformanceArgs = $pythonArgs + @("-B", "tests/check-conformance/check_conformance.py", "--binary", $bin)

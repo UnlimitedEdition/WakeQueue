@@ -3,7 +3,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 2,SQL execution plans,B,W2,81;84;85;87;89;106;105;107,91,partial
 3,RLS and tenant isolation,B,W2,81;84;85;87;89;106;105;107,85;91,planned
 4,Data integrity and invariants,B,W3,91;92;94,,partial
-5,Migration compatibility,B,W3,91;92;94,91,planned
+5,Migration compatibility,B,W3,91;92;94,91,partial
 6,Backup and isolated restore,B,W3,91;92;94,47;91,planned
 7,Lock and transaction analysis,B,W3,91;92;94,,planned
 8,Database growth,B,W3,91;92;94,,partial
@@ -15,7 +15,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 14,Webhook integration,C,W3,91;92;94,13;113,planned
 15,Dependency failure resilience,C,W3,91;92;94,,planned
 16,Bounded load testing,C,W3,91;92;94,91;105,planned
-17,Route coverage,E,W3,91;92;94,85;91;105,planned
+17,Route coverage,E,W3,91;92;94,85;91;105,partial
 18,Responsive coverage,E,W3,91;92;94,,partial
 19,Visual regressions,E,W3,91;92;94,,planned
 20,Accessibility checks,E,W3,91;92;94,,planned

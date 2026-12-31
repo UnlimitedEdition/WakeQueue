@@ -1,6 +1,6 @@
 [package]
 name = "wakequeue"
-version = "0.2.0-alpha.7"
+version = "0.2.0-alpha.8"
 edition = "2021"
 rust-version = "1.85"
 description = "Local-first, evidence-driven deferred work queue for software projects"
@@ -18,9 +18,9 @@ include = [
   "/docs/getting-started.md", "/docs/github-integration.md", "/docs/maintenance.md",
   "/docs/performance.md", "/docs/roadmap.md", "/docs/security-model.md",
   "/docs/check-evidence.md", "/docs/check-comparison.md", "/docs/dependency-graph.md", "/docs/evidence-freshness.md", "/docs/debt-triage.md", "/docs/budget-simulation.md", "/docs/native-windows-alpha2.md", "/docs/development-plan.md", "/docs/development-catalog.csv",
-  "/docs/development-evidence-w1.md", "/docs/development-evidence-w2-prep.md", "/docs/development-evidence-alpha3.md", "/docs/development-evidence-alpha4.md", "/docs/development-evidence-alpha5.md", "/docs/development-evidence-alpha6.md", "/docs/development-evidence-alpha7.md",
+  "/docs/development-evidence-w1.md", "/docs/development-evidence-w2-prep.md", "/docs/development-evidence-alpha3.md", "/docs/development-evidence-alpha4.md", "/docs/development-evidence-alpha5.md", "/docs/development-evidence-alpha6.md", "/docs/development-evidence-alpha7.md", "/docs/development-evidence-alpha8.md",
   "/docs/decisions/*.md", "/scripts/check_development_catalog.py",
-  "/scripts/check_offline_adapters.py", "/adapters/README.md",
+  "/scripts/check_offline_adapters.py", "/scripts/check_result_projection.py", "/adapters/README.md",
   "/adapters/postgres/*.py", "/adapters/postgres/*.md", "/adapters/postgres/fixtures/*.json", "/adapters/postgres/tests/*.py",
   "/adapters/api-workflows/*.py", "/adapters/api-workflows/*.md", "/adapters/api-workflows/fixtures/*.json", "/adapters/api-workflows/tests/*.py",
   "/adapters/i18n/*.py", "/adapters/i18n/*.md", "/adapters/i18n/fixtures/*.json", "/adapters/i18n/tests/*.py",
@@ -37,6 +37,9 @@ include = [
   "/adapters/doc-links/*.py", "/adapters/doc-links/*.md", "/adapters/doc-links/fixtures/*.json", "/adapters/doc-links/tests/*.py",
   "/adapters/license-inventory/*.py", "/adapters/license-inventory/*.md", "/adapters/license-inventory/fixtures/*.json", "/adapters/license-inventory/tests/*.py",
   "/adapters/browser-observations/*.py", "/adapters/browser-observations/*.md", "/adapters/browser-observations/fixtures/*.json", "/adapters/browser-observations/tests/*.py",
+  "/adapters/route-coverage/*.py", "/adapters/route-coverage/*.md", "/adapters/route-coverage/fixtures/*.json", "/adapters/route-coverage/tests/*.py",
+  "/adapters/result-contract/*.py", "/adapters/result-contract/*.md", "/adapters/result-contract/*.schema.json", "/adapters/result-contract/fixtures/*.json", "/adapters/result-contract/tests/*.py",
+  "/adapters/index-compatibility/*.py", "/adapters/index-compatibility/*.md", "/adapters/index-compatibility/fixtures/*.json", "/adapters/index-compatibility/tests/*.py",
   "/adapters/schema-drift/*.py", "/adapters/schema-drift/*.md", "/adapters/schema-drift/fixtures/*.json", "/adapters/schema-drift/tests/*.py",
   "/adapters/responsive/*.py", "/adapters/responsive/*.md", "/adapters/responsive/fixtures/*.json", "/adapters/responsive/tests/*.py",
   "/dashboard/index.html", "/dashboard/styles.css", "/dashboard/app.js",

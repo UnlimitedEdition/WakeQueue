@@ -27,6 +27,9 @@ laboratory remain separate work.
 | [responsive](responsive/README.md) | declared viewport/overflow/touch/sticky measurements | no actual browser or every-width coverage claim |
 | [schema-drift](schema-drift/README.md) | normalized declared schema/documentation comparison | no database queries, live metadata or verified schema |
 | [browser-observations](browser-observations/README.md) | explicitly declared console, page, HTTP and link observations | no browser execution, navigation or actual route observation |
+| [index-compatibility](index-compatibility/README.md) | literal declared B-tree shape preservation before/after | no SQL execution, optimizer behavior, DDL advice or actual migration verification |
+| [result-contract](result-contract/README.md) | shared bounded ordinal result-envelope reference and private native projection | no automatic adapters, runner, authentication or trust promotion |
+| [route-coverage](route-coverage/README.md) | declared route/role/device/locale/state matrix coverage | no actual route discovery, permissions, devices or live browser proof |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

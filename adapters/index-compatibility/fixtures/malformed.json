@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "policy": "literal_btree_prefix_v1",
+  "requirements": [],
+  "before": {},
+  "after": {}
+}

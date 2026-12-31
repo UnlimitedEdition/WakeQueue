@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "universe": {
+    "completeness": "declared_complete",
+    "route": [
+      "private-route-public",
+      "private-route-dashboard"
+    ],
+    "role": [
+      "private-role-visitor",
+      "private-role-operator"
+    ],
+    "device": [
+      "private-device-phone",
+      "private-device-desktop"
+    ],
+    "locale": [
+      "private-locale-sr",
+      "private-locale-en"
+    ],
+    "state": [
+      "private-state-initial",
+      "private-state-ready"
+    ]
+  },
+  "matrix": {
+    "completeness": "declared_complete",
+    "cells": [
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "advisory",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "excluded",
+        "exclusion_reason": "not_applicable"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "policy": "required",
+        "exclusion_reason": null
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "policy": "required",
+        "exclusion_reason": null
+      }
+    ]
+  },
+  "observations": {
+    "completeness": "declared_complete",
+    "cells": [
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-visitor",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-public",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-phone",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-sr",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-initial",
+        "capture": "recorded"
+      },
+      {
+        "route_id": "private-route-dashboard",
+        "role_id": "private-role-operator",
+        "device_id": "private-device-desktop",
+        "locale_id": "private-locale-en",
+        "state_id": "private-state-ready",
+        "capture": "recorded"
+      }
+    ]
+  }
+}

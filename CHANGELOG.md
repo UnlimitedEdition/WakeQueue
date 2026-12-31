@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.8 — development preview
+
+- Add a shared bounded ordinal result-envelope reference and a fixed native importer projection gate.
+- Compare literal declared PostgreSQL B-tree shapes and explicit route coverage matrices; no live database or browser claims.
+
 ## 0.2.0-alpha.7 — development preview
 
 - Compare normalized declared schema and documentation inventories.

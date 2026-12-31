@@ -119,7 +119,12 @@ artifact digests, not real Git or file provenance. See
 [alpha 4 evidence](docs/development-evidence-alpha4.md) and
 [alpha 5 evidence](docs/development-evidence-alpha5.md) and
 [alpha 6 evidence](docs/development-evidence-alpha6.md) and
-[alpha 7 evidence](docs/development-evidence-alpha7.md).
+[alpha 7 evidence](docs/development-evidence-alpha7.md) and
+[alpha 8 evidence](docs/development-evidence-alpha8.md).
+The [shared ordinal result contract](adapters/result-contract/README.md)
+provides a reviewed declaration format with an explicit private projection to
+the native check importer. It does not execute or automatically discover
+adapters, and cannot elevate assertions into verified evidence.
 Replay declared reservations with [budget-simulation](docs/budget-simulation.md);
 this never authorizes actual spending or execution.
 

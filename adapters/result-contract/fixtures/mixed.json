@@ -1,0 +1,126 @@
+{
+  "plan": {
+    "adapter": {
+      "id": "api-workflows",
+      "version": "ordinal-v1"
+    },
+    "context": {
+      "base_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "criteria_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "environment_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "input_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "expected": [
+      {
+        "ordinal": 1,
+        "required": true
+      },
+      {
+        "ordinal": 2,
+        "required": true
+      },
+      {
+        "ordinal": 3,
+        "required": true
+      },
+      {
+        "ordinal": 4,
+        "required": true
+      },
+      {
+        "ordinal": 5,
+        "required": true
+      },
+      {
+        "ordinal": 6,
+        "required": false
+      },
+      {
+        "ordinal": 7,
+        "required": false
+      },
+      {
+        "ordinal": 8,
+        "required": false
+      },
+      {
+        "ordinal": 9,
+        "required": false
+      }
+    ]
+  },
+  "plan_sha256": "ab39112e560ffc7e18a66e9d12007bfab6d8ad9f403ed81902066c54ded8923a",
+  "results": [
+    {
+      "criterion": "pass",
+      "evidence": {
+        "declared_validity": "verified",
+        "origin": "measured"
+      },
+      "execution": "completed",
+      "ordinal": 1,
+      "reason_code": null
+    },
+    {
+      "criterion": "fail",
+      "evidence": {
+        "declared_validity": "unverified",
+        "origin": "reported"
+      },
+      "execution": "completed",
+      "ordinal": 2,
+      "reason_code": "criterion_failed"
+    },
+    {
+      "criterion": "indeterminate",
+      "evidence": {
+        "declared_validity": "missing",
+        "origin": "reported"
+      },
+      "execution": "blocked",
+      "ordinal": 3,
+      "reason_code": "environment_unavailable"
+    },
+    {
+      "criterion": "indeterminate",
+      "evidence": {
+        "declared_validity": "missing",
+        "origin": "reported"
+      },
+      "execution": "not_run",
+      "ordinal": 4,
+      "reason_code": "skipped"
+    },
+    {
+      "criterion": "fail",
+      "evidence": {
+        "declared_validity": "unverified",
+        "origin": "demo"
+      },
+      "execution": "completed",
+      "ordinal": 6,
+      "reason_code": "criterion_failed"
+    },
+    {
+      "criterion": "not_applicable",
+      "evidence": {
+        "declared_validity": "unverified",
+        "origin": "reported"
+      },
+      "execution": "completed",
+      "ordinal": 7,
+      "reason_code": "not_applicable"
+    },
+    {
+      "criterion": "indeterminate",
+      "evidence": {
+        "declared_validity": "stale",
+        "origin": "reported"
+      },
+      "execution": "completed",
+      "ordinal": 8,
+      "reason_code": "stale_evidence"
+    }
+  ],
+  "schema_version": 1
+}

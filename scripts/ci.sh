@@ -44,6 +44,7 @@ trap 'rm -f "$scratch/report.json"; rmdir "$scratch" 2>/dev/null || true' EXIT
 manifest="$(cargo metadata --locked --no-deps --format-version 1)"
 target="$(python3 -c 'import json,sys;print(json.load(sys.stdin)["target_directory"])' <<<"$manifest")"
 "$target/release/wakequeue" --help >/dev/null
+python3 -B -I scripts/check_result_projection.py --binary "$target/release/wakequeue"
 if python3 -B tests/check-conformance/check_conformance.py --binary "$target/release/wakequeue"; then
   :
 else

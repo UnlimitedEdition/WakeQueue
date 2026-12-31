@@ -1,0 +1,678 @@
+{
+  "after": {
+    "coverage": "complete",
+    "indexes": [
+      {
+        "definition_complete": true,
+        "id": "index_a_replacement",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "payload",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_a",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_b",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "second",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_b",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_c",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_c",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": false,
+        "id": "index_e",
+        "includes": [],
+        "keys": [],
+        "live": true,
+        "method": "btree",
+        "options_id": null,
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_e",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_f",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": "some_predicate",
+        "ready": true,
+        "relation_id": "relation_f",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_g",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_g",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_h",
+        "includes": [
+          "first"
+        ],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "expression",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_h",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_i",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_i",
+        "topology": "partitioned",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_j",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": "collation_two",
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_j",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_k",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_k",
+        "topology": "ordinary",
+        "valid": true
+      }
+    ],
+    "normalization": "opaque-catalog-v1",
+    "scope_id": "synthetic_scope",
+    "server_major": 17
+  },
+  "before": {
+    "coverage": "complete",
+    "indexes": [
+      {
+        "definition_complete": true,
+        "id": "index_a",
+        "includes": [
+          "payload"
+        ],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_a",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_b",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "second",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_b",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_e",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_e",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_f",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": "other_predicate",
+        "ready": true,
+        "relation_id": "relation_f",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_g",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_g",
+        "topology": "ordinary",
+        "valid": false
+      },
+      {
+        "definition_complete": true,
+        "id": "index_h",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "expression",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_h",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_i",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_i",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_j",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": "collation_one",
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_standard",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_j",
+        "topology": "ordinary",
+        "valid": true
+      },
+      {
+        "definition_complete": true,
+        "id": "index_k",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "first",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "ops_default",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "options_id": "options_special",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "relation_k",
+        "topology": "ordinary",
+        "valid": true
+      }
+    ],
+    "normalization": "opaque-catalog-v1",
+    "scope_id": "synthetic_scope",
+    "server_major": 17
+  },
+  "policy": "literal_btree_prefix_v1",
+  "requirements": [
+    {
+      "id": "requirement_a",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_a",
+      "required_columns": [
+        "payload"
+      ]
+    },
+    {
+      "id": "requirement_b",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        },
+        {
+          "collation_id": null,
+          "identity": "second",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_b",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_c",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_c",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_d",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_d",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_e",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_e",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_f",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": "some_predicate",
+      "relation_id": "relation_f",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_g",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_g",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_h",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "expression",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_h",
+      "required_columns": [
+        "first"
+      ]
+    },
+    {
+      "id": "requirement_i",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_i",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_j",
+      "keys": [
+        {
+          "collation_id": "collation_one",
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_standard",
+      "predicate_id": null,
+      "relation_id": "relation_j",
+      "required_columns": []
+    },
+    {
+      "id": "requirement_k",
+      "keys": [
+        {
+          "collation_id": null,
+          "identity": "first",
+          "kind": "column",
+          "nulls": "last",
+          "opclass_id": "ops_default",
+          "order": "asc"
+        }
+      ],
+      "options_id": "options_special",
+      "predicate_id": null,
+      "relation_id": "relation_k",
+      "required_columns": []
+    }
+  ],
+  "schema_version": 1,
+  "source": "synthetic"
+}
