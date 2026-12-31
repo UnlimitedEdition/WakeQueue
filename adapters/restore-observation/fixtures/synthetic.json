@@ -1,0 +1,197 @@
+{
+  "after": {
+    "correlation": {
+      "artifact_id": "synthetic_artifact",
+      "profile_id": "invented_utf8_row_profile",
+      "run_id": "synthetic_run",
+      "scope_id": "synthetic_scope",
+      "source_instance_id": "synthetic_source_instance",
+      "source_snapshot_id": "synthetic_source_snapshot",
+      "target_instance_id": "synthetic_target_instance",
+      "target_snapshot_id": "synthetic_target_snapshot"
+    },
+    "coverage": "complete",
+    "instance_id": "synthetic_target_instance",
+    "snapshot_id": "synthetic_target_snapshot",
+    "tables": [
+      {
+        "id": "table_a",
+        "row_count": 2,
+        "row_digest_sha256": "498df273324bee201df861e314588ff29b6ed8b15f11e3307430076d1f93c7ab"
+      },
+      {
+        "id": "table_b",
+        "row_count": 1,
+        "row_digest_sha256": "67edd045f43bbf3a3e6ec1419f8f54c8653865e9a78918ad115cdc891b5b0abb"
+      },
+      {
+        "id": "table_c",
+        "row_count": 2,
+        "row_digest_sha256": "498df273324bee201df861e314588ff29b6ed8b15f11e3307430076d1f93c7ab"
+      },
+      {
+        "id": "table_e",
+        "row_count": 1,
+        "row_digest_sha256": "fa09f48e5746b63087c403b599ddd574367f6957eb3b93f94e7b722f5e6914ba"
+      },
+      {
+        "id": "table_f",
+        "row_count": 1,
+        "row_digest_sha256": null
+      },
+      {
+        "id": "table_g",
+        "row_count": 0,
+        "row_digest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "table_h",
+        "row_count": 2,
+        "row_digest_sha256": "615f69ed4e249a34955fc08be20fc324c06462f6ae8b817d22280505adca9209"
+      },
+      {
+        "id": "table_i",
+        "row_count": null,
+        "row_digest_sha256": "5b0c3eda504d491f7d607c29bac87e9ac57ea3ff63c10bfd9ca4e0e921c57b08"
+      },
+      {
+        "id": "table_j",
+        "row_count": null,
+        "row_digest_sha256": null
+      }
+    ]
+  },
+  "before": {
+    "correlation": {
+      "artifact_id": "synthetic_artifact",
+      "profile_id": "invented_utf8_row_profile",
+      "run_id": "synthetic_run",
+      "scope_id": "synthetic_scope",
+      "source_instance_id": "synthetic_source_instance",
+      "source_snapshot_id": "synthetic_source_snapshot",
+      "target_instance_id": "synthetic_target_instance",
+      "target_snapshot_id": "synthetic_target_snapshot"
+    },
+    "coverage": "complete",
+    "instance_id": "synthetic_source_instance",
+    "snapshot_id": "synthetic_source_snapshot",
+    "tables": [
+      {
+        "id": "table_a",
+        "row_count": 2,
+        "row_digest_sha256": "498df273324bee201df861e314588ff29b6ed8b15f11e3307430076d1f93c7ab"
+      },
+      {
+        "id": "table_b",
+        "row_count": 1,
+        "row_digest_sha256": "615f69ed4e249a34955fc08be20fc324c06462f6ae8b817d22280505adca9209"
+      },
+      {
+        "id": "table_c",
+        "row_count": 1,
+        "row_digest_sha256": "615f69ed4e249a34955fc08be20fc324c06462f6ae8b817d22280505adca9209"
+      },
+      {
+        "id": "table_d",
+        "row_count": 1,
+        "row_digest_sha256": "600216153fa9e0ba657fd6bab2390034a1d7dfecdc2cb69d1a932b935430acc0"
+      },
+      {
+        "id": "table_f",
+        "row_count": 1,
+        "row_digest_sha256": "1ee8e8ae492b0facf1929d25fdc2a4fc9ff60ccccb9e2a960bc4d1a3f4604511"
+      },
+      {
+        "id": "table_g",
+        "row_count": 0,
+        "row_digest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "id": "table_h",
+        "row_count": 1,
+        "row_digest_sha256": "615f69ed4e249a34955fc08be20fc324c06462f6ae8b817d22280505adca9209"
+      },
+      {
+        "id": "table_i",
+        "row_count": null,
+        "row_digest_sha256": "615f69ed4e249a34955fc08be20fc324c06462f6ae8b817d22280505adca9209"
+      },
+      {
+        "id": "table_j",
+        "row_count": null,
+        "row_digest_sha256": null
+      }
+    ]
+  },
+  "digest_scheme": "length_framed_rows_sha256_v1",
+  "plan": {
+    "artifact_id": "synthetic_artifact",
+    "profile_id": "invented_utf8_row_profile",
+    "run_id": "synthetic_run",
+    "scope_id": "synthetic_scope",
+    "source_instance_id": "synthetic_source_instance",
+    "source_snapshot_id": "synthetic_source_snapshot",
+    "target_instance_id": "synthetic_target_instance",
+    "target_snapshot_id": "synthetic_target_snapshot"
+  },
+  "schema_version": 1,
+  "source": "synthetic",
+  "steps": [
+    {
+      "correlation": {
+        "artifact_id": "synthetic_artifact",
+        "profile_id": "invented_utf8_row_profile",
+        "run_id": "synthetic_run",
+        "scope_id": "synthetic_scope",
+        "source_instance_id": "synthetic_source_instance",
+        "source_snapshot_id": "synthetic_source_snapshot",
+        "target_instance_id": "synthetic_target_instance",
+        "target_snapshot_id": "synthetic_target_snapshot"
+      },
+      "stage": "source_capture",
+      "state": "completed"
+    },
+    {
+      "correlation": {
+        "artifact_id": "synthetic_artifact",
+        "profile_id": "invented_utf8_row_profile",
+        "run_id": "synthetic_run",
+        "scope_id": "synthetic_scope",
+        "source_instance_id": "synthetic_source_instance",
+        "source_snapshot_id": "synthetic_source_snapshot",
+        "target_instance_id": "synthetic_target_instance",
+        "target_snapshot_id": "synthetic_target_snapshot"
+      },
+      "stage": "backup",
+      "state": "completed"
+    },
+    {
+      "correlation": {
+        "artifact_id": "synthetic_artifact",
+        "profile_id": "invented_utf8_row_profile",
+        "run_id": "synthetic_run",
+        "scope_id": "synthetic_scope",
+        "source_instance_id": "synthetic_source_instance",
+        "source_snapshot_id": "synthetic_source_snapshot",
+        "target_instance_id": "synthetic_target_instance",
+        "target_snapshot_id": "synthetic_target_snapshot"
+      },
+      "stage": "restore",
+      "state": "completed"
+    },
+    {
+      "correlation": {
+        "artifact_id": "synthetic_artifact",
+        "profile_id": "invented_utf8_row_profile",
+        "run_id": "synthetic_run",
+        "scope_id": "synthetic_scope",
+        "source_instance_id": "synthetic_source_instance",
+        "source_snapshot_id": "synthetic_source_snapshot",
+        "target_instance_id": "synthetic_target_instance",
+        "target_snapshot_id": "synthetic_target_snapshot"
+      },
+      "stage": "target_capture",
+      "state": "completed"
+    }
+  ]
+}

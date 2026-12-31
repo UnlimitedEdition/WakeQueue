@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "expected": {
+    "schema_version": 1,
+    "scope_id": "fixture-scope",
+    "completeness": "declared_complete",
+    "build_context": {
+      "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "target_id": "demo-target",
+      "lockfile_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "build_inputs_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "entries": [
+      {
+        "id": "demo-empty",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "byte_count": 0
+      },
+      {
+        "id": "demo-abc",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "byte_count": 3
+      },
+      {
+        "id": "demo-mutated",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "byte_count": 3
+      },
+      {
+        "id": "demo-size",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "byte_count": 4
+      },
+      {
+        "id": "demo-nohash",
+        "sha256": null,
+        "byte_count": 3
+      },
+      {
+        "id": "demo-unavailable",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "byte_count": 3
+      },
+      {
+        "id": "demo-missing",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "byte_count": 3
+      },
+      {
+        "id": "demo-nosize",
+        "sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "byte_count": null
+      },
+      {
+        "id": "demo-no-reference",
+        "sha256": null,
+        "byte_count": null
+      }
+    ]
+  },
+  "observed": {
+    "schema_version": 1,
+    "scope_id": "fixture-scope",
+    "completeness": "declared_complete",
+    "build_context": {
+      "source_commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "target_id": "other-demo-target",
+      "lockfile_sha256": null,
+      "build_inputs_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    "entries": [
+      {
+        "id": "demo-empty",
+        "content_base64": ""
+      },
+      {
+        "id": "demo-abc",
+        "content_base64": "YWJj"
+      },
+      {
+        "id": "demo-mutated",
+        "content_base64": "YWJi"
+      },
+      {
+        "id": "demo-size",
+        "content_base64": "YWJj"
+      },
+      {
+        "id": "demo-nohash",
+        "content_base64": "YWJj"
+      },
+      {
+        "id": "demo-unavailable",
+        "content_base64": null
+      },
+      {
+        "id": "demo-nosize",
+        "content_base64": "YWJj"
+      },
+      {
+        "id": "demo-no-reference",
+        "content_base64": ""
+      },
+      {
+        "id": "demo-extra",
+        "content_base64": "eA=="
+      }
+    ]
+  }
+}

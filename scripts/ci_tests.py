@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Boundary tests for report staging and host-package assembly; no network."""
+import csv
 import importlib.util
 import json
 import os
@@ -24,6 +25,7 @@ def module(filename):
 
 report = module("ci_report")
 package = module("ci_package")
+catalog = module("check_development_catalog")
 
 
 @unittest.skipUnless(sys.platform == "linux", "action supports Linux runners")
@@ -140,6 +142,47 @@ class Packaging(unittest.TestCase):
                 "../private.txt": "0" * 64}}), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "unexpected lab manifest path"):
                 package.lab_content(root)
+
+
+class EvidenceIndex(unittest.TestCase):
+    def setUp(self):
+        self.rows = [{"id": "1", "status": "partial"}, {"id": "2", "status": "planned"}]
+        self.item = {"id": "1", "evidence_file": "docs/development-evidence-w1.md",
+                     "implemented_slice": "declared input", "remaining_evidence": "actual capture"}
+
+    def test_current_catalog_index_exact(self):
+        with catalog.CATALOG.open(newline="", encoding="utf-8") as stream:
+            rows = list(csv.DictReader(stream))
+        with catalog.EVIDENCE_INDEX.open(newline="", encoding="utf-8") as stream:
+            index = list(csv.DictReader(stream))
+        catalog.validate(rows)
+        catalog.validate_evidence(rows, index, ROOT)
+
+    def test_missing_duplicate_or_planned_id_refused(self):
+        for entries in ([], [self.item, self.item], [self.item, {**self.item, "id": "2"}]):
+            with self.subTest(entries=entries):
+                with self.assertRaises(ValueError):
+                    catalog.validate_evidence(self.rows, entries, ROOT)
+
+    def test_pointer_must_be_named_review_inside_docs(self):
+        for path in ("../private.md", "/tmp/document.md", "docs/development-evidence-alpha99999.md"):
+            with self.subTest(path=path):
+                with self.assertRaises(ValueError):
+                    catalog.validate_evidence(self.rows, [{**self.item, "evidence_file": path}], ROOT)
+
+    def test_review_pointer_may_not_follow_symlink(self):
+        original = Path.is_symlink
+        def simulated(path):
+            return path == ROOT / self.item["evidence_file"] or original(path)
+        with patch.object(Path, "is_symlink", simulated):
+            with self.assertRaises(ValueError):
+                catalog.validate_evidence(self.rows, [self.item], ROOT)
+
+    def test_noncanonical_id_and_empty_remaining_work_refused(self):
+        for update in ({"id": "01"}, {"remaining_evidence": ""}, {"extra": "unexpected"}):
+            with self.subTest(update=update):
+                with self.assertRaises(ValueError):
+                    catalog.validate_evidence(self.rows, [{**self.item, **update}], ROOT)
 
 
 class RepositoryPolicy(unittest.TestCase):

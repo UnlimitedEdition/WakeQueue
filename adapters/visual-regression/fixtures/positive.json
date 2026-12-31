@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "expected": [
+    {
+      "case_id": "fixture-identical",
+      "required": true,
+      "identity": {
+        "route_id": "fixture-route",
+        "state_id": "fixture-state",
+        "config_id": "fixture-config",
+        "viewport_width_css_px": 390,
+        "viewport_height_css_px": 844,
+        "grid_width_px": 3,
+        "grid_height_px": 2
+      },
+      "threshold": {
+        "channel_tolerance": 0,
+        "max_changed_ppm": 0,
+        "max_masked_ppm": 0,
+        "max_absolute_channel_delta": null
+      },
+      "masks": []
+    },
+    {
+      "case_id": "fixture-tolerated",
+      "required": true,
+      "identity": {
+        "route_id": "fixture-route",
+        "state_id": "fixture-state",
+        "config_id": "fixture-config",
+        "viewport_width_css_px": 390,
+        "viewport_height_css_px": 844,
+        "grid_width_px": 3,
+        "grid_height_px": 2
+      },
+      "threshold": {
+        "channel_tolerance": 2,
+        "max_changed_ppm": 200000,
+        "max_masked_ppm": 200000,
+        "max_absolute_channel_delta": 3
+      },
+      "masks": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 1,
+          "height": 1
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "case_id": "fixture-identical",
+      "baseline": {
+        "capture": "recorded",
+        "identity": {
+          "route_id": "fixture-route",
+          "state_id": "fixture-state",
+          "config_id": "fixture-config",
+          "viewport_width_css_px": 390,
+          "viewport_height_css_px": 844,
+          "grid_width_px": 3,
+          "grid_height_px": 2
+        },
+        "rgba_base64": "FCg8/xQoPP8UKDz/FCg8/xQoPP8UKDz/"
+      },
+      "candidate": {
+        "capture": "recorded",
+        "identity": {
+          "route_id": "fixture-route",
+          "state_id": "fixture-state",
+          "config_id": "fixture-config",
+          "viewport_width_css_px": 390,
+          "viewport_height_css_px": 844,
+          "grid_width_px": 3,
+          "grid_height_px": 2
+        },
+        "rgba_base64": "FCg8/xQoPP8UKDz/FCg8/xQoPP8UKDz/"
+      }
+    },
+    {
+      "case_id": "fixture-tolerated",
+      "baseline": {
+        "capture": "recorded",
+        "identity": {
+          "route_id": "fixture-route",
+          "state_id": "fixture-state",
+          "config_id": "fixture-config",
+          "viewport_width_css_px": 390,
+          "viewport_height_css_px": 844,
+          "grid_width_px": 3,
+          "grid_height_px": 2
+        },
+        "rgba_base64": "FCg8/xQoPP8UKDz/FCg8/xQoPP8UKDz/"
+      },
+      "candidate": {
+        "capture": "recorded",
+        "identity": {
+          "route_id": "fixture-route",
+          "state_id": "fixture-state",
+          "config_id": "fixture-config",
+          "viewport_width_css_px": 390,
+          "viewport_height_css_px": 844,
+          "grid_width_px": 3,
+          "grid_height_px": 2
+        },
+        "rgba_base64": "/yg8/xYoPP8XKDz/FCg8/xQoPP8UKDz/"
+      }
+    }
+  ]
+}

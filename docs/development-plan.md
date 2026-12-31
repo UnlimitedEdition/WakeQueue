@@ -2,7 +2,10 @@
 
 The [catalog](development-catalog.csv) preserves 113 work-item IDs, ownership,
 planned delivery waves and dependencies. It is a backlog and coverage register,
-not an implemented-feature list. All work must have independently reviewable
+not an implemented-feature list. The [evidence index](development-evidence-index.csv)
+links each progressed item to its review record and its outstanding
+acceptance evidence; the catalog remains the authoritative status.
+All work must have independently reviewable
 acceptance evidence. No item is complete simply because a plan, a parser or a
 fixture exists.
 

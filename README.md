@@ -120,7 +120,10 @@ artifact digests, not real Git or file provenance. See
 [alpha 5 evidence](docs/development-evidence-alpha5.md) and
 [alpha 6 evidence](docs/development-evidence-alpha6.md) and
 [alpha 7 evidence](docs/development-evidence-alpha7.md) and
-[alpha 8 evidence](docs/development-evidence-alpha8.md).
+[alpha 8 evidence](docs/development-evidence-alpha8.md) and
+[alpha 9 evidence](docs/development-evidence-alpha9.md).
+See the [development evidence index](docs/development-evidence-index.csv)
+for every progressed item and outstanding proof.
 The [shared ordinal result contract](adapters/result-contract/README.md)
 provides a reviewed declaration format with an explicit private projection to
 the native check importer. It does not execute or automatically discover

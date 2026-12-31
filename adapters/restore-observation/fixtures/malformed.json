@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "digest_scheme": "length_framed_rows_sha256_v1",
+  "plan": {},
+  "steps": [],
+  "before": null,
+  "after": null
+}

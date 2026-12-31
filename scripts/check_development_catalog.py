@@ -1,10 +1,15 @@
 #!/usr/bin/env python3
 """Validate the ownership and wave gates of the development register."""
 import csv
+import re
 from collections import Counter
 from pathlib import Path
 
-CATALOG = Path(__file__).resolve().parents[1] / "docs" / "development-catalog.csv"
+ROOT = Path(__file__).resolve().parents[1]
+CATALOG = ROOT / "docs" / "development-catalog.csv"
+EVIDENCE_INDEX = ROOT / "docs" / "development-evidence-index.csv"
+EVIDENCE_FIELDS = {"id", "evidence_file", "implemented_slice", "remaining_evidence"}
+EVIDENCE_PATH = re.compile(r"docs/development-evidence-(?:w1|w2-prep|alpha[1-9][0-9]*)\.md\Z")
 OWNERSHIP = {"A": 27, "B": 20, "C": 22, "D": 20, "E": 16, "F": 8}
 STATES = {"planned", "partial", "implemented", "verified", "blocked"}
 
@@ -35,11 +40,38 @@ def validate(rows):
                 raise ValueError(f"non-earlier prerequisite for item {item}")
 
 
+def validate_evidence(rows, index_rows, root):
+    """Require one review pointer per progressed item, not proof of acceptance."""
+    expected_ids = [int(row["id"]) for row in rows if row["status"] != "planned"]
+    actual_ids = []
+    for item in index_rows:
+        if (set(item) != EVIDENCE_FIELDS
+                or any(not isinstance(v, str) or not v.strip() for v in item.values())):
+            raise ValueError("invalid evidence index row")
+        if not re.fullmatch(r"[1-9][0-9]{0,2}", item["id"]):
+            raise ValueError("invalid evidence index ID")
+        actual_ids.append(int(item["id"]))
+        path = item["evidence_file"]
+        candidate = root / path
+        if (not EVIDENCE_PATH.fullmatch(path)
+                or (root / "docs").is_symlink() or candidate.is_symlink()
+                or not candidate.is_file()
+                or not candidate.resolve().is_relative_to(root.resolve())):
+            raise ValueError("missing or invalid review pointer")
+    if actual_ids != expected_ids:
+        raise ValueError("evidence index must cover progressed IDs exactly and in order")
+
+
 def main():
     with CATALOG.open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     validate(rows)
-    print(f"Development register: {len(rows)} unique IDs; ownership and wave gates valid.")
+    with EVIDENCE_INDEX.open(newline="", encoding="utf-8") as stream:
+        reader = csv.DictReader(stream)
+        if set(reader.fieldnames or ()) != EVIDENCE_FIELDS or len(reader.fieldnames or ()) != len(EVIDENCE_FIELDS):
+            raise ValueError("invalid evidence index header")
+        validate_evidence(rows, list(reader), ROOT)
+    print(f"Development register: {len(rows)} unique IDs; ownership, wave gates and evidence pointers valid.")
     print("Implementation status:", dict(sorted(Counter(row["status"] for row in rows).items())))
 
 

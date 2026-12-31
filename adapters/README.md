@@ -5,8 +5,9 @@ These explicitly invoked, standard-library Python reference evaluators are
 collectors. They consume bounded, already supplied synthetic or redacted data.
 They do not connect to a database, execute SQL, visit a website, send mail,
 make a charge or alter a project. Their output cannot be submitted as verified
-evidence. The common CheckRun integration and a genuinely isolated live
-laboratory remain separate work.
+evidence. A shared ordinal reference now projects explicitly to CheckRun;
+individual producer mappings and a genuinely isolated live laboratory
+remain separate work.
 
 | Directory | Initial scope | Current limitation |
 | --- | --- | --- |
@@ -30,6 +31,9 @@ laboratory remain separate work.
 | [index-compatibility](index-compatibility/README.md) | literal declared B-tree shape preservation before/after | no SQL execution, optimizer behavior, DDL advice or actual migration verification |
 | [result-contract](result-contract/README.md) | shared bounded ordinal result-envelope reference and private native projection | no automatic adapters, runner, authentication or trust promotion |
 | [route-coverage](route-coverage/README.md) | declared route/role/device/locale/state matrix coverage | no actual route discovery, permissions, devices or live browser proof |
+| [restore-observation](restore-observation/README.md) | declared correlated restore steps and table count/digest snapshot comparison | no backup/restore execution, database access, isolation or actual data integrity verification |
+| [distribution-integrity](distribution-integrity/README.md) | supplied synthetic bytes hash/size versus declared manifest | no actual artifact collection, authenticity or release certification |
+| [visual-regression](visual-regression/README.md) | explicit small RGBA arrays, masks and exact integer pixel thresholds | no screenshot capture, actual device comparison, perceptual or visual-quality claim |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.9 — development preview
+
+- Compare declared restore observations, synthetic artifact bytes, and bounded RGBA visual changes.
+- Add a checked evidence index linking every progressed work item to its review and outstanding acceptance proof.
+
 ## 0.2.0-alpha.8 — development preview
 
 - Add a shared bounded ordinal result-envelope reference and a fixed native importer projection gate.

@@ -175,6 +175,10 @@ Run `{call} --help` for all commands. The binary is not a sandbox. Never run
 test commands or code that you do not trust. Ordinary reporting does not run
 task commands or contact remote services.
 
+The development evidence index and its review records are included. Some
+review records reference the complete source checkout (including Python
+adapters); the native archive is a binary bundle, not that source tree.
+
 - [Full instructions, source and experiments](https://github.com/UnlimitedEdition/WakeQueue)
 - [Decision policy](https://github.com/UnlimitedEdition/WakeQueue/blob/main/docs/decision-policy.md)
 - [Security model](https://github.com/UnlimitedEdition/WakeQueue/blob/main/docs/security-model.md)
@@ -263,7 +267,12 @@ def build_package(out_dir, requested_target=None, toolchain_notices=None, test_t
                  "examples/budget-manifest.json", "schemas/budget-manifest.schema.json", "docs/budget-simulation.md",
                  "examples/debt-triage.json", "schemas/debt-triage.schema.json", "docs/debt-triage.md",
                  "docs/check-evidence.md", "docs/check-comparison.md", "docs/development-plan.md", "docs/development-catalog.csv",
-                 "docs/development-evidence-w1.md",
+                 "docs/development-evidence-index.csv",
+                 "docs/development-evidence-w1.md", "docs/development-evidence-w2-prep.md",
+                 "docs/development-evidence-alpha3.md", "docs/development-evidence-alpha4.md",
+                 "docs/development-evidence-alpha5.md", "docs/development-evidence-alpha6.md",
+                 "docs/development-evidence-alpha7.md", "docs/development-evidence-alpha8.md",
+                 "docs/development-evidence-alpha9.md",
                  "docs/decisions/0001-import-only-check-evidence.md", "docs/decisions/0002-import-only-check-boundary.md",
                  "assets/logo.svg", "assets/banner.svg", "assets/review-desk.png",
                  "schemas/queue.schema.json", "schemas/attempt.schema.json",

@@ -4,7 +4,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 3,RLS and tenant isolation,B,W2,81;84;85;87;89;106;105;107,85;91,planned
 4,Data integrity and invariants,B,W3,91;92;94,,partial
 5,Migration compatibility,B,W3,91;92;94,91,partial
-6,Backup and isolated restore,B,W3,91;92;94,47;91,planned
+6,Backup and isolated restore,B,W3,91;92;94,47;91,partial
 7,Lock and transaction analysis,B,W3,91;92;94,,planned
 8,Database growth,B,W3,91;92;94,,partial
 9,API contracts,C,W2,81;84;85;87;89;106;105;107,84;91;94,partial
@@ -17,7 +17,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 16,Bounded load testing,C,W3,91;92;94,91;105,planned
 17,Route coverage,E,W3,91;92;94,85;91;105,partial
 18,Responsive coverage,E,W3,91;92;94,,partial
-19,Visual regressions,E,W3,91;92;94,,planned
+19,Visual regressions,E,W3,91;92;94,,partial
 20,Accessibility checks,E,W3,91;92;94,,planned
 21,Console and link checks,E,W3,91;92;94,,partial
 22,Technical SEO and structured data,E,W3,91;92;94,,partial
@@ -74,7 +74,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 73,Dependency version compatibility,D,W4,91;92;94,74;87;105,planned
 74,Public API compatibility,D,W3,91;92;94,9;87,planned
 75,Reproducible builds,D,W4,91;92;94,,planned
-76,Distribution integrity,D,W3,91;92;94,,planned
+76,Distribution integrity,D,W3,91;92;94,,partial
 77,Dependency graph changes,D,W3,91;92;94,,partial
 78,Technology lifecycle,F,W3,91;92;94,73;77,planned
 79,Architecture decision records,F,W0,,,partial
