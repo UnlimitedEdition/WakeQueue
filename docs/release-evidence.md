@@ -1,6 +1,6 @@
 # WakeQueue 0.1.0 — local verification record
 
-Checked on 31 December 2026, before public source publication. This is a report
+Checked on 31 December 2026, including a clean clone of the published source. This is a report
 of the tests run, not a certification or a guarantee of future behavior.
 
 | Check | Observed result |
@@ -15,7 +15,8 @@ of the tests run, not a certification or a guarantee of future behavior.
 | Frozen starter receipt regrade | 28/64 cases; 0/8 entire tasks |
 | Catalog pilot replay/regrade | 8/8 cases, unchanged starter 2/8 |
 | RustSec and OSV snapshot | No matching advisories in the checked lockfile at time of query |
-| Hosted GitHub Actions | No workflows enabled; no hosted runs requested |
+| Windows x86-64 native release smoke | 14 passed, 0 failed; all 184 payload hashes matched |
+| Hosted GitHub Actions | No workflows enabled; zero runs observed for source publication |
 
 The lockfile digest was
 `d563321bb9ec7c3d325229712bdb58593dda27b24b7de24aa369b90218527397`.
@@ -33,9 +34,12 @@ This measures parsing, decisions and report writing, including process startup;
 not model inference, an SLA, or a prediction of other hardware performance.
 
 Portable Linux (musl, x86-64) and GNU/Linux archives were built, unpacked and
-exercised with their bundled CLI, queue, comparison and lab receipts. Windows
-x86-64 was cross-compiled; its native runtime verification is reported
-separately when available. Archive and per-file SHA-256 checksums, upstream
+exercised with their bundled CLI, queue, comparison and lab receipts. The Windows
+x86-64 cross-compiled archive was extracted and tested on native Windows.
+The 14 smoke checks covered demo reports against golden output, comparison,
+queue creation, no-overwrite behavior, adding/recording, wake/report and a
+trusted verifier in a disposable committed Git fixture. The local command
+returned a measured pass, and the fixture worktree remained clean. Archive and per-file SHA-256 checksums, upstream
 license notices, build inputs and explicit host/target metadata accompany
 these local release bundles. No binary was published to a package registry.
 
