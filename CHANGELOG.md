@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.5 — development preview
+
+- Add bounded static technical SEO snapshot and normalized data-quality reference evaluators.
+- Add a fixed six-adapter synthetic demo pack with pinned controls, no arbitrary execution or verified release gate.
+
 ## 0.2.0-alpha.4 — development preview
 
 - Summarize declared evidence freshness, preserving stale and indeterminate results.

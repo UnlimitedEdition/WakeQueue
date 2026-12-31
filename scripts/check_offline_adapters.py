@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTERS = ("postgres", "api-workflows", "i18n", "cargo-lock", "coverage", "pricing", "advisories", "calendar")
+ADAPTERS = ("postgres", "api-workflows", "i18n", "cargo-lock", "coverage", "pricing", "advisories", "calendar", "data-quality", "seo", "demo-pack")
 
 
 def main():

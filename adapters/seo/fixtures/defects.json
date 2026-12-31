@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "canonical_origin": "https://demo.invalid",
+  "sitemap_url": "https://demo.invalid/sitemap.xml",
+  "robots_txt": "User-agent: *\nDisallow: /\nAllow: /events\nSitemap: https://demo.invalid/wrong.xml\n",
+  "sitemap_xml": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>https://demo.invalid/</loc></url><url><loc>https://demo.invalid/</loc></url><url><loc>https://demo.invalid/old</loc></url><url><loc>https://demo.invalid/account</loc></url><url><loc>https://outside.invalid/</loc></url></urlset>",
+  "routes": [
+    {
+      "url": "https://demo.invalid/",
+      "classification": "public",
+      "lang": "en",
+      "canonical_url": "https://demo.invalid/",
+      "server_html": "<!doctype html><html lang=\"de\"><head><title>One</title><title>Two</title><link rel=\"canonical\" href=\"https://outside.invalid/\"><meta name=\"robots\" content=\"noindex\"></head><body><h1>First</h1><h1>Second</h1></body></html>",
+      "rendered_html": "<!doctype html><html lang=\"en\"><head><title>Welcome</title><meta name=\"description\" content=\"Synthetic details\"><link rel=\"canonical\" href=\"https://demo.invalid/\"></head><body><h1>Welcome</h1><p>Find <strong>seats</strong></p><a href=\"/account\">Account</a></body></html>",
+      "required_text": [
+        "Find seats"
+      ],
+      "required_links": [
+        "https://demo.invalid/account"
+      ]
+    },
+    {
+      "url": "https://demo.invalid/old",
+      "classification": "public",
+      "lang": "en",
+      "canonical_url": "https://demo.invalid/",
+      "server_html": "<!doctype html><html lang=\"en\"><head><title>Synthetic page</title><meta name=\"description\" content=\"Synthetic details\"><link rel=\"canonical\" href=\"https://demo.invalid/\"></head><body><h1>Synthetic page</h1></body></html>",
+      "rendered_html": "<!doctype html><html lang=\"en\"><head><title>Synthetic page</title><meta name=\"description\" content=\"Synthetic details\"><link rel=\"canonical\" href=\"https://demo.invalid/\"></head><body><h1>Synthetic page</h1></body></html>",
+      "required_text": [],
+      "required_links": []
+    },
+    {
+      "url": "https://demo.invalid/account",
+      "classification": "private",
+      "lang": "en",
+      "canonical_url": null,
+      "server_html": "<!doctype html><html lang=\"en\"><head><title>Account</title><meta name=\"description\" content=\"Synthetic details\"></head><body><h1>Account</h1></body></html>",
+      "rendered_html": "<!doctype html><html lang=\"en\"><head><title>Account</title><meta name=\"description\" content=\"Synthetic details\"></head><body><h1>Account</h1></body></html>",
+      "required_text": [],
+      "required_links": []
+    },
+    {
+      "url": "https://demo.invalid/events",
+      "classification": "public",
+      "lang": "en",
+      "canonical_url": "https://demo.invalid/events",
+      "server_html": "<!doctype html><html lang=\"en\"><head><title>Synthetic page</title><meta name=\"description\" content=\"Synthetic details\"><link rel=\"canonical\" href=\"https://demo.invalid/events\"></head><body><h1>Synthetic page</h1></body></html>",
+      "rendered_html": "<!doctype html><html lang=\"en\"><head><title>Synthetic page</title><meta name=\"description\" content=\"Synthetic details\"><link rel=\"canonical\" href=\"https://demo.invalid/events\"></head><body><h1>Synthetic page</h1></body></html>",
+      "required_text": [],
+      "required_links": []
+    }
+  ]
+}

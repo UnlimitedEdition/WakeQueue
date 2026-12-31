@@ -1,0 +1,167 @@
+{
+  "fields": [
+    {
+      "enum": null,
+      "integer_max": null,
+      "integer_min": null,
+      "name": "reading_id",
+      "nullable": false,
+      "reference_set": null,
+      "required": true,
+      "type": "string"
+    },
+    {
+      "enum": null,
+      "integer_max": 10,
+      "integer_min": 0,
+      "name": "quantity",
+      "nullable": false,
+      "reference_set": null,
+      "required": true,
+      "type": "integer"
+    },
+    {
+      "enum": [
+        "draft",
+        "confirmed"
+      ],
+      "integer_max": null,
+      "integer_min": null,
+      "name": "state",
+      "nullable": false,
+      "reference_set": null,
+      "required": true,
+      "type": "string"
+    },
+    {
+      "enum": null,
+      "integer_max": null,
+      "integer_min": null,
+      "name": "asset_id",
+      "nullable": false,
+      "reference_set": "assets",
+      "required": true,
+      "type": "string"
+    },
+    {
+      "enum": null,
+      "integer_max": null,
+      "integer_min": null,
+      "name": "note",
+      "nullable": true,
+      "reference_set": null,
+      "required": true,
+      "type": "string"
+    },
+    {
+      "enum": null,
+      "integer_max": null,
+      "integer_min": null,
+      "name": "enabled",
+      "nullable": false,
+      "reference_set": null,
+      "required": false,
+      "type": "boolean"
+    }
+  ],
+  "policy": {
+    "batch_mode": "reject_batch",
+    "duplicate_ids": "reject_all",
+    "id_existing_set": "existing_readings",
+    "id_field": "reading_id",
+    "unknown_fields": "reject"
+  },
+  "records": [
+    {
+      "asset_id": "demo-a",
+      "enabled": false,
+      "note": "",
+      "quantity": 0,
+      "reading_id": "sample-1",
+      "state": "draft"
+    },
+    {
+      "asset_id": "demo-b",
+      "note": null,
+      "quantity": 10,
+      "reading_id": "sample-2",
+      "state": "confirmed"
+    },
+    {
+      "asset_id": "demo-a",
+      "note": null,
+      "quantity": true,
+      "reading_id": "sample-3",
+      "state": "draft"
+    },
+    {
+      "asset_id": "missing-demo",
+      "note": null,
+      "quantity": 7,
+      "reading_id": "sample-4",
+      "state": "draft"
+    },
+    {
+      "asset_id": "demo-a",
+      "note": null,
+      "quantity": 4,
+      "reading_id": "duplicate-1",
+      "state": "unknown-state"
+    },
+    {
+      "asset_id": "demo-a",
+      "note": null,
+      "quantity": 4,
+      "reading_id": "duplicate-1",
+      "state": "draft"
+    },
+    {
+      "asset_id": "demo-a",
+      "note": null,
+      "quantity": 4,
+      "reading_id": "existing-1",
+      "state": "draft"
+    },
+    {
+      "asset_id": "demo-a",
+      "quantity": 4,
+      "reading_id": "sample-8",
+      "state": "draft"
+    },
+    {
+      "asset_id": "demo-a",
+      "extra": true,
+      "note": null,
+      "quantity": 4,
+      "reading_id": "sample-9",
+      "state": "draft"
+    },
+    "not-an-object",
+    {
+      "asset_id": "demo-a",
+      "note": null,
+      "quantity": 11,
+      "reading_id": "sample-11",
+      "state": "draft"
+    }
+  ],
+  "reference_sets": [
+    {
+      "name": "assets",
+      "type": "string",
+      "values": [
+        "demo-a",
+        "demo-b"
+      ]
+    },
+    {
+      "name": "existing_readings",
+      "type": "string",
+      "values": [
+        "existing-1"
+      ]
+    }
+  ],
+  "schema_version": 1,
+  "source": "synthetic"
+}

@@ -2,7 +2,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 1,Index catalog analysis,B,W2,81;84;85;87;89;106;105;107,2;91,partial
 2,SQL execution plans,B,W2,81;84;85;87;89;106;105;107,91,partial
 3,RLS and tenant isolation,B,W2,81;84;85;87;89;106;105;107,85;91,planned
-4,Data integrity and invariants,B,W3,91;92;94,,planned
+4,Data integrity and invariants,B,W3,91;92;94,,partial
 5,Migration compatibility,B,W3,91;92;94,91,planned
 6,Backup and isolated restore,B,W3,91;92;94,47;91,planned
 7,Lock and transaction analysis,B,W3,91;92;94,,planned
@@ -20,7 +20,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 19,Visual regressions,E,W3,91;92;94,,planned
 20,Accessibility checks,E,W3,91;92;94,,planned
 21,Console and link checks,E,W3,91;92;94,,planned
-22,Technical SEO and structured data,E,W3,91;92;94,,planned
+22,Technical SEO and structured data,E,W3,91;92;94,,partial
 23,Translation consistency,E,W3,91;92;94,,partial
 24,End-to-end user workflows,E,W2,81;84;85;87;89;106;105;107,91;94,planned
 25,Dependency vulnerability advisories,D,W3,91;92;94,77;107,partial
@@ -69,7 +69,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 68,Retention and erasure,B,W3,91;92;94,,planned
 69,Consent evidence,B,W3,91;92;94,17;21;107,planned
 70,Audit trail consistency,B,W3,91;92;94,92;94,planned
-71,Import quality,B,W3,91;92;94,,planned
+71,Import quality,B,W3,91;92;94,,partial
 72,Record quality and freshness,B,W3,91;92;94,,planned
 73,Dependency version compatibility,D,W4,91;92;94,74;87;105,planned
 74,Public API compatibility,D,W3,91;92;94,9;87,planned

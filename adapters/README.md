@@ -18,6 +18,12 @@ laboratory remain separate work.
 | [pricing](pricing/README.md) | declared integer money, tax and coupon arithmetic | no legal advice or real billing |
 | [advisories](advisories/README.md) | exact literal match against a supplied synthetic advisory list | no present-day security or safety claim |
 | [calendar](calendar/README.md) | declared recurrence and time-zone arithmetic | no actual job scheduling or frozen time-zone database |
+| [data-quality](data-quality/README.md) | declared normalized-row and import policy evaluation | no live DB/import, schema inference or mutation |
+| [seo](seo/README.md) | technical crawl metadata and SSR/rendered snapshot comparison | no browser, crawler, HTTP header or index verification |
+
+The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
+reviewed source scripts and bundled fixtures (with exact digests). It is not
+a general-purpose plugin runner and cannot verify a real system.
 
 From the source checkout run the built-in offline test suites with Python 3.11+:
 

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "canonical_origin": "https://demo.invalid",
+  "sitemap_url": "https://demo.invalid/sitemap.xml",
+  "robots_txt": "User-agent: *\nDisallow: /hidden/*\nSitemap: https://demo.invalid/sitemap.xml\n",
+  "sitemap_xml": "<!DOCTYPE urlset [<!ENTITY example SYSTEM \"file:///PRIVATE-SYNTHETIC\">]><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><url><loc>&example;</loc></url></urlset>",
+  "routes": [
+    {
+      "url": "https://demo.invalid/",
+      "classification": "public",
+      "lang": "en",
+      "canonical_url": "https://demo.invalid/",
+      "server_html": null,
+      "rendered_html": "<!doctype html><html lang=\"en\"><head><title>Welcome</title><meta name=\"description\" content=\"Synthetic details\"><link rel=\"canonical\" href=\"https://demo.invalid/\"><base href=\"/relative/\"><meta name=\"googlebot\" content=\"noindex\"></head><body><h1>Welcome</h1><a href=\"/account\">Account</a></body></html>",
+      "required_text": [
+        "Welcome"
+      ],
+      "required_links": [
+        "https://demo.invalid/account"
+      ]
+    }
+  ]
+}

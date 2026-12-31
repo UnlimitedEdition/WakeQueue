@@ -108,12 +108,15 @@ Compare declared contexts with [check-compare](docs/check-comparison.md) and try
 the separately scoped [offline adapter prototypes](adapters/). These are
 source-checkout tools, not a live server/database auditing interface.
 See [offline preparation evidence](docs/development-evidence-w2-prep.md).
+Run the [synthetic demo pack](adapters/demo-pack/README.md) from the source checkout
+to see fixed reference controls across six offline modules in one report.
 Analyze a declared task graph with [dependency-graph](docs/dependency-graph.md);
 ready ordinals are proposals only, never automatic execution.
 See [alpha 3 evidence](docs/development-evidence-alpha3.md).
 Use [evidence-freshness](docs/evidence-freshness.md) for explicit declared
 artifact digests, not real Git or file provenance. See
-[alpha 4 evidence](docs/development-evidence-alpha4.md).
+[alpha 4 evidence](docs/development-evidence-alpha4.md) and
+[alpha 5 evidence](docs/development-evidence-alpha5.md).
 
 ## The boundary
 
