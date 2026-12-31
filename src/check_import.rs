@@ -15,6 +15,9 @@ use crate::retry_recommendations::{
     evaluate_retry_recommendations, parse_retry_bindings, RetrySummary, MAX_RETRY_BINDING_BYTES,
     MAX_RETRY_QUEUE_BYTES,
 };
+use crate::review_evidence::{
+    evaluate_review_evidence, parse_review_manifest, ReviewSummary, MAX_REVIEW_BYTES,
+};
 use anyhow::{ensure, Result};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
@@ -97,6 +100,15 @@ pub fn import_retry_advisory(
         )
     };
     operation().map_err(|_| anyhow::anyhow!("invalid or unreadable retry advisory input"))
+}
+
+/// Summarize declared review claims without authenticating or approving release.
+pub fn import_review_claims(path: &Path) -> Result<ReviewSummary> {
+    let operation = || -> Result<ReviewSummary> {
+        let bytes = read_bounded(path, MAX_REVIEW_BYTES as u64)?;
+        evaluate_review_evidence(&parse_review_manifest(&bytes)?)
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable review manifest"))
 }
 
 fn load(path: &Path) -> Result<CheckRun> {

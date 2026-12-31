@@ -1,0 +1,167 @@
+{
+  "observation": {
+    "capture": "recorded",
+    "identity": {
+      "dataset_id": "synthetic_dataset",
+      "profile_id": "synthetic_profile",
+      "run_id": "synthetic_run",
+      "scope_id": "synthetic_scope"
+    },
+    "inventory": {
+      "coverage": "complete",
+      "records": [
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": "value_a"
+            },
+            {
+              "id": "note",
+              "value": null
+            }
+          ],
+          "id": "a"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": true
+            },
+            {
+              "id": "note",
+              "value": "unexpected_note"
+            }
+          ],
+          "id": "b"
+        },
+        {
+          "field_coverage": "partial",
+          "fields": [
+            {
+              "id": "forbidden",
+              "value": "unknown_field"
+            }
+          ],
+          "id": "c"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [],
+          "id": "d"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": "value_f"
+            },
+            {
+              "id": "forbidden",
+              "value": false
+            }
+          ],
+          "id": "f"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "note",
+              "value": "value_g"
+            }
+          ],
+          "id": "g"
+        }
+      ],
+      "total_count": 6
+    },
+    "plan_sha256": "fd006b69357a0e8164b45188d1b84d5c602c606c7edb79e20a12f0e37d069539"
+  },
+  "plan": {
+    "dataset_id": "synthetic_dataset",
+    "expected": {
+      "coverage": "complete",
+      "records": [
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": "value_a"
+            },
+            {
+              "id": "note",
+              "value": null
+            }
+          ],
+          "id": "a"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": 1
+            }
+          ],
+          "id": "b"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": "value_c"
+            }
+          ],
+          "id": "c"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": "value_d"
+            },
+            {
+              "id": "note",
+              "value": "value_note"
+            }
+          ],
+          "id": "d"
+        },
+        {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "item",
+              "value": "value_e"
+            }
+          ],
+          "id": "e"
+        }
+      ],
+      "total_count": 5
+    },
+    "field_policy": [
+      {
+        "id": "item",
+        "required": true
+      },
+      {
+        "id": "note",
+        "required": false
+      }
+    ],
+    "profile_id": "synthetic_profile",
+    "run_id": "synthetic_run",
+    "scope_id": "synthetic_scope"
+  },
+  "schema_version": 1,
+  "source": "synthetic"
+}

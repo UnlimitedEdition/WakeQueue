@@ -123,7 +123,11 @@ artifact digests, not real Git or file provenance. See
 [alpha 8 evidence](docs/development-evidence-alpha8.md) and
 [alpha 9 evidence](docs/development-evidence-alpha9.md) and
 [alpha 10 evidence](docs/development-evidence-alpha10.md) and
-[alpha 11 evidence](docs/development-evidence-alpha11.md).
+[alpha 11 evidence](docs/development-evidence-alpha11.md) and
+[alpha 12 evidence](docs/development-evidence-alpha12.md).
+Separate [alpha.10 native Windows evidence](docs/native-windows-alpha10.md)
+records actual platform controls, with two explicit skips; it does not
+certify later releases.
 See the [development evidence index](docs/development-evidence-index.csv)
 for every progressed item and outstanding proof.
 The [shared ordinal result contract](adapters/result-contract/README.md)
@@ -159,6 +163,16 @@ Each snapshot is read as an explicitly selected bounded regular file and
 bound to its original bytes. The global queue option is ignored; no work is
 scheduled or changed. Exit 0 means the declaration was evaluated, not an
 authorization to retry; invalid or unreadable input exits 1 with fixed text.
+
+Summarize [declared review evidence](docs/review-evidence.md) locally:
+
+```sh
+wakequeue review-evidence --input examples/review-evidence.json
+```
+
+Coverage and approval claims are separate, as are unresolved findings.
+The global queue option is ignored. Exit 0 means a declaration was evaluated;
+nothing is approved or authenticated. Invalid input exits 1 with fixed text.
 
 ## The boundary
 

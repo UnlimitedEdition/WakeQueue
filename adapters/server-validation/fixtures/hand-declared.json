@@ -1,0 +1,593 @@
+{
+  "observations": [
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": []
+      },
+      "ordinal": 1,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 201
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "missing_required",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 2,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "missing_required",
+            "field_id": "enabled"
+          },
+          {
+            "code": "null_not_allowed",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 3,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "too_short",
+            "field_id": "label"
+          },
+          {
+            "code": "wrong_type",
+            "field_id": "enabled"
+          },
+          {
+            "code": "wrong_type",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 4,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "too_long",
+            "field_id": "label"
+          },
+          {
+            "code": "below_min",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 5,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "not_allowed",
+            "field_id": "label"
+          },
+          {
+            "code": "above_max",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 6,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": []
+      },
+      "ordinal": 7,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 201
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "unknown_field",
+            "field_id": "extra"
+          }
+        ]
+      },
+      "ordinal": 8,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": []
+      },
+      "ordinal": 9,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 201
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "below_min",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 10,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": []
+      },
+      "ordinal": 11,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 201
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "partial",
+        "items": []
+      },
+      "ordinal": 12,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 500
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "partial",
+        "items": [
+          {
+            "code": "below_min",
+            "field_id": "quantity"
+          },
+          {
+            "code": "wrong_type",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 13,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": []
+      },
+      "ordinal": 14,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": 422
+    },
+    {
+      "capture": "blocked",
+      "errors": null,
+      "ordinal": 16,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": null
+    },
+    {
+      "capture": "not_run",
+      "errors": null,
+      "ordinal": 17,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": null
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "wrong_type",
+            "field_id": "unrelated"
+          }
+        ]
+      },
+      "ordinal": 18,
+      "plan_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "status": 500
+    },
+    {
+      "capture": "recorded",
+      "errors": {
+        "coverage": "complete",
+        "items": [
+          {
+            "code": "below_min",
+            "field_id": "quantity"
+          }
+        ]
+      },
+      "ordinal": 19,
+      "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+      "status": null
+    }
+  ],
+  "plan": {
+    "accepted_status": 201,
+    "cases": [
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": true,
+          "label": "\u00e9",
+          "note": "",
+          "quantity": 1
+        },
+        "ordinal": 1
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "missing_required",
+              "field_id": "quantity"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": null
+        },
+        "ordinal": 2
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "null_not_allowed",
+              "field_id": "quantity"
+            },
+            {
+              "code": "missing_required",
+              "field_id": "enabled"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "quantity": null
+        },
+        "ordinal": 3
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "wrong_type",
+              "field_id": "quantity"
+            },
+            {
+              "code": "wrong_type",
+              "field_id": "enabled"
+            },
+            {
+              "code": "too_short",
+              "field_id": "label"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": 1,
+          "label": "",
+          "quantity": true
+        },
+        "ordinal": 4
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "below_min",
+              "field_id": "quantity"
+            },
+            {
+              "code": "too_long",
+              "field_id": "label"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": false,
+          "label": "ABCD",
+          "quantity": 0
+        },
+        "ordinal": 5
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "above_max",
+              "field_id": "quantity"
+            },
+            {
+              "code": "not_allowed",
+              "field_id": "label"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": false,
+          "label": "B",
+          "quantity": 6
+        },
+        "ordinal": 6
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": null,
+          "label": "\ud83d\ude00",
+          "note": null,
+          "quantity": 5
+        },
+        "ordinal": 7
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "unknown_field",
+              "field_id": "extra"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": false,
+          "extra": true,
+          "quantity": 2
+        },
+        "ordinal": 8
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": false,
+          "note": "a\u0301",
+          "quantity": 2
+        },
+        "ordinal": 9
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "below_min",
+              "field_id": "quantity"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": false,
+          "quantity": 2
+        },
+        "ordinal": 10
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": false,
+          "quantity": 0
+        },
+        "ordinal": 11
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": true,
+          "quantity": 2
+        },
+        "ordinal": 12
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "below_min",
+              "field_id": "quantity"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": true,
+          "quantity": 0
+        },
+        "ordinal": 13
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "missing_required",
+              "field_id": "quantity"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": true
+        },
+        "ordinal": 14
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": true,
+          "quantity": 2
+        },
+        "ordinal": 15
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": true,
+          "quantity": 3
+        },
+        "ordinal": 16
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": true,
+          "quantity": 4
+        },
+        "ordinal": 17
+      },
+      {
+        "expected": {
+          "errors": [],
+          "status": 201
+        },
+        "input": {
+          "enabled": false,
+          "quantity": 2
+        },
+        "ordinal": 18
+      },
+      {
+        "expected": {
+          "errors": [
+            {
+              "code": "below_min",
+              "field_id": "quantity"
+            }
+          ],
+          "status": 422
+        },
+        "input": {
+          "enabled": true,
+          "quantity": 0
+        },
+        "ordinal": 19
+      }
+    ],
+    "fields": [
+      {
+        "id": "quantity",
+        "nullable": false,
+        "required": true,
+        "rule": {
+          "maximum": 5,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      {
+        "id": "enabled",
+        "nullable": true,
+        "required": true,
+        "rule": {
+          "type": "boolean"
+        }
+      },
+      {
+        "id": "label",
+        "nullable": false,
+        "required": false,
+        "rule": {
+          "allowed_values": [
+            "A",
+            "\u00e9",
+            "\ud83d\ude00"
+          ],
+          "max_length": 3,
+          "min_length": 1,
+          "type": "string"
+        }
+      },
+      {
+        "id": "note",
+        "nullable": true,
+        "required": false,
+        "rule": {
+          "allowed_values": null,
+          "max_length": 3,
+          "min_length": 0,
+          "type": "string"
+        }
+      }
+    ],
+    "rejected_status": 422,
+    "source": "synthetic",
+    "unknown_fields": "reject"
+  },
+  "plan_sha256": "b15294ebe02ce9f81fb04c99803556b8168bd0cf4d47e3b117b75362e19d6e5e",
+  "schema_version": 1
+}

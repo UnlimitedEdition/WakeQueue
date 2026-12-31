@@ -11,5 +11,6 @@ pub mod dependency_graph;
 pub mod evidence_freshness;
 pub mod model;
 pub mod retry_recommendations;
+pub mod review_evidence;
 pub mod store;
 pub mod verifier;

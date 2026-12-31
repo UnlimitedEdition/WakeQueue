@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "cases": [
+    {
+      "case_id": "fictional-extreme",
+      "required": true,
+      "category": "normal_text",
+      "foreground_rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "case_id": "fictional-normal-near-boundary",
+      "required": true,
+      "category": "normal_text",
+      "foreground_rgba": [
+        118,
+        118,
+        118,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "case_id": "fictional-large-near-boundary",
+      "required": true,
+      "category": "large_text",
+      "foreground_rgba": [
+        148,
+        148,
+        148,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "case_id": "fictional-non-text",
+      "required": false,
+      "category": "non_text",
+      "foreground_rgba": [
+        0,
+        0,
+        0,
+        255
+      ],
+      "background_rgba": [
+        255,
+        255,
+        255,
+        255
+      ]
+    }
+  ]
+}

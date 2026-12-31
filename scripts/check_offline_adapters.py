@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ADAPTERS = (
     "postgres", "api-workflows", "i18n", "cargo-lock", "coverage", "pricing",
     "advisories", "calendar", "data-quality", "seo", "demo-pack", "db-growth",
-    "job-observation", "doc-links", "license-inventory", "responsive", "schema-drift", "browser-observations", "index-compatibility", "result-contract", "route-coverage", "restore-observation", "distribution-integrity", "visual-regression", "lock-observation", "data-purpose", "secret-observation",
+    "job-observation", "doc-links", "license-inventory", "responsive", "schema-drift", "browser-observations", "index-compatibility", "result-contract", "route-coverage", "restore-observation", "distribution-integrity", "visual-regression", "lock-observation", "data-purpose", "secret-observation", "accessibility-contrast", "server-validation", "export-observation",
 )
 # unittest's command-line runner ordinarily exits 0 on skips. This fixed
 # built-in test driver retains the textual results and reports incomplete

@@ -38,6 +38,9 @@ laboratory remain separate work.
 | [lock-observation](lock-observation/README.md) | declared transaction/wait chronology and threshold bounds | no database monitor, root-cause/deadlock diagnosis or operational commands |
 | [data-purpose](data-purpose/README.md) | declared field-purpose and lifecycle documentation references | no actual data discovery, lifecycle execution or legal compliance determination |
 | [secret-observation](secret-observation/README.md) | fictional reserved canary observation and policy counting | no real secret scan, credentials, provider patterns or exposure assessment |
+| [accessibility-contrast](accessibility-contrast/README.md) | bounded opaque sRGB contrast ratio intervals and declared thresholds | no real page/text categorization, alpha compositing or WCAG conformance claim |
+| [server-validation](server-validation/README.md) | synthetic scalar reference policy and declared response comparison | no endpoint execution, authentication, database effects or actual server validation claim |
+| [export-observation](export-observation/README.md) | synthetic correlated export row/field and count comparison | no export execution, actual personal data, authorization or data-rights claim |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

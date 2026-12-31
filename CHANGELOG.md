@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-alpha.12 — development preview
+
+- Add declared opaque sRGB numerical contrast checks.
+- Compare synthetic scalar validation references and correlated declared export observations.
+- Record actual alpha.10 native Windows results separately from Linux gates.
+- Summarize declared review coverage, stale approval claims and open findings with no release authorization.
+
 ## 0.2.0-alpha.11 — development preview
 
 - Add declared data-purpose references and fictional canary observations, without actual data or secret scanning.

@@ -8,7 +8,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 7,Lock and transaction analysis,B,W3,91;92;94,,partial
 8,Database growth,B,W3,91;92;94,,partial
 9,API contracts,C,W2,81;84;85;87;89;106;105;107,84;91;94,partial
-10,Server input validation,C,W2,81;84;85;87;89;106;105;107,,planned
+10,Server input validation,C,W2,81;84;85;87;89;106;105;107,,partial
 11,Role authorization,C,W2,81;84;85;87;89;106;105;107,,planned
 12,Concurrent requests,C,W3,91;92;94,91;94,planned
 13,Idempotency,C,W3,91;92;94,12;94,planned
@@ -18,7 +18,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 17,Route coverage,E,W3,91;92;94,85;91;105,partial
 18,Responsive coverage,E,W3,91;92;94,,partial
 19,Visual regressions,E,W3,91;92;94,,partial
-20,Accessibility checks,E,W3,91;92;94,,planned
+20,Accessibility checks,E,W3,91;92;94,,partial
 21,Console and link checks,E,W3,91;92;94,,partial
 22,Technical SEO and structured data,E,W3,91;92;94,,partial
 23,Translation consistency,E,W3,91;92;94,,partial
@@ -36,7 +36,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 35,Development costs,A,W4,91;92;94,,planned
 36,Technical debt triage,A,W4,91;92;94,,partial
 37,Deferred retry recommendations,A,W4,91;92;94,89;102,partial
-38,Independent review evidence,A,W4,91;92;94,,planned
+38,Independent review evidence,A,W4,91;92;94,,partial
 39,Performance across revisions,A,W4,91;92;94,,planned
 40,Engineering handover report,A,W5,79;85;89;107;32,85;89;107,planned
 41,Infrastructure configuration,D,W3,91;92;94,,planned
@@ -65,7 +65,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 64,Tenant plans and quotas,C,W3,91;92;94,3;11;12,planned
 65,Schema documentation drift,B,W3,91;92;94,,partial
 66,Data purpose inventory,B,W3,91;92;94,,partial
-67,Data export,B,W3,91;92;94,,planned
+67,Data export,B,W3,91;92;94,,partial
 68,Retention and erasure,B,W3,91;92;94,,planned
 69,Consent evidence,B,W3,91;92;94,17;21;107,planned
 70,Audit trail consistency,B,W3,91;92;94,92;94,planned

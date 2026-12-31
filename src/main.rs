@@ -125,6 +125,11 @@ enum Commands {
         #[arg(long)]
         dependency_snapshot: PathBuf,
     },
+    /// Summarize declared review history; never authenticate or approve a release.
+    ReviewEvidence {
+        #[arg(long)]
+        input: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -336,6 +341,10 @@ fn execute(cli: Cli) -> Result<i32> {
                 &freshness_snapshot,
                 &dependency_snapshot,
             )?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::ReviewEvidence { input } => {
+            let summary = wakequeue::check_import::import_review_claims(&input)?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {
