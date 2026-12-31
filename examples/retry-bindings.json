@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "evaluation_date": "2027-02-01",
+  "candidate_model": "sample-model",
+  "queue_sha256": "b3a15a390c775b416747738df53c7f0e5105858ac54e84bdb706e8d10f873f7c",
+  "freshness_sha256": "1e339550e088f20f2c954533334c0ef6cbfe478b48eda22d78c3d9f0ede33a28",
+  "dependency_sha256": "ce018dd1d91d5724e1a66f5294acd7e5d014926f4d7d19b24d843582b2835875",
+  "bindings": [
+    {
+      "task_ordinal": 1,
+      "attempt_ordinal": 1,
+      "node_ordinal": 1,
+      "evidence_ordinals": [
+        1
+      ]
+    }
+  ]
+}

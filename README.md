@@ -121,13 +121,17 @@ artifact digests, not real Git or file provenance. See
 [alpha 6 evidence](docs/development-evidence-alpha6.md) and
 [alpha 7 evidence](docs/development-evidence-alpha7.md) and
 [alpha 8 evidence](docs/development-evidence-alpha8.md) and
-[alpha 9 evidence](docs/development-evidence-alpha9.md).
+[alpha 9 evidence](docs/development-evidence-alpha9.md) and
+[alpha 10 evidence](docs/development-evidence-alpha10.md).
 See the [development evidence index](docs/development-evidence-index.csv)
 for every progressed item and outstanding proof.
 The [shared ordinal result contract](adapters/result-contract/README.md)
 provides a reviewed declaration format with an explicit private projection to
 the native check importer. It does not execute or automatically discover
-adapters, and cannot elevate assertions into verified evidence.
+adapters, and cannot elevate assertions into verified evidence. A reviewed
+[browser observation mapping](adapters/result-contract/BROWSER-MAPPING.md)
+converts that adapter’s declared results under an independently supplied
+plan; other adapters do not implicitly gain this mapping.
 Replay declared reservations with [budget-simulation](docs/budget-simulation.md);
 this never authorizes actual spending or execution.
 
@@ -139,6 +143,21 @@ Exit 0 means the local declaration was replayed, not that a budget was
 verified or a task is authorized. Invalid or unreadable input exits 1
 with a fixed error. The import uses the [bounded regular-file
 rules](docs/check-evidence.md); the global queue option has no effect.
+
+Use [retry-recommendations](docs/retry-recommendations.md) to review linked
+declared dependency changes against the unchanged decision policy:
+
+```sh
+wakequeue retry-recommendations --bindings examples/retry-bindings.json \
+  --queue-snapshot examples/retry-queue.json \
+  --freshness-snapshot examples/retry-freshness.json \
+  --dependency-snapshot examples/retry-dependencies.json
+```
+
+Each snapshot is read as an explicitly selected bounded regular file and
+bound to its original bytes. The global queue option is ignored; no work is
+scheduled or changed. Exit 0 means the declaration was evaluated, not an
+authorization to retry; invalid or unreadable input exits 1 with fixed text.
 
 ## The boundary
 

@@ -5,7 +5,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 4,Data integrity and invariants,B,W3,91;92;94,,partial
 5,Migration compatibility,B,W3,91;92;94,91,partial
 6,Backup and isolated restore,B,W3,91;92;94,47;91,partial
-7,Lock and transaction analysis,B,W3,91;92;94,,planned
+7,Lock and transaction analysis,B,W3,91;92;94,,partial
 8,Database growth,B,W3,91;92;94,,partial
 9,API contracts,C,W2,81;84;85;87;89;106;105;107,84;91;94,partial
 10,Server input validation,C,W2,81;84;85;87;89;106;105;107,,planned
@@ -35,7 +35,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 34,Implementation language comparison,A,W4,91;92;94,,planned
 35,Development costs,A,W4,91;92;94,,planned
 36,Technical debt triage,A,W4,91;92;94,,partial
-37,Deferred retry recommendations,A,W4,91;92;94,89;102,planned
+37,Deferred retry recommendations,A,W4,91;92;94,89;102,partial
 38,Independent review evidence,A,W4,91;92;94,,planned
 39,Performance across revisions,A,W4,91;92;94,,planned
 40,Engineering handover report,A,W5,79;85;89;107;32,85;89;107,planned

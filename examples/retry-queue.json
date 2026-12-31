@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task": {
+        "id": "sample-task",
+        "title": "Synthetic retry policy case",
+        "description": "Invented policy fixture; no real task or model.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Synthetic requirement"
+        ],
+        "acceptance_criteria": [
+          "Synthetic criterion"
+        ],
+        "risk": "low",
+        "review_on": "2027-01-30",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 1,
+          "max_cost_micros": 10,
+          "max_tokens": 10
+        },
+        "demo": false
+      },
+      "attempts": [
+        {
+          "model": "sample-model",
+          "recorded_at": "2027-01-29T00:00:00Z",
+          "outcome": "inconclusive",
+          "evidence_kind": "reported",
+          "duration_ms": 900,
+          "cost_micros": 9,
+          "tokens": 9,
+          "summary": "Synthetic reported fixture.",
+          "evidence": [
+            {
+              "name": "Synthetic evidence",
+              "location": "synthetic-only"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -6,8 +6,9 @@ collectors. They consume bounded, already supplied synthetic or redacted data.
 They do not connect to a database, execute SQL, visit a website, send mail,
 make a charge or alter a project. Their output cannot be submitted as verified
 evidence. A shared ordinal reference now projects explicitly to CheckRun;
-individual producer mappings and a genuinely isolated live laboratory
-remain separate work.
+one explicit [browser observation mapping](result-contract/BROWSER-MAPPING.md)
+is reviewed; other producer mappings and a genuinely isolated live
+laboratory remain separate work.
 
 | Directory | Initial scope | Current limitation |
 | --- | --- | --- |
@@ -34,6 +35,7 @@ remain separate work.
 | [restore-observation](restore-observation/README.md) | declared correlated restore steps and table count/digest snapshot comparison | no backup/restore execution, database access, isolation or actual data integrity verification |
 | [distribution-integrity](distribution-integrity/README.md) | supplied synthetic bytes hash/size versus declared manifest | no actual artifact collection, authenticity or release certification |
 | [visual-regression](visual-regression/README.md) | explicit small RGBA arrays, masks and exact integer pixel thresholds | no screenshot capture, actual device comparison, perceptual or visual-quality claim |
+| [lock-observation](lock-observation/README.md) | declared transaction/wait chronology and threshold bounds | no database monitor, root-cause/deadlock diagnosis or operational commands |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

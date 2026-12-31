@@ -11,6 +11,10 @@ use crate::dependency_graph::{
 use crate::evidence_freshness::{
     evaluate_freshness, parse_freshness_manifest, FreshnessSummary, MAX_FRESHNESS_BYTES,
 };
+use crate::retry_recommendations::{
+    evaluate_retry_recommendations, parse_retry_bindings, RetrySummary, MAX_RETRY_BINDING_BYTES,
+    MAX_RETRY_QUEUE_BYTES,
+};
 use anyhow::{ensure, Result};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
@@ -71,6 +75,28 @@ pub fn import_budget(path: &Path) -> Result<BudgetSummary> {
         evaluate_budget(&parse_budget_manifest(&bytes)?)
     };
     operation().map_err(|_| anyhow::anyhow!("invalid or unreadable budget manifest"))
+}
+
+/// Compare exact declared snapshots for human review, never wake or modify work.
+pub fn import_retry_advisory(
+    binding: &Path,
+    queue: &Path,
+    freshness: &Path,
+    dependency: &Path,
+) -> Result<RetrySummary> {
+    let operation = || -> Result<RetrySummary> {
+        let binding = read_bounded(binding, MAX_RETRY_BINDING_BYTES as u64)?;
+        let queue = read_bounded(queue, MAX_RETRY_QUEUE_BYTES as u64)?;
+        let freshness = read_bounded(freshness, MAX_FRESHNESS_BYTES as u64)?;
+        let dependency = read_bounded(dependency, MAX_DEPENDENCY_BYTES as u64)?;
+        evaluate_retry_recommendations(
+            &queue,
+            &freshness,
+            &dependency,
+            &parse_retry_bindings(&binding)?,
+        )
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable retry advisory input"))
 }
 
 fn load(path: &Path) -> Result<CheckRun> {

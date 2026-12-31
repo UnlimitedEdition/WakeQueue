@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.10 — development preview
+
+- Compose existing review policy, declared freshness and graph readiness in a read-only retry advisory.
+- Add bounded declared transaction and lock-wait chronology.
+- Map the declared browser-observation report to the shared ordinal contract using a predeclared mapping plan and no trust promotion.
+
 ## 0.2.0-alpha.9 — development preview
 
 - Compare declared restore observations, synthetic artifact bytes, and bounded RGBA visual changes.

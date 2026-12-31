@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "retry-bindings.schema.json",
+  "title": "WakeQueue v1 declared retry-association manifest",
+  "description": "Pure offline affected-history advisory. Exact SHA-256 byte bindings prevent positional drift, not false provenance. The importer additionally enforces strict integer JSON lexemes, actual v1 calendar/model validation, unique task/node/evidence ordinals across bindings, bounded original bytes, and matching supplied snapshot identities and ordinal ranges.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "evaluation_date", "candidate_model", "queue_sha256",
+    "freshness_sha256", "dependency_sha256", "bindings"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "evaluation_date": {
+      "type": "string", "format": "date", "minLength": 10, "maxLength": 10,
+      "pattern": "^(?:19[7-9][0-9]|[2-9][0-9]{3})-[0-9]{2}-[0-9]{2}$(?![\\s\\S])"
+    },
+    "candidate_model": {"type": "string", "minLength": 1, "maxLength": 200},
+    "queue_sha256": {"$ref": "#/$defs/digest"},
+    "freshness_sha256": {"$ref": "#/$defs/digest"},
+    "dependency_sha256": {"$ref": "#/$defs/digest"},
+    "bindings": {
+      "type": "array", "maxItems": 1000, "uniqueItems": true,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["task_ordinal","attempt_ordinal","node_ordinal","evidence_ordinals"],
+        "properties": {
+          "task_ordinal": {"$ref": "#/$defs/ordinal"},
+          "attempt_ordinal": {"$ref": "#/$defs/ordinal"},
+          "node_ordinal": {"$ref": "#/$defs/ordinal"},
+          "evidence_ordinals": {
+            "type": "array", "minItems": 1, "maxItems": 100, "uniqueItems": true,
+            "items": {"$ref": "#/$defs/ordinal"}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "digest": {
+      "type": "string", "minLength": 64, "maxLength": 64,
+      "pattern": "^[a-f0-9]{64}$(?![\\s\\S])"
+    },
+    "ordinal": {"type": "integer", "minimum": 1, "maximum": 1000}
+  }
+}

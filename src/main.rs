@@ -114,6 +114,17 @@ enum Commands {
         #[arg(long)]
         input: PathBuf,
     },
+    /// Review linked declared changes using exact snapshots; never schedule retries.
+    RetryRecommendations {
+        #[arg(long)]
+        bindings: PathBuf,
+        #[arg(long)]
+        queue_snapshot: PathBuf,
+        #[arg(long)]
+        freshness_snapshot: PathBuf,
+        #[arg(long)]
+        dependency_snapshot: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -311,6 +322,20 @@ fn execute(cli: Cli) -> Result<i32> {
         }
         Commands::BudgetSimulation { input } => {
             let summary = wakequeue::check_import::import_budget(&input)?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::RetryRecommendations {
+            bindings,
+            queue_snapshot,
+            freshness_snapshot,
+            dependency_snapshot,
+        } => {
+            let summary = wakequeue::check_import::import_retry_advisory(
+                &bindings,
+                &queue_snapshot,
+                &freshness_snapshot,
+                &dependency_snapshot,
+            )?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {

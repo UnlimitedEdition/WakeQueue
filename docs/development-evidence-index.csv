@@ -4,12 +4,13 @@ id,evidence_file,implemented_slice,remaining_evidence
 4,docs/development-evidence-alpha5.md,Normalized rows and reference rules,Actual schema coverage and isolated integrated data checks
 5,docs/development-evidence-alpha8.md,Literal B-tree shape comparisons,Real isolated migration acceptance and performance
 6,docs/development-evidence-alpha9.md,Correlated declared restore steps and table snapshots,Actual isolated backup and restore recording
+7,docs/development-evidence-alpha10.md,Declared transaction and lock-wait chronology,Actual authorized database capture and verified chronology
 8,docs/development-evidence-alpha6.md,Declared adjacent size observations,Collected time series and validated growth analysis
 9,docs/development-evidence-w2-prep.md,Declared requests and independently supplied snapshots,Real isolated request and response/side-effect collection
 17,docs/development-evidence-alpha8.md,Declared route and role/device/locale/state matrix,Actual route discovery and independently collected coverage
 18,docs/development-evidence-alpha6.md,Declared viewport and overflow measurements,Actual viewport/device measurements outside narrow fixture tests
 19,docs/development-evidence-alpha9.md,Deterministic supplied RGBA comparison with masks,Actual comparable screenshot capture and design acceptance
-21,docs/development-evidence-alpha7.md,Declared console/request/link observation comparison,Actual browser observation collection and route coverage
+21,docs/development-evidence-alpha10.md,Declared console/request/link observations and reviewed ordinal contract mapping,Actual browser observation collection and authenticated capture provenance
 22,docs/development-evidence-alpha5.md,Static SSR and technical SEO declarations,Live HTTP/search indexing and broader structured-data validation
 23,docs/development-evidence-alpha3.md,Dictionary parity and simple placeholder grammar,Actual localized application traversal and language review
 25,docs/development-evidence-alpha4.md,Exact supplied advisory list matching,Current trustworthy advisory collection and range semantics
@@ -17,6 +18,7 @@ id,evidence_file,implemented_slice,remaining_evidence
 31,docs/development-evidence-alpha6.md,Declared license/notice checks,Full dependency/asset provenance and legal review
 32,docs/development-evidence-alpha6.md,Local documentation manifest link checking,Real documentation target verification and full grammar
 36,docs/development-evidence-alpha6.md,Human-review technical debt prioritization,Project-specific measured impact and validated prioritization
+37,docs/development-evidence-alpha10.md,Human retry advisory composing base policy and bound declared snapshots,"Actual artifact collection, stable binding and verified human workflow"
 57,docs/development-evidence-alpha3.md,Declared exact integer tax/price arithmetic,Actual business policy and billing reconciliation
 58,docs/development-evidence-alpha3.md,Declared exact discount and coupon arithmetic,"Actual business policy, eligibility and billing evidence"
 65,docs/development-evidence-alpha7.md,Normalized declared documentation and schema snapshots,Real authorized metadata collection and normalization

@@ -1,0 +1,237 @@
+{
+  "policy": {
+    "transaction_threshold_ms": 300,
+    "wait_threshold_ms": 100
+  },
+  "schema_version": 1,
+  "source": "synthetic",
+  "transactions": [
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 1000,
+      "end_state": "completed",
+      "id": "a",
+      "start_ms": 0,
+      "start_state": "observed"
+    },
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 250,
+      "end_state": "completed",
+      "id": "b",
+      "start_ms": 200,
+      "start_state": "observed"
+    },
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 50,
+      "end_state": "completed",
+      "id": "c",
+      "start_ms": null,
+      "start_state": "before_window"
+    },
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": null,
+      "end_state": "open_at_window_end",
+      "id": "d",
+      "start_ms": 900,
+      "start_state": "observed"
+    },
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": null,
+      "end_state": "unknown",
+      "id": "e",
+      "start_ms": 500,
+      "start_state": "observed"
+    },
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": null,
+      "end_state": "open_at_window_end",
+      "id": "f",
+      "start_ms": null,
+      "start_state": "before_window"
+    },
+    {
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 300,
+      "end_state": "completed",
+      "id": "g",
+      "start_ms": null,
+      "start_state": "unknown"
+    }
+  ],
+  "waits": [
+    {
+      "blocker_sample": {
+        "coverage": "complete",
+        "sample_ms": 150,
+        "transaction_ids": [
+          "f"
+        ]
+      },
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 199,
+      "end_state": "completed",
+      "id": "a",
+      "start_ms": 100,
+      "start_state": "observed",
+      "waiter_tx_id": "a"
+    },
+    {
+      "blocker_sample": {
+        "coverage": "complete",
+        "sample_ms": 350,
+        "transaction_ids": [
+          "f"
+        ]
+      },
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 400,
+      "end_state": "completed",
+      "id": "b",
+      "start_ms": 300,
+      "start_state": "observed",
+      "waiter_tx_id": "a"
+    },
+    {
+      "blocker_sample": {
+        "coverage": "complete",
+        "sample_ms": 550,
+        "transaction_ids": [
+          "e"
+        ]
+      },
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 650,
+      "end_state": "completed",
+      "id": "c",
+      "start_ms": 500,
+      "start_state": "observed",
+      "waiter_tx_id": "a"
+    },
+    {
+      "blocker_sample": {
+        "coverage": "complete",
+        "sample_ms": 999,
+        "transaction_ids": [
+          "f"
+        ]
+      },
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": null,
+      "end_state": "open_at_window_end",
+      "id": "d",
+      "start_ms": 900,
+      "start_state": "observed",
+      "waiter_tx_id": "d"
+    },
+    {
+      "blocker_sample": null,
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 40,
+      "end_state": "completed",
+      "id": "e",
+      "start_ms": null,
+      "start_state": "before_window",
+      "waiter_tx_id": "c"
+    },
+    {
+      "blocker_sample": {
+        "coverage": "partial",
+        "sample_ms": 500,
+        "transaction_ids": [
+          "a",
+          "missing_blocker"
+        ]
+      },
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": null,
+      "end_state": "open_at_window_end",
+      "id": "f",
+      "start_ms": null,
+      "start_state": "before_window",
+      "waiter_tx_id": "f"
+    },
+    {
+      "blocker_sample": null,
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 900,
+      "end_state": "completed",
+      "id": "g",
+      "start_ms": 800,
+      "start_state": "observed",
+      "waiter_tx_id": "missing_waiter"
+    },
+    {
+      "blocker_sample": {
+        "coverage": "complete",
+        "sample_ms": 550,
+        "transaction_ids": [
+          "f"
+        ]
+      },
+      "correlation": {
+        "scope_id": "synthetic_scope",
+        "window_id": "synthetic_window"
+      },
+      "end_ms": 600,
+      "end_state": "completed",
+      "id": "h",
+      "start_ms": null,
+      "start_state": "unknown",
+      "waiter_tx_id": "a"
+    }
+  ],
+  "window": {
+    "duration_ms": 1000,
+    "scope_id": "synthetic_scope",
+    "transaction_coverage": "partial",
+    "wait_coverage": "complete",
+    "window_id": "synthetic_window"
+  }
+}
