@@ -124,7 +124,10 @@ artifact digests, not real Git or file provenance. See
 [alpha 9 evidence](docs/development-evidence-alpha9.md) and
 [alpha 10 evidence](docs/development-evidence-alpha10.md) and
 [alpha 11 evidence](docs/development-evidence-alpha11.md) and
-[alpha 12 evidence](docs/development-evidence-alpha12.md).
+[alpha 12 evidence](docs/development-evidence-alpha12.md) and
+[alpha 13 evidence](docs/development-evidence-alpha13.md).
+The [local performance notes](docs/performance.md) include actual paired
+main/alpha.12 measurements and raw sample data, without a speedup guarantee.
 Separate [alpha.10 native Windows evidence](docs/native-windows-alpha10.md)
 records actual platform controls, with two explicit skips; it does not
 certify later releases.
@@ -173,6 +176,17 @@ wakequeue review-evidence --input examples/review-evidence.json
 Coverage and approval claims are separate, as are unresolved findings.
 The global queue option is ignored. Exit 0 means a declaration was evaluated;
 nothing is approved or authenticated. Invalid input exits 1 with fixed text.
+
+Analyze [synthetic declared latency series](docs/performance-revisions.md):
+
+```sh
+wakequeue performance-revisions --input examples/performance-manifest.json
+```
+
+Comparisons require matching declared context and complete observations;
+zero median or high descriptive spread suppresses direction. Exit 0 is
+an import result, not a measured speedup or permission to release.
+Invalid input is rejected with a fixed error, and the queue is untouched.
 
 ## The boundary
 

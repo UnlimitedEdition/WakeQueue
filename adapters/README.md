@@ -7,8 +7,9 @@ They do not connect to a database, execute SQL, visit a website, send mail,
 make a charge or alter a project. Their output cannot be submitted as verified
 evidence. A shared ordinal reference now projects explicitly to CheckRun;
 one explicit [browser observation mapping](result-contract/BROWSER-MAPPING.md)
-is reviewed; other producer mappings and a genuinely isolated live
-laboratory remain separate work.
+is reviewed, along with a [synthetic workflow composition](result-contract/WORKFLOW-COMPOSITION.md);
+other producer mappings and a genuinely isolated live laboratory remain
+separate work.
 
 | Directory | Initial scope | Current limitation |
 | --- | --- | --- |
@@ -41,6 +42,10 @@ laboratory remain separate work.
 | [accessibility-contrast](accessibility-contrast/README.md) | bounded opaque sRGB contrast ratio intervals and declared thresholds | no real page/text categorization, alpha compositing or WCAG conformance claim |
 | [server-validation](server-validation/README.md) | synthetic scalar reference policy and declared response comparison | no endpoint execution, authentication, database effects or actual server validation claim |
 | [export-observation](export-observation/README.md) | synthetic correlated export row/field and count comparison | no export execution, actual personal data, authorization or data-rights claim |
+| [idempotency-observation](idempotency-observation/README.md) | declared replay responses, effect attribution and result stability | no actual request/replay, concurrency, payment, database or verified effect claim |
+| [complexity-metrics](complexity-metrics/README.md) | exact graph metrics on explicitly supplied normalized synthetic control-flow multigraphs | no actual source-code parsing, executable-path or quality claim |
+| [api-compatibility](api-compatibility/README.md) | directional declared request/response structural inclusion | no actual HTTP endpoint, client, OpenAPI parser, authentication or release proof |
+| [dependency-resilience](dependency-resilience/README.md) | synthetic dependency condition, fallback and final outcome comparison | no actual faults, circuit breaker, dependency requests or live resilience proof |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

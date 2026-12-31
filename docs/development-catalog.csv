@@ -11,9 +11,9 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 10,Server input validation,C,W2,81;84;85;87;89;106;105;107,,partial
 11,Role authorization,C,W2,81;84;85;87;89;106;105;107,,planned
 12,Concurrent requests,C,W3,91;92;94,91;94,planned
-13,Idempotency,C,W3,91;92;94,12;94,planned
+13,Idempotency,C,W3,91;92;94,12;94,partial
 14,Webhook integration,C,W3,91;92;94,13;113,planned
-15,Dependency failure resilience,C,W3,91;92;94,,planned
+15,Dependency failure resilience,C,W3,91;92;94,,partial
 16,Bounded load testing,C,W3,91;92;94,91;105,planned
 17,Route coverage,E,W3,91;92;94,85;91;105,partial
 18,Responsive coverage,E,W3,91;92;94,,partial
@@ -22,11 +22,11 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 21,Console and link checks,E,W3,91;92;94,,partial
 22,Technical SEO and structured data,E,W3,91;92;94,,partial
 23,Translation consistency,E,W3,91;92;94,,partial
-24,End-to-end user workflows,E,W2,81;84;85;87;89;106;105;107,91;94,planned
+24,End-to-end user workflows,E,W2,81;84;85;87;89;106;105;107,91;94,partial
 25,Dependency vulnerability advisories,D,W3,91;92;94,77;107,partial
 26,Secret exposure review,D,W3,91;92;94,,partial
 27,Dead and duplicate code,F,W3,91;92;94,,planned
-28,Complexity metrics,F,W3,91;92;94,,planned
+28,Complexity metrics,F,W3,91;92;94,,partial
 29,Architecture boundaries,F,W3,91;92;94,85,planned
 30,Code coverage,F,W3,91;92;94,84;85,partial
 31,Distribution licenses,D,W3,91;92;94,,partial
@@ -37,7 +37,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 36,Technical debt triage,A,W4,91;92;94,,partial
 37,Deferred retry recommendations,A,W4,91;92;94,89;102,partial
 38,Independent review evidence,A,W4,91;92;94,,partial
-39,Performance across revisions,A,W4,91;92;94,,planned
+39,Performance across revisions,A,W4,91;92;94,,partial
 40,Engineering handover report,A,W5,79;85;89;107;32,85;89;107,planned
 41,Infrastructure configuration,D,W3,91;92;94,,planned
 42,Container configuration and runtime,D,W3,91;92;94,,planned
@@ -72,7 +72,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 71,Import quality,B,W3,91;92;94,,partial
 72,Record quality and freshness,B,W3,91;92;94,,planned
 73,Dependency version compatibility,D,W4,91;92;94,74;87;105,planned
-74,Public API compatibility,D,W3,91;92;94,9;87,planned
+74,Public API compatibility,D,W3,91;92;94,9;87,partial
 75,Reproducible builds,D,W4,91;92;94,,planned
 76,Distribution integrity,D,W3,91;92;94,,partial
 77,Dependency graph changes,D,W3,91;92;94,,partial

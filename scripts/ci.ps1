@@ -38,6 +38,7 @@ try {
         throw "Offline adapter checks exited with code $LASTEXITCODE"
     }
     Invoke-Checked $python ($pythonArgs + @("-B", "-I", "scripts/ci_tests.py"))
+    Invoke-Checked $python ($pythonArgs + @("-B", "scripts/bench_compare_tests.py"))
     Invoke-Checked $python ($pythonArgs + @("-B", "-m", "unittest", "discover", "-s", "lab", "-p", "test_wqlab.py", "-v"))
     Invoke-Checked $python ($pythonArgs + @("-B", "lab/wqlab.py", "check"))
     Invoke-Checked $python ($pythonArgs + @("-B", "lab/wqlab.py", "audit", "lab/evidence/starter-v1.json"))

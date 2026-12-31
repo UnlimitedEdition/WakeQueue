@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "workflow_plan": {
+    "source_kind": "synthetic",
+    "run_id": "fictional-run-private",
+    "steps": [
+      {
+        "ordinal": 1,
+        "required": false,
+        "prerequisites": [],
+        "source_plan_sha256": "e8f36753012d655350d6e84f5e24ebaacdd1d0376ac5b9c2957551ba4d2c10e3",
+        "expected_criteria_count": 1,
+        "required_criteria_count": 1
+      },
+      {
+        "ordinal": 2,
+        "required": true,
+        "prerequisites": [
+          1
+        ],
+        "source_plan_sha256": "642dea2b96f897b99fb17df245ba9c8f1bf26a60036807159d7e83855241b9a5",
+        "expected_criteria_count": 2,
+        "required_criteria_count": 2
+      },
+      {
+        "ordinal": 3,
+        "required": true,
+        "prerequisites": [],
+        "source_plan_sha256": "c979e17d18a142f96401a67c572e951340d5cccdf53dd6bc2ce780821bdfc054",
+        "expected_criteria_count": 1,
+        "required_criteria_count": 1
+      },
+      {
+        "ordinal": 4,
+        "required": true,
+        "prerequisites": [],
+        "source_plan_sha256": "e8f36753012d655350d6e84f5e24ebaacdd1d0376ac5b9c2957551ba4d2c10e3",
+        "expected_criteria_count": 1,
+        "required_criteria_count": 1
+      },
+      {
+        "ordinal": 5,
+        "required": true,
+        "prerequisites": [],
+        "source_plan_sha256": "e8f36753012d655350d6e84f5e24ebaacdd1d0376ac5b9c2957551ba4d2c10e3",
+        "expected_criteria_count": 1,
+        "required_criteria_count": 1
+      },
+      {
+        "ordinal": 6,
+        "required": true,
+        "prerequisites": [],
+        "source_plan_sha256": "6ffb9c6271226af9c92b11a040a58a805d29995d4d00e34e04d3a8a33dcafae2",
+        "expected_criteria_count": 1,
+        "required_criteria_count": 0
+      },
+      {
+        "ordinal": 7,
+        "required": true,
+        "prerequisites": [
+          1
+        ],
+        "source_plan_sha256": "53a56e0a8927752b1f4bde00c9b2e6101466019eb7a929a9bd327e3f54e56921",
+        "expected_criteria_count": 2,
+        "required_criteria_count": 1
+      }
+    ]
+  },
+  "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+  "observations": [
+    {
+      "step": 2,
+      "run_id": "fictional-run-private",
+      "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+      "capture": "blocked",
+      "start_sequence": null,
+      "end_sequence": null,
+      "source_envelope": null
+    },
+    {
+      "step": 3,
+      "run_id": "fictional-run-private",
+      "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+      "capture": "not_run",
+      "start_sequence": null,
+      "end_sequence": null,
+      "source_envelope": null
+    },
+    {
+      "step": 4,
+      "run_id": "fictional-other-run",
+      "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+      "capture": "recorded",
+      "start_sequence": 20,
+      "end_sequence": 10,
+      "source_envelope": {
+        "schema_version": 1,
+        "plan": {
+          "adapter": {
+            "id": "api-workflows",
+            "version": "ordinal-v1"
+          },
+          "context": null,
+          "expected": [
+            {
+              "ordinal": 1,
+              "required": true
+            }
+          ]
+        },
+        "plan_sha256": "e8f36753012d655350d6e84f5e24ebaacdd1d0376ac5b9c2957551ba4d2c10e3",
+        "results": [
+          {
+            "ordinal": 1,
+            "execution": "completed",
+            "criterion": "fail",
+            "evidence": {
+              "origin": "demo",
+              "declared_validity": "unverified"
+            },
+            "reason_code": "criterion_failed"
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "run_id": "fictional-run-private",
+      "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+      "capture": "recorded",
+      "start_sequence": 30,
+      "end_sequence": 40,
+      "source_envelope": {
+        "schema_version": 1,
+        "plan": {
+          "adapter": {
+            "id": "browser-observations",
+            "version": "ordinal-v1"
+          },
+          "context": null,
+          "expected": [
+            {
+              "ordinal": 1,
+              "required": true
+            },
+            {
+              "ordinal": 2,
+              "required": true
+            }
+          ]
+        },
+        "plan_sha256": "642dea2b96f897b99fb17df245ba9c8f1bf26a60036807159d7e83855241b9a5",
+        "results": [
+          {
+            "ordinal": 1,
+            "execution": "completed",
+            "criterion": "pass",
+            "evidence": {
+              "origin": "demo",
+              "declared_validity": "unverified"
+            },
+            "reason_code": null
+          },
+          {
+            "ordinal": 2,
+            "execution": "completed",
+            "criterion": "pass",
+            "evidence": {
+              "origin": "demo",
+              "declared_validity": "unverified"
+            },
+            "reason_code": null
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "run_id": "fictional-run-private",
+      "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+      "capture": "recorded",
+      "start_sequence": null,
+      "end_sequence": 50,
+      "source_envelope": {
+        "schema_version": 1,
+        "plan": {
+          "adapter": {
+            "id": "browser-observations",
+            "version": "ordinal-v1"
+          },
+          "context": null,
+          "expected": [
+            {
+              "ordinal": 1,
+              "required": false
+            }
+          ]
+        },
+        "plan_sha256": "6ffb9c6271226af9c92b11a040a58a805d29995d4d00e34e04d3a8a33dcafae2",
+        "results": [
+          {
+            "ordinal": 1,
+            "execution": "completed",
+            "criterion": "pass",
+            "evidence": {
+              "origin": "demo",
+              "declared_validity": "unverified"
+            },
+            "reason_code": null
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "run_id": "fictional-run-private",
+      "workflow_plan_sha256": "048d434ba6ff91bb1edf5ccacede3f33f5f92da395b17d941cdb411c4d80c9b1",
+      "capture": "recorded",
+      "start_sequence": 60,
+      "end_sequence": 70,
+      "source_envelope": {
+        "schema_version": 1,
+        "plan": {
+          "adapter": {
+            "id": "api-workflows",
+            "version": "ordinal-v1"
+          },
+          "context": null,
+          "expected": [
+            {
+              "ordinal": 1,
+              "required": true
+            },
+            {
+              "ordinal": 2,
+              "required": false
+            }
+          ]
+        },
+        "plan_sha256": "53a56e0a8927752b1f4bde00c9b2e6101466019eb7a929a9bd327e3f54e56921",
+        "results": [
+          {
+            "ordinal": 1,
+            "execution": "completed",
+            "criterion": "pass",
+            "evidence": {
+              "origin": "demo",
+              "declared_validity": "unverified"
+            },
+            "reason_code": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -130,6 +130,11 @@ enum Commands {
         #[arg(long)]
         input: PathBuf,
     },
+    /// Summarize synthetic revision latency series without claiming a speedup.
+    PerformanceRevisions {
+        #[arg(long)]
+        input: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -345,6 +350,10 @@ fn execute(cli: Cli) -> Result<i32> {
         }
         Commands::ReviewEvidence { input } => {
             let summary = wakequeue::check_import::import_review_claims(&input)?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::PerformanceRevisions { input } => {
+            let summary = wakequeue::check_import::import_performance(&input)?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {

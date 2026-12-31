@@ -1,0 +1,301 @@
+{
+  "expected_functions": [
+    {
+      "id": "fiction-chain",
+      "required": true
+    },
+    {
+      "id": "fiction-diamond",
+      "required": true
+    },
+    {
+      "id": "fiction-parallel",
+      "required": true
+    },
+    {
+      "id": "fiction-loop",
+      "required": true
+    },
+    {
+      "id": "fiction-three-way",
+      "required": false
+    },
+    {
+      "id": "fiction-trap",
+      "required": true
+    },
+    {
+      "id": "fiction-entry-loop",
+      "required": false
+    },
+    {
+      "id": "fiction-blocked",
+      "required": true
+    },
+    {
+      "id": "fiction-not-run",
+      "required": false
+    },
+    {
+      "id": "fiction-missing",
+      "required": true
+    }
+  ],
+  "observations": [
+    {
+      "capture": "provided",
+      "function_id": "fiction-chain",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "body"
+          },
+          {
+            "from": "body",
+            "id": "edge-2",
+            "to": "exit"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "body",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "provided",
+      "function_id": "fiction-diamond",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "condition"
+          },
+          {
+            "from": "condition",
+            "id": "edge-2",
+            "to": "a"
+          },
+          {
+            "from": "condition",
+            "id": "edge-3",
+            "to": "b"
+          },
+          {
+            "from": "a",
+            "id": "edge-4",
+            "to": "exit"
+          },
+          {
+            "from": "b",
+            "id": "edge-5",
+            "to": "exit"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "condition",
+          "a",
+          "b",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "provided",
+      "function_id": "fiction-parallel",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "condition"
+          },
+          {
+            "from": "condition",
+            "id": "edge-2",
+            "to": "exit"
+          },
+          {
+            "from": "condition",
+            "id": "edge-3",
+            "to": "exit"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "condition",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "provided",
+      "function_id": "fiction-loop",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "loop"
+          },
+          {
+            "from": "loop",
+            "id": "edge-2",
+            "to": "loop"
+          },
+          {
+            "from": "loop",
+            "id": "edge-3",
+            "to": "exit"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "loop",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "provided",
+      "function_id": "fiction-three-way",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "branch"
+          },
+          {
+            "from": "branch",
+            "id": "edge-2",
+            "to": "a"
+          },
+          {
+            "from": "branch",
+            "id": "edge-3",
+            "to": "b"
+          },
+          {
+            "from": "branch",
+            "id": "edge-4",
+            "to": "c"
+          },
+          {
+            "from": "a",
+            "id": "edge-5",
+            "to": "exit"
+          },
+          {
+            "from": "b",
+            "id": "edge-6",
+            "to": "exit"
+          },
+          {
+            "from": "c",
+            "id": "edge-7",
+            "to": "exit"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "branch",
+          "a",
+          "b",
+          "c",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "provided",
+      "function_id": "fiction-trap",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "fork"
+          },
+          {
+            "from": "fork",
+            "id": "edge-2",
+            "to": "trap"
+          },
+          {
+            "from": "fork",
+            "id": "edge-3",
+            "to": "exit"
+          },
+          {
+            "from": "trap",
+            "id": "edge-4",
+            "to": "trap"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "fork",
+          "trap",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "provided",
+      "function_id": "fiction-entry-loop",
+      "graph": {
+        "edges": [
+          {
+            "from": "entry",
+            "id": "edge-1",
+            "to": "entry"
+          },
+          {
+            "from": "entry",
+            "id": "edge-2",
+            "to": "exit"
+          }
+        ],
+        "entry": "entry",
+        "exit": "exit",
+        "nodes": [
+          "entry",
+          "exit"
+        ]
+      }
+    },
+    {
+      "capture": "blocked",
+      "function_id": "fiction-blocked",
+      "graph": null
+    },
+    {
+      "capture": "not_run",
+      "function_id": "fiction-not-run",
+      "graph": null
+    }
+  ],
+  "policy": {
+    "max_cyclomatic": 2
+  },
+  "schema_version": 1,
+  "source_kind": "synthetic"
+}

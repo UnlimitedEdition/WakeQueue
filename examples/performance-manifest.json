@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "metric": "wall_time_ns",
+  "policy": {
+    "minimum_samples": 3,
+    "max_observed_range_bps": 1000,
+    "practical_median_difference_bps": 100
+  },
+  "series": [
+    {
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "context": {
+        "project_scope_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "workload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "input_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "host_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "compiler_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "settings_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "measurement_protocol_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      "expected_warmups": 1,
+      "expected_samples": 4,
+      "warmups": [
+        {
+          "ordinal": 1,
+          "state": "recorded",
+          "duration_ns": 1000000
+        }
+      ],
+      "samples": [
+        {
+          "ordinal": 1,
+          "state": "recorded",
+          "duration_ns": 95
+        },
+        {
+          "ordinal": 2,
+          "state": "recorded",
+          "duration_ns": 100
+        },
+        {
+          "ordinal": 3,
+          "state": "recorded",
+          "duration_ns": 100
+        },
+        {
+          "ordinal": 4,
+          "state": "recorded",
+          "duration_ns": 105
+        }
+      ]
+    },
+    {
+      "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "context": {
+        "project_scope_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "workload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "input_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "host_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "compiler_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "settings_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "measurement_protocol_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      "expected_warmups": 1,
+      "expected_samples": 4,
+      "warmups": [
+        {
+          "ordinal": 1,
+          "state": "recorded",
+          "duration_ns": 1000000
+        }
+      ],
+      "samples": [
+        {
+          "ordinal": 1,
+          "state": "recorded",
+          "duration_ns": 89
+        },
+        {
+          "ordinal": 2,
+          "state": "recorded",
+          "duration_ns": 90
+        },
+        {
+          "ordinal": 3,
+          "state": "recorded",
+          "duration_ns": 90
+        },
+        {
+          "ordinal": 4,
+          "state": "recorded",
+          "duration_ns": 91
+        }
+      ]
+    },
+    {
+      "revision": "cccccccccccccccccccccccccccccccccccccccc",
+      "context": {
+        "project_scope_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "workload_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "input_sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "host_sha256": null,
+        "compiler_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "settings_sha256": "6666666666666666666666666666666666666666666666666666666666666666",
+        "measurement_protocol_sha256": "7777777777777777777777777777777777777777777777777777777777777777"
+      },
+      "expected_warmups": 1,
+      "expected_samples": 4,
+      "warmups": [],
+      "samples": [
+        {
+          "ordinal": 1,
+          "state": "recorded",
+          "duration_ns": 80
+        },
+        {
+          "ordinal": 2,
+          "state": "recorded",
+          "duration_ns": 80
+        },
+        {
+          "ordinal": 3,
+          "state": "recorded",
+          "duration_ns": 81
+        },
+        {
+          "ordinal": 4,
+          "state": "timeout",
+          "duration_ns": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "baseline": {
+    "scope_id": "synthetic-scope",
+    "endpoint_coverage": "complete",
+    "endpoints": [
+      {
+        "id": "fictional-item",
+        "request": {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "amount",
+              "required": true,
+              "domain": {
+                "kind": "integer",
+                "values": [
+                  1,
+                  2
+                ],
+                "nullable": false
+              }
+            },
+            {
+              "id": "comment",
+              "required": false,
+              "domain": {
+                "kind": "string",
+                "values": null,
+                "nullable": false
+              }
+            }
+          ]
+        },
+        "response_status_coverage": "complete",
+        "responses": [
+          {
+            "status": 200,
+            "shape": {
+              "field_coverage": "complete",
+              "fields": [
+                {
+                  "id": "record",
+                  "required": true,
+                  "domain": {
+                    "kind": "string",
+                    "values": null,
+                    "nullable": false
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "status": 404,
+            "shape": {
+              "field_coverage": "complete",
+              "fields": []
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "candidate": {
+    "scope_id": "synthetic-scope",
+    "endpoint_coverage": "complete",
+    "endpoints": [
+      {
+        "id": "fictional-item",
+        "request": {
+          "field_coverage": "complete",
+          "fields": [
+            {
+              "id": "amount",
+              "required": true,
+              "domain": {
+                "kind": "integer",
+                "values": null,
+                "nullable": false
+              }
+            },
+            {
+              "id": "comment",
+              "required": false,
+              "domain": {
+                "kind": "string",
+                "values": null,
+                "nullable": true
+              }
+            },
+            {
+              "id": "optional-tag",
+              "required": false,
+              "domain": {
+                "kind": "string",
+                "values": null,
+                "nullable": false
+              }
+            }
+          ]
+        },
+        "response_status_coverage": "complete",
+        "responses": [
+          {
+            "status": 200,
+            "shape": {
+              "field_coverage": "complete",
+              "fields": [
+                {
+                  "id": "record",
+                  "required": true,
+                  "domain": {
+                    "kind": "string",
+                    "values": [
+                      "one",
+                      "two"
+                    ],
+                    "nullable": false
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"schema_version":1,"source_kind":"synthetic","expected_functions":[{"id":"fiction","required":true}],"policy":{"max_cyclomatic":2},"observations":[{"function_id":"fiction","capture":"provided","graph":{"entry":"in","exit":"out","nodes":["in","out"],"edges":[{"id":"transition","from":"in","to":"absent"}]}}]}

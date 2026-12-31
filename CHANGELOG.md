@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.13 — development preview
+
+- Compose synthetic replay and ordered workflow declarations without actual execution.
+- Record paired report-path benchmark observations and add a reproducible local comparison harness.
+- Add numerical synthetic latency reference, declared control-flow metrics, directional API contract compatibility and synthetic dependency-condition comparison.
+
 ## 0.2.0-alpha.12 — development preview
 
 - Add declared opaque sRGB numerical contrast checks.

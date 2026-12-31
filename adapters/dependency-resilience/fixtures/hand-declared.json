@@ -1,0 +1,551 @@
+{
+  "observations": [
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "controlled_error"
+      },
+      "ordinal": 1,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "controlled_error",
+        "status": 503
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "unavailable",
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "cached_result"
+      },
+      "ordinal": 2,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "degraded_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "timeout",
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "defer_work"
+      },
+      "ordinal": 3,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "deferred",
+        "status": 202
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 429
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "controlled_error"
+      },
+      "ordinal": 4,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "controlled_error",
+        "status": 400
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 404
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "alternate_result"
+      },
+      "ordinal": 5,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "degraded_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 500
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "controlled_error"
+      },
+      "ordinal": 6,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "controlled_error",
+        "status": 502
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": "invalid",
+        "status": 200
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 7,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": "valid",
+        "status": 200
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 8,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "timeout",
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 9,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 204
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 204
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "cached_result"
+      },
+      "ordinal": 10,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "degraded_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "collection_timeout",
+        "event": null,
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 11,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": null,
+        "status": null
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "unavailable",
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "cached_result"
+      },
+      "ordinal": 12,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "timeout",
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "defer_work"
+      },
+      "ordinal": 13,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "deferred",
+        "status": 503
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 429
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "controlled_error"
+      },
+      "ordinal": 14,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "controlled_error",
+        "status": null
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 401
+      }
+    },
+    {
+      "dependency_id": "fictional-other-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 15,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "unavailable",
+        "payload_validity": null,
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 17,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 302
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 18,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": null,
+        "status": 199
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "recorded",
+        "marker": "none"
+      },
+      "ordinal": 19,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "normal_success",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": "valid",
+        "status": null
+      }
+    },
+    {
+      "dependency_id": "fictional-dependency",
+      "fallback": {
+        "capture": "blocked",
+        "marker": null
+      },
+      "ordinal": 20,
+      "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+      "result": {
+        "capture": "recorded",
+        "outcome": "controlled_error",
+        "status": 200
+      },
+      "upstream": {
+        "capture": "recorded",
+        "event": "response",
+        "payload_validity": "valid",
+        "status": 200
+      }
+    }
+  ],
+  "plan": {
+    "cases": [
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": 503,
+        "ordinal": 1,
+        "scenario": "unavailable"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "cached_result",
+        "expected_outcome": "degraded_success",
+        "expected_status": 200,
+        "ordinal": 2,
+        "scenario": "timeout"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "defer_work",
+        "expected_outcome": "deferred",
+        "expected_status": 202,
+        "ordinal": 3,
+        "scenario": "rate_limited"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": 400,
+        "ordinal": 4,
+        "scenario": "upstream_client_error"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "alternate_result",
+        "expected_outcome": "degraded_success",
+        "expected_status": 200,
+        "ordinal": 5,
+        "scenario": "upstream_server_error"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": 502,
+        "ordinal": 6,
+        "scenario": "invalid_success_payload"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "none",
+        "expected_outcome": "normal_success",
+        "expected_status": 200,
+        "ordinal": 7,
+        "scenario": "successful_response"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": 503,
+        "ordinal": 8,
+        "scenario": "unavailable"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "none",
+        "expected_outcome": "normal_success",
+        "expected_status": 200,
+        "ordinal": 9,
+        "scenario": "successful_response"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "cached_result",
+        "expected_outcome": "degraded_success",
+        "expected_status": 200,
+        "ordinal": 10,
+        "scenario": "timeout"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": 503,
+        "ordinal": 11,
+        "scenario": "unavailable"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "cached_result",
+        "expected_outcome": "degraded_success",
+        "expected_status": 200,
+        "ordinal": 12,
+        "scenario": "timeout"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "defer_work",
+        "expected_outcome": "deferred",
+        "expected_status": 202,
+        "ordinal": 13,
+        "scenario": "rate_limited"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": null,
+        "ordinal": 14,
+        "scenario": "upstream_client_error"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "controlled_error",
+        "expected_outcome": "controlled_error",
+        "expected_status": 503,
+        "ordinal": 15,
+        "scenario": "unavailable"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "cached_result",
+        "expected_outcome": "degraded_success",
+        "expected_status": 200,
+        "ordinal": 16,
+        "scenario": "timeout"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "none",
+        "expected_outcome": "normal_success",
+        "expected_status": 200,
+        "ordinal": 17,
+        "scenario": "successful_response"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "none",
+        "expected_outcome": "normal_success",
+        "expected_status": 200,
+        "ordinal": 18,
+        "scenario": "successful_response"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "none",
+        "expected_outcome": "normal_success",
+        "expected_status": 200,
+        "ordinal": 19,
+        "scenario": "successful_response"
+      },
+      {
+        "dependency_id": "fictional-dependency",
+        "expected_fallback": "none",
+        "expected_outcome": "normal_success",
+        "expected_status": 200,
+        "ordinal": 20,
+        "scenario": "successful_response"
+      }
+    ],
+    "source": "synthetic"
+  },
+  "plan_sha256": "c729dc5e27e4dd04c644ca661b5e76090cab1aebeb91bc22569b93bf20d58988",
+  "schema_version": 1
+}

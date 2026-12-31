@@ -10,6 +10,7 @@ pub mod decision;
 pub mod dependency_graph;
 pub mod evidence_freshness;
 pub mod model;
+pub mod performance_revisions;
 pub mod retry_recommendations;
 pub mod review_evidence;
 pub mod store;

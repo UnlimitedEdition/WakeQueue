@@ -28,6 +28,7 @@ else
   fi
 fi
 python3 -B -I scripts/ci_tests.py
+python3 -B scripts/bench_compare_tests.py
 python3 -B -m unittest discover -s lab -p test_wqlab.py -v
 python3 -B lab/wqlab.py check
 python3 -B lab/wqlab.py audit lab/evidence/starter-v1.json

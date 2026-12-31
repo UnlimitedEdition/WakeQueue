@@ -1,0 +1,767 @@
+{
+  "effect_captures": [
+    {
+      "case": 1,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "replay-shared",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 2,
+      "coverage": "partial",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "logical-two",
+          "origin_attempt": 2,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "duplicate-effect",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 3,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "conflict-origin",
+          "origin_attempt": 2,
+          "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "conflict-effect",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 4,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "unstable-id",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "unstable-id",
+          "origin_attempt": 2,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "ambiguous-effect",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 5,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "timeout-response",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 6,
+      "coverage": "complete",
+      "effects": [],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "complete-deficit",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 7,
+      "coverage": "partial",
+      "effects": [],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "partial-deficit",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 8,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "unstable-result",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 9,
+      "coverage": "complete",
+      "effects": [],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "replay-shared",
+      "scope_id": "fictional-scope-b"
+    },
+    {
+      "case": 10,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "unrelated-effect",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "unrelated-evidence",
+      "scope_id": "fictional-other-scope"
+    },
+    {
+      "case": 11,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "logical-two",
+          "origin_attempt": 2,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "ambiguous",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "ambiguous",
+          "origin_attempt": 2,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "wrong-origin",
+          "origin_attempt": 3,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "effect_id": "wrong-payload",
+          "origin_attempt": 1,
+          "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "known-and-ambiguous",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 12,
+      "coverage": "complete",
+      "effects": [
+        {
+          "effect_id": "logical-one",
+          "origin_attempt": 1,
+          "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "one-planned-success",
+      "scope_id": "fictional-scope-a"
+    },
+    {
+      "case": 13,
+      "coverage": "complete",
+      "effects": [],
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "absent-possible-success",
+      "scope_id": "fictional-scope-a"
+    }
+  ],
+  "plan": {
+    "cases": [
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 1,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "replay-shared",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 2,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "duplicate-effect",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "conflict",
+            "ordinal": 2,
+            "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 3,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "conflict-effect",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 4,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "ambiguous-effect",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 5,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "timeout-response",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 6,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "complete-deficit",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 7,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "partial-deficit",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 3,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 8,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "unstable-result",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "failure",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "failure",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 0,
+        "expected_success_result_sha256": null,
+        "ordinal": 9,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "replay-shared",
+        "scope_id": "fictional-scope-b"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 10,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "unrelated-evidence",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "success",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 11,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "known-and-ambiguous",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "success",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "failure",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 1,
+        "expected_success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "ordinal": 12,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "one-planned-success",
+        "scope_id": "fictional-scope-a"
+      },
+      {
+        "attempts": [
+          {
+            "expected_disposition": "failure",
+            "ordinal": 1,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          },
+          {
+            "expected_disposition": "failure",
+            "ordinal": 2,
+            "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          }
+        ],
+        "expected_primary_effect_count": 0,
+        "expected_success_result_sha256": null,
+        "ordinal": 13,
+        "primary_payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "replay_key": "absent-possible-success",
+        "scope_id": "fictional-scope-a"
+      }
+    ],
+    "source": "synthetic"
+  },
+  "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+  "responses": [
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 1,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "replay-shared",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 1,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "replay-shared",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 2,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "duplicate-effect",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 2,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "duplicate-effect",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 4,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "ambiguous-effect",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 4,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "ambiguous-effect",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 6,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "complete-deficit",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 6,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "complete-deficit",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 7,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "partial-deficit",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 7,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "partial-deficit",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 11,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "known-and-ambiguous",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 11,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "known-and-ambiguous",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 3,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "conflict-effect",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "not_run",
+      "case": 3,
+      "disposition": null,
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "conflict-effect",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": null
+    },
+    {
+      "attempt": 1,
+      "capture": "timeout",
+      "case": 5,
+      "disposition": null,
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "timeout-response",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": null
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 5,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "timeout-response",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 8,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "unstable-result",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 8,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "unstable-result",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    {
+      "attempt": 3,
+      "capture": "recorded",
+      "case": 8,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "unstable-result",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": null
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 9,
+      "disposition": "failure",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "replay-shared",
+      "scope_id": "fictional-scope-b",
+      "success_result_sha256": null
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 9,
+      "disposition": "failure",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "replay-shared",
+      "scope_id": "fictional-scope-b",
+      "success_result_sha256": null
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 10,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "replay_key": "unrelated-evidence",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 10,
+      "disposition": "success",
+      "payload_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "unrelated-evidence",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 1,
+      "capture": "recorded",
+      "case": 12,
+      "disposition": "success",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "one-planned-success",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 12,
+      "disposition": "failure",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "one-planned-success",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": null
+    },
+    {
+      "attempt": 2,
+      "capture": "recorded",
+      "case": 13,
+      "disposition": "failure",
+      "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "plan_sha256": "785d49532b713e901ba6ee3985845ebad9612c8b46a2fe13d0526c0ca43049da",
+      "replay_key": "absent-possible-success",
+      "scope_id": "fictional-scope-a",
+      "success_result_sha256": null
+    }
+  ],
+  "schema_version": 1
+}

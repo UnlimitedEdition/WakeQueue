@@ -1,6 +1,6 @@
 [package]
 name = "wakequeue"
-version = "0.2.0-alpha.12"
+version = "0.2.0-alpha.13"
 edition = "2021"
 rust-version = "1.85"
 description = "Local-first, evidence-driven deferred work queue for software projects"
@@ -12,15 +12,15 @@ include = [
   "/Cargo.toml", "/Cargo.lock", "/src/**/*.rs", "/tests/**/*.rs",
   "/schemas/*.schema.json",
   "/examples/task.json", "/examples/attempt.json", "/examples/attempt-passed.json",
-  "/examples/demo/queue.json", "/examples/check-run.json", "/examples/dependency-manifest.json", "/examples/evidence-freshness.json", "/examples/debt-triage.json", "/examples/budget-manifest.json", "/examples/review-evidence.json", "/examples/retry-bindings.json", "/examples/retry-queue.json", "/examples/retry-freshness.json", "/examples/retry-dependencies.json", "/README.md", "/LICENSE", "/CHANGELOG.md",
+  "/examples/demo/queue.json", "/examples/check-run.json", "/examples/dependency-manifest.json", "/examples/evidence-freshness.json", "/examples/debt-triage.json", "/examples/budget-manifest.json", "/examples/review-evidence.json", "/examples/performance-manifest.json", "/examples/retry-bindings.json", "/examples/retry-queue.json", "/examples/retry-freshness.json", "/examples/retry-dependencies.json", "/README.md", "/LICENSE", "/CHANGELOG.md",
   "/SECURITY.md", "/CONTRIBUTING.md", "/CODE_OF_CONDUCT.md",
   "/docs/architecture.md", "/docs/decision-policy.md", "/docs/experiment-protocol.md",
   "/docs/getting-started.md", "/docs/github-integration.md", "/docs/maintenance.md",
   "/docs/performance.md", "/docs/roadmap.md", "/docs/security-model.md",
-  "/docs/check-evidence.md", "/docs/check-comparison.md", "/docs/dependency-graph.md", "/docs/evidence-freshness.md", "/docs/debt-triage.md", "/docs/budget-simulation.md", "/docs/review-evidence.md", "/docs/retry-recommendations.md", "/docs/native-windows-alpha2.md", "/docs/native-windows-alpha10.md", "/docs/development-plan.md", "/docs/development-catalog.csv", "/docs/development-evidence-index.csv",
-  "/docs/development-evidence-w1.md", "/docs/development-evidence-w2-prep.md", "/docs/development-evidence-alpha3.md", "/docs/development-evidence-alpha4.md", "/docs/development-evidence-alpha5.md", "/docs/development-evidence-alpha6.md", "/docs/development-evidence-alpha7.md", "/docs/development-evidence-alpha8.md", "/docs/development-evidence-alpha9.md", "/docs/development-evidence-alpha10.md", "/docs/development-evidence-alpha11.md", "/docs/development-evidence-alpha12.md",
+  "/docs/check-evidence.md", "/docs/check-comparison.md", "/docs/dependency-graph.md", "/docs/evidence-freshness.md", "/docs/debt-triage.md", "/docs/budget-simulation.md", "/docs/review-evidence.md", "/docs/performance-revisions.md", "/docs/retry-recommendations.md", "/docs/native-windows-alpha2.md", "/docs/native-windows-alpha10.md", "/docs/development-plan.md", "/docs/development-catalog.csv", "/docs/development-evidence-index.csv",
+  "/docs/development-evidence-w1.md", "/docs/development-evidence-w2-prep.md", "/docs/development-evidence-alpha3.md", "/docs/development-evidence-alpha4.md", "/docs/development-evidence-alpha5.md", "/docs/development-evidence-alpha6.md", "/docs/development-evidence-alpha7.md", "/docs/development-evidence-alpha8.md", "/docs/development-evidence-alpha9.md", "/docs/development-evidence-alpha10.md", "/docs/development-evidence-alpha11.md", "/docs/development-evidence-alpha12.md", "/docs/development-evidence-alpha13.md",
   "/docs/decisions/*.md", "/scripts/check_development_catalog.py",
-  "/scripts/check_offline_adapters.py", "/scripts/check_result_projection.py", "/adapters/README.md",
+  "/scripts/check_offline_adapters.py", "/scripts/check_result_projection.py", "/scripts/bench_report.py", "/scripts/bench_compare.py", "/scripts/bench_compare_tests.py", "/docs/benchmarks/alpha12-paired.json", "/adapters/README.md",
   "/adapters/postgres/*.py", "/adapters/postgres/*.md", "/adapters/postgres/fixtures/*.json", "/adapters/postgres/tests/*.py",
   "/adapters/api-workflows/*.py", "/adapters/api-workflows/*.md", "/adapters/api-workflows/fixtures/*.json", "/adapters/api-workflows/tests/*.py",
   "/adapters/i18n/*.py", "/adapters/i18n/*.md", "/adapters/i18n/fixtures/*.json", "/adapters/i18n/tests/*.py",
@@ -37,6 +37,10 @@ include = [
   "/adapters/doc-links/*.py", "/adapters/doc-links/*.md", "/adapters/doc-links/fixtures/*.json", "/adapters/doc-links/tests/*.py",
   "/adapters/license-inventory/*.py", "/adapters/license-inventory/*.md", "/adapters/license-inventory/fixtures/*.json", "/adapters/license-inventory/tests/*.py",
   "/adapters/browser-observations/*.py", "/adapters/browser-observations/*.md", "/adapters/browser-observations/fixtures/*.json", "/adapters/browser-observations/tests/*.py",
+  "/adapters/dependency-resilience/*.py", "/adapters/dependency-resilience/*.md", "/adapters/dependency-resilience/fixtures/*.json", "/adapters/dependency-resilience/tests/*.py",
+  "/adapters/complexity-metrics/*.py", "/adapters/complexity-metrics/*.md", "/adapters/complexity-metrics/fixtures/*.json", "/adapters/complexity-metrics/tests/*.py",
+  "/adapters/api-compatibility/*.py", "/adapters/api-compatibility/*.md", "/adapters/api-compatibility/fixtures/*.json", "/adapters/api-compatibility/tests/*.py",
+  "/adapters/idempotency-observation/*.py", "/adapters/idempotency-observation/*.md", "/adapters/idempotency-observation/fixtures/*.json", "/adapters/idempotency-observation/tests/*.py",
   "/adapters/export-observation/*.py", "/adapters/export-observation/*.md", "/adapters/export-observation/fixtures/*.json", "/adapters/export-observation/tests/*.py",
   "/adapters/server-validation/*.py", "/adapters/server-validation/*.md", "/adapters/server-validation/fixtures/*.json", "/adapters/server-validation/tests/*.py",
   "/adapters/accessibility-contrast/*.py", "/adapters/accessibility-contrast/*.md", "/adapters/accessibility-contrast/fixtures/*.json", "/adapters/accessibility-contrast/tests/*.py",

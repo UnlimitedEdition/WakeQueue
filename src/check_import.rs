@@ -11,6 +11,9 @@ use crate::dependency_graph::{
 use crate::evidence_freshness::{
     evaluate_freshness, parse_freshness_manifest, FreshnessSummary, MAX_FRESHNESS_BYTES,
 };
+use crate::performance_revisions::{
+    evaluate_performance, parse_performance_manifest, PerformanceSummary, MAX_PERFORMANCE_BYTES,
+};
 use crate::retry_recommendations::{
     evaluate_retry_recommendations, parse_retry_bindings, RetrySummary, MAX_RETRY_BINDING_BYTES,
     MAX_RETRY_QUEUE_BYTES,
@@ -109,6 +112,15 @@ pub fn import_review_claims(path: &Path) -> Result<ReviewSummary> {
         evaluate_review_evidence(&parse_review_manifest(&bytes)?)
     };
     operation().map_err(|_| anyhow::anyhow!("invalid or unreadable review manifest"))
+}
+
+/// Compare supplied synthetic descriptive latency series, not measured speedup.
+pub fn import_performance(path: &Path) -> Result<PerformanceSummary> {
+    let operation = || -> Result<PerformanceSummary> {
+        let bytes = read_bounded(path, MAX_PERFORMANCE_BYTES as u64)?;
+        evaluate_performance(&parse_performance_manifest(&bytes)?)
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable performance manifest"))
 }
 
 fn load(path: &Path) -> Result<CheckRun> {
