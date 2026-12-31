@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "suite": "wakequeue-lab-v1",
+  "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+  "kind": "unmodified-starter-baseline",
+  "model": null,
+  "measured_at": "2026-12-31T00:25:20+00:00",
+  "runtime": "CPython 3.12.16",
+  "platform": "Linux x86_64",
+  "tasks": [
+    {
+      "task": "catalog-row",
+      "duration_ms": 27,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": {\"cells\": [\"\"]}}\n{\"case\": \"c02\", \"value\": {\"cells\": [\"A\", \"\", \"\"]}}\n{\"case\": \"c03\", \"value\": {\"cells\": [\"\\\"A\", \"B\\\"\", \"C\"]}}\n{\"case\": \"c04\", \"value\": {\"cells\": [\"\\\"a\\\"\\\"b\\\"\"]}}\n{\"case\": \"c05\", \"value\": {\"cells\": [\"\\\"\\\"\", \"\\\" \\u010c \\\"\"]}}\n{\"case\": \"c06\", \"value\": {\"cells\": [\"ab\\\"c\", \"d\"]}}\n{\"case\": \"c07\", \"value\": {\"cells\": [\"\\\"a\", \"b\"]}}\n{\"case\": \"c08\", \"value\": {\"cells\": [\"\\\"x\\\" \", \"y\"]}}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "catalog-row",
+        "input_sha256": "badc18dd9f32af6b66eec686a7bb85ebf782e129344060632d9c34c005a16918",
+        "answers_sha256": "58953d9336edb51d3486dc2ec50d062bf8854938e624e92e6e25cbd9bbb78c5d",
+        "cases_passed": 2,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "empty",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "trailing",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "quoted-comma",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "embedded-quote",
+            "status": "mismatch"
+          },
+          {
+            "case": "c05",
+            "criterion": "quoted-empty",
+            "status": "mismatch"
+          },
+          {
+            "case": "c06",
+            "criterion": "naked",
+            "status": "mismatch"
+          },
+          {
+            "case": "c07",
+            "criterion": "unclosed",
+            "status": "mismatch"
+          },
+          {
+            "case": "c08",
+            "criterion": "suffix",
+            "status": "mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "task": "cooldown-gate",
+      "duration_ms": 18,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": {\"state\": \"ready\"}}\n{\"case\": \"c02\", \"value\": {\"state\": \"closed\"}}\n{\"case\": \"c03\", \"value\": {\"state\": \"stop\", \"reason\": \"budget\"}}\n{\"case\": \"c04\", \"value\": {\"state\": \"ready\"}}\n{\"case\": \"c05\", \"value\": {\"state\": \"ready\"}}\n{\"case\": \"c06\", \"value\": {\"state\": \"ready\"}}\n{\"case\": \"c07\", \"value\": {\"state\": \"ready\"}}\n{\"case\": \"c08\", \"value\": {\"state\": \"stop\", \"reason\": \"deadline\"}}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "cooldown-gate",
+        "input_sha256": "2251ed2e9719591b701de003a356cb3d40d6a540fbee29eab20b67b278bb24e3",
+        "answers_sha256": "bca05b6d63c64d1113bc6317ea1b4564db7b509e1de4c62e6e883cdd6fd842a8",
+        "cases_passed": 5,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "first",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "finished",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "budget",
+            "status": "pass"
+          },
+          {
+            "case": "c04",
+            "criterion": "equal",
+            "status": "pass"
+          },
+          {
+            "case": "c05",
+            "criterion": "delay",
+            "status": "mismatch"
+          },
+          {
+            "case": "c06",
+            "criterion": "cap",
+            "status": "mismatch"
+          },
+          {
+            "case": "c07",
+            "criterion": "deadline-before-retry",
+            "status": "mismatch"
+          },
+          {
+            "case": "c08",
+            "criterion": "deadline-now",
+            "status": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "task": "ledger-replay",
+      "duration_ms": 19,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": {\"balances\": {}}}\n{\"case\": \"c02\", \"value\": {\"balances\": {\"E\": 4, \"W\": -2}}}\n{\"case\": \"c03\", \"value\": {\"balances\": {\"A\": 18}}}\n{\"case\": \"c04\", \"value\": {\"balances\": {\"A\": 3, \"B\": 3}}}\n{\"case\": \"c05\", \"value\": {\"balances\": {\"J\": 21}}}\n{\"case\": \"c06\", \"value\": {\"balances\": {\"A\": 0, \"Z\": 0}}}\n{\"case\": \"c07\", \"value\": {\"balances\": {\"A\": 14}}}\n{\"case\": \"c08\", \"value\": {\"balances\": {\"Q\": 14}}}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "ledger-replay",
+        "input_sha256": "15afd2dc40986f61af29442ada63e9577a07f1ad5a876f94788aa815a4e8ad4e",
+        "answers_sha256": "f15ec0ce0f2ae9a006d006881582f47d17c3ea6f646f2bd3089603b356899c88",
+        "cases_passed": 4,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "empty",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "simple",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "duplicate",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "conflict-bin",
+            "status": "mismatch"
+          },
+          {
+            "case": "c05",
+            "criterion": "conflict-delta",
+            "status": "mismatch"
+          },
+          {
+            "case": "c06",
+            "criterion": "zero-and-repeat",
+            "status": "pass"
+          },
+          {
+            "case": "c07",
+            "criterion": "same-value",
+            "status": "pass"
+          },
+          {
+            "case": "c08",
+            "criterion": "first-conflict",
+            "status": "mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "task": "locale-choice",
+      "duration_ms": 17,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": \"de\"}\n{\"case\": \"c02\", \"value\": \"ro\"}\n{\"case\": \"c03\", \"value\": \"en\"}\n{\"case\": \"c04\", \"value\": \"en\"}\n{\"case\": \"c05\", \"value\": \"en\"}\n{\"case\": \"c06\", \"value\": \"de\"}\n{\"case\": \"c07\", \"value\": \"en\"}\n{\"case\": \"c08\", \"value\": \"ro\"}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "locale-choice",
+        "input_sha256": "2218ef9089846511d60ed6bc94726ef797d4844bda1325c04bbf35176d17c513",
+        "answers_sha256": "b65988e2231e9d2bd6255a6dd3b027a484f2ac6e14a180be1f63e852f5a06799",
+        "cases_passed": 4,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "empty",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "exact",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "case",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "truncation",
+            "status": "mismatch"
+          },
+          {
+            "case": "c05",
+            "criterion": "one-first",
+            "status": "mismatch"
+          },
+          {
+            "case": "c06",
+            "criterion": "no-sibling",
+            "status": "pass"
+          },
+          {
+            "case": "c07",
+            "criterion": "wildcard",
+            "status": "mismatch"
+          },
+          {
+            "case": "c08",
+            "criterion": "unrelated",
+            "status": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "task": "revision-fold",
+      "duration_ms": 18,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": {\"version\": 0, \"value\": null, \"missing\": null}}\n{\"case\": \"c02\", \"value\": {\"version\": 2, \"value\": \"b\", \"missing\": null}}\n{\"case\": \"c03\", \"value\": {\"version\": 4, \"value\": \"d\", \"missing\": null}}\n{\"case\": \"c04\", \"value\": {\"version\": 2, \"value\": \"b\", \"missing\": null}}\n{\"case\": \"c05\", \"value\": {\"version\": 1, \"value\": \"a\", \"missing\": null}}\n{\"case\": \"c06\", \"value\": {\"version\": 4, \"value\": \"a\", \"missing\": null}}\n{\"case\": \"c07\", \"value\": {\"version\": 3, \"value\": \"c\", \"missing\": null}}\n{\"case\": \"c08\", \"value\": {\"version\": 5, \"value\": \"more\", \"missing\": null}}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "revision-fold",
+        "input_sha256": "2f1334e5d2ace216fb64cd4d4956e0902856388e500abfb6c22fff59696ed24b",
+        "answers_sha256": "459c23b5a4cf2928dd1811b16d68d25853770c3af95986c104761389bfb85d08",
+        "cases_passed": 3,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "empty",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "contiguous",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "gap",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "starts-late",
+            "status": "mismatch"
+          },
+          {
+            "case": "c05",
+            "criterion": "duplicate",
+            "status": "pass"
+          },
+          {
+            "case": "c06",
+            "criterion": "conflict",
+            "status": "mismatch"
+          },
+          {
+            "case": "c07",
+            "criterion": "min-conflict",
+            "status": "mismatch"
+          },
+          {
+            "case": "c08",
+            "criterion": "sparse",
+            "status": "mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "task": "seat-offers",
+      "duration_ms": 26,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": []}\n{\"case\": \"c02\", \"value\": [\"b\"]}\n{\"case\": \"c03\", \"value\": [\"x\"]}\n{\"case\": \"c04\", \"value\": []}\n{\"case\": \"c05\", \"value\": []}\n{\"case\": \"c06\", \"value\": [\"Z\", \"A\"]}\n{\"case\": \"c07\", \"value\": [\"long\", \"second\"]}\n{\"case\": \"c08\", \"value\": []}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "seat-offers",
+        "input_sha256": "09b885b970e14ecc76c9551b3370a1dcefad334c39ff0eafae143714b8bf1b32",
+        "answers_sha256": "357629a07250c56f1acfa1c9e6f3fe3a7c4f7ba4dbd52e8df4357d710955791c",
+        "cases_passed": 3,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "empty",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "simple",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "expired",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "overbooked",
+            "status": "pass"
+          },
+          {
+            "case": "c05",
+            "criterion": "overlaps",
+            "status": "mismatch"
+          },
+          {
+            "case": "c06",
+            "criterion": "ties",
+            "status": "mismatch"
+          },
+          {
+            "case": "c07",
+            "criterion": "duplicates",
+            "status": "mismatch"
+          },
+          {
+            "case": "c08",
+            "criterion": "hold-and-expiry",
+            "status": "mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "task": "split-cents",
+      "duration_ms": 21,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": [4, 2]}\n{\"case\": \"c02\", \"value\": [0, 0, 0]}\n{\"case\": \"c03\", \"value\": [3, 5, 1]}\n{\"case\": \"c04\", \"value\": [2, 2, 2]}\n{\"case\": \"c05\", \"value\": [0, 0, 1]}\n{\"case\": \"c06\", \"value\": [0, 0, 0]}\n{\"case\": \"c07\", \"value\": [333333333333332, 333333333333332, 333333333333332]}\n{\"case\": \"c08\", \"value\": [199]}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "split-cents",
+        "input_sha256": "842b11fa3bb30419255de9454033148e9ffa8aefaf61ca4b720694caf699c16c",
+        "answers_sha256": "c4c558fd755015456b02985a3bc124cdaf69ac741196994e0f8d7a1e0ae361ac",
+        "cases_passed": 3,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "exact",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "one-cent",
+            "status": "mismatch"
+          },
+          {
+            "case": "c03",
+            "criterion": "weighted",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "equal",
+            "status": "mismatch"
+          },
+          {
+            "case": "c05",
+            "criterion": "zero-weight",
+            "status": "mismatch"
+          },
+          {
+            "case": "c06",
+            "criterion": "zero",
+            "status": "pass"
+          },
+          {
+            "case": "c07",
+            "criterion": "large",
+            "status": "mismatch"
+          },
+          {
+            "case": "c08",
+            "criterion": "single",
+            "status": "pass"
+          }
+        ]
+      }
+    },
+    {
+      "task": "window-union",
+      "duration_ms": 19,
+      "answers_utf8": "{\"case\": \"c01\", \"value\": 0}\n{\"case\": \"c02\", \"value\": 4}\n{\"case\": \"c03\", \"value\": 21}\n{\"case\": \"c04\", \"value\": 27}\n{\"case\": \"c05\", \"value\": 10}\n{\"case\": \"c06\", \"value\": 15}\n{\"case\": \"c07\", \"value\": 0}\n{\"case\": \"c08\", \"value\": 10000000099}\n",
+      "score": {
+        "schema_version": 1,
+        "suite": "wakequeue-lab-v1",
+        "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+        "task": "window-union",
+        "input_sha256": "fb57e3039728e1349be9f818e6c0dae73b943a070f9724b7ef2036dc8839fbe2",
+        "answers_sha256": "5bfccc59e11bdef00aa4c2fb7574f3ac67bb01dec336d485585d8ae7cfd59c67",
+        "cases_passed": 4,
+        "cases_total": 8,
+        "outcome": "failed",
+        "cases": [
+          {
+            "case": "c01",
+            "criterion": "empty",
+            "status": "pass"
+          },
+          {
+            "case": "c02",
+            "criterion": "clipped",
+            "status": "pass"
+          },
+          {
+            "case": "c03",
+            "criterion": "overlap",
+            "status": "mismatch"
+          },
+          {
+            "case": "c04",
+            "criterion": "nested",
+            "status": "mismatch"
+          },
+          {
+            "case": "c05",
+            "criterion": "touching",
+            "status": "pass"
+          },
+          {
+            "case": "c06",
+            "criterion": "shuffled",
+            "status": "mismatch"
+          },
+          {
+            "case": "c07",
+            "criterion": "no-window",
+            "status": "pass"
+          },
+          {
+            "case": "c08",
+            "criterion": "long",
+            "status": "mismatch"
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "tasks_passed": 0,
+    "tasks": 8,
+    "cases_passed": 28,
+    "cases": 64
+  }
+}

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "first",
+    "input": {
+      "now": 10,
+      "deadline": 20,
+      "last": 0,
+      "failures": 0,
+      "max_attempts": 2,
+      "base": 5,
+      "cap": 15,
+      "complete": false
+    },
+    "expected": {
+      "state": "ready"
+    }
+  },
+  {
+    "id": "finished",
+    "input": {
+      "now": 50,
+      "deadline": 0,
+      "last": 0,
+      "failures": 2,
+      "max_attempts": 2,
+      "base": 1,
+      "cap": 1,
+      "complete": true
+    },
+    "expected": {
+      "state": "closed"
+    }
+  },
+  {
+    "id": "budget",
+    "input": {
+      "now": 22,
+      "deadline": 21,
+      "last": 20,
+      "failures": 3,
+      "max_attempts": 3,
+      "base": 1,
+      "cap": 5,
+      "complete": false
+    },
+    "expected": {
+      "state": "stop",
+      "reason": "budget"
+    }
+  },
+  {
+    "id": "equal",
+    "input": {
+      "now": 6,
+      "deadline": 10,
+      "last": 4,
+      "failures": 1,
+      "max_attempts": 4,
+      "base": 2,
+      "cap": 15,
+      "complete": false
+    },
+    "expected": {
+      "state": "ready"
+    }
+  },
+  {
+    "id": "delay",
+    "input": {
+      "now": 10,
+      "deadline": 30,
+      "last": 8,
+      "failures": 2,
+      "max_attempts": 4,
+      "base": 3,
+      "cap": 15,
+      "complete": false
+    },
+    "expected": {
+      "state": "wait",
+      "at": 14
+    }
+  },
+  {
+    "id": "cap",
+    "input": {
+      "now": 11,
+      "deadline": 50,
+      "last": 10,
+      "failures": 5,
+      "max_attempts": 6,
+      "base": 10,
+      "cap": 8,
+      "complete": false
+    },
+    "expected": {
+      "state": "wait",
+      "at": 18
+    }
+  },
+  {
+    "id": "deadline-before-retry",
+    "input": {
+      "now": 4,
+      "deadline": 10,
+      "last": 4,
+      "failures": 2,
+      "max_attempts": 5,
+      "base": 3,
+      "cap": 10,
+      "complete": false
+    },
+    "expected": {
+      "state": "stop",
+      "reason": "deadline"
+    }
+  },
+  {
+    "id": "deadline-now",
+    "input": {
+      "now": 10,
+      "deadline": 10,
+      "last": 3,
+      "failures": 0,
+      "max_attempts": 1,
+      "base": 0,
+      "cap": 0,
+      "complete": false
+    },
+    "expected": {
+      "state": "stop",
+      "reason": "deadline"
+    }
+  }
+]

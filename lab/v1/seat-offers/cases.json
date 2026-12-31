@@ -1,0 +1,214 @@
+[
+  {
+    "id": "empty",
+    "input": {
+      "capacity": 2,
+      "now": 3,
+      "sold": [],
+      "held": [],
+      "waiting": []
+    },
+    "expected": []
+  },
+  {
+    "id": "simple",
+    "input": {
+      "capacity": 2,
+      "now": 8,
+      "sold": [
+        "a"
+      ],
+      "held": [],
+      "waiting": [
+        {
+          "id": "b",
+          "joined": 2
+        }
+      ]
+    },
+    "expected": [
+      "b"
+    ]
+  },
+  {
+    "id": "expired",
+    "input": {
+      "capacity": 2,
+      "now": 8,
+      "sold": [],
+      "held": [
+        {
+          "id": "x",
+          "until": 8
+        }
+      ],
+      "waiting": [
+        {
+          "id": "x",
+          "joined": 2
+        },
+        {
+          "id": "y",
+          "joined": 3
+        }
+      ]
+    },
+    "expected": [
+      "x",
+      "y"
+    ]
+  },
+  {
+    "id": "overbooked",
+    "input": {
+      "capacity": 1,
+      "now": 0,
+      "sold": [
+        "x",
+        "y"
+      ],
+      "held": [],
+      "waiting": [
+        {
+          "id": "z",
+          "joined": 0
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "overlaps",
+    "input": {
+      "capacity": 3,
+      "now": 5,
+      "sold": [
+        "a"
+      ],
+      "held": [
+        {
+          "id": "a",
+          "until": 9
+        },
+        {
+          "id": "b",
+          "until": 20
+        },
+        {
+          "id": "b",
+          "until": 17
+        }
+      ],
+      "waiting": [
+        {
+          "id": "a",
+          "joined": 0
+        },
+        {
+          "id": "b",
+          "joined": 1
+        },
+        {
+          "id": "c",
+          "joined": 2
+        }
+      ]
+    },
+    "expected": [
+      "c"
+    ]
+  },
+  {
+    "id": "ties",
+    "input": {
+      "capacity": 2,
+      "now": 1,
+      "sold": [],
+      "held": [],
+      "waiting": [
+        {
+          "id": "Z",
+          "joined": 2
+        },
+        {
+          "id": "A",
+          "joined": 2
+        },
+        {
+          "id": "x",
+          "joined": 1
+        }
+      ]
+    },
+    "expected": [
+      "x",
+      "A"
+    ]
+  },
+  {
+    "id": "duplicates",
+    "input": {
+      "capacity": 2,
+      "now": 3,
+      "sold": [],
+      "held": [],
+      "waiting": [
+        {
+          "id": "long",
+          "joined": 7
+        },
+        {
+          "id": "second",
+          "joined": 3
+        },
+        {
+          "id": "long",
+          "joined": 1
+        },
+        {
+          "id": "third",
+          "joined": 2
+        }
+      ]
+    },
+    "expected": [
+      "long",
+      "third"
+    ]
+  },
+  {
+    "id": "hold-and-expiry",
+    "input": {
+      "capacity": 2,
+      "now": 10,
+      "sold": [],
+      "held": [
+        {
+          "id": "p",
+          "until": 8
+        },
+        {
+          "id": "p",
+          "until": 11
+        }
+      ],
+      "waiting": [
+        {
+          "id": "p",
+          "joined": 0
+        },
+        {
+          "id": "q",
+          "joined": 1
+        },
+        {
+          "id": "r",
+          "joined": 2
+        }
+      ]
+    },
+    "expected": [
+      "q"
+    ]
+  }
+]

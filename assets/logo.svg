@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">WakeQueue logo</title>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#111d29"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="15.5" stroke="#324a54"/>
+  <path d="M14 22h9l8 23 10-27h9" stroke="#6cf2c7" stroke-width="3.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="50" cy="18" r="5" fill="#ffca80" stroke="#111d29" stroke-width="2"/>
+  <path d="M14 32h7M18 42h5" stroke="#91a6ba" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

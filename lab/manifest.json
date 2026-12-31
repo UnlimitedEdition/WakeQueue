@@ -1,0 +1,32 @@
+{
+  "suite": "wakequeue-lab-v1",
+  "algorithm": "sha256; UTF-8 text with LF",
+  "files": {
+    "protocol.py": "5cbf34080e41ee8f0d720cff498f2efbf63f8d0d3e99b368a1741a4f70253016",
+    "wqlab.py": "98ae13ba2a8c5f32dd6f5f3ddd045a33f4e98086dbe0b416807b1d55a49304d8",
+    "v1/catalog-row/TASK.md": "3bfb836afdf480b7bd3cc336eebe3722eac57d01ce0c1f400b567406953de037",
+    "v1/catalog-row/starter.py": "19642c7bb49d1bbd33dd0371e68bf3eeaeb06d57bae4e05ead885052306c3ca5",
+    "v1/catalog-row/cases.json": "792e5ba456596a465ee5f7dcf29f05793525c7af83a5c1eb44ebe4232a8d12bb",
+    "v1/cooldown-gate/TASK.md": "e84aa11ae54836278c9d8531f22325d658c0b76cbdc6c6fce289135b6f60fa86",
+    "v1/cooldown-gate/starter.py": "5f8f553ee168b5696632cf0716dd1494d7908b5abe6dc18324033b2cd7aa616f",
+    "v1/cooldown-gate/cases.json": "a99d45c6e4e7c507b8786efd660695d6110cca5407edcd0bf7339d6cc8101ec0",
+    "v1/ledger-replay/TASK.md": "22d0358ad3306f5129793a6feb09fd671a9949cc49c4d00b899bb0ed0c2e1ead",
+    "v1/ledger-replay/starter.py": "f04889c5ab58736fa3670c5e13def8ea91c0f50b3f9eb4c404f687084f78c770",
+    "v1/ledger-replay/cases.json": "6296e5952960ba33b21f5c4f62b4b2d162559090285e65cfcfa240fae0603bff",
+    "v1/locale-choice/TASK.md": "967e70f1e03831851c2d7c892ecfcd8a1fdc41c8b373ee0d8f3b42da36e40db3",
+    "v1/locale-choice/starter.py": "49ce172270162d6f28d5781e50c57542e9f4d8cdd5434111376bbdf2a3c6513a",
+    "v1/locale-choice/cases.json": "39255ff12f581fd3c3a743a16983bd927b59abe7177cfc55d2eb8964b8c4c1e7",
+    "v1/revision-fold/TASK.md": "185253b72b08dc4ee9a900a1555d833d05acd992192c659f62cc09f851bb0ed4",
+    "v1/revision-fold/starter.py": "a1785869c33c1e575e8d3493b3f238e499c6a993ec67a9d6d2abe530c2882370",
+    "v1/revision-fold/cases.json": "0f327141b838f59258317b098094b7f02459045b1e0ebd196d32257dbfc59a3b",
+    "v1/seat-offers/TASK.md": "a8ccd203c1422b4b4463f4009e1392f4cad53a87e002d3299d8665fd9a327eee",
+    "v1/seat-offers/starter.py": "ca10f38af090030d109e87291ee7aa440042565784eda0b5b732997802baad32",
+    "v1/seat-offers/cases.json": "f175f58f3f93d31861acae3b0bd915c36f3957d0172fe5b2fe52d36a6cb8b644",
+    "v1/split-cents/TASK.md": "e69a9088f252f12884b8308ffe073ed37db694e86a95c432c9111fafc9bc979c",
+    "v1/split-cents/starter.py": "ad51d85a4d874eb65a625ec8f019e455efecdbb5bf0d9b9b004d6d9485eec5a3",
+    "v1/split-cents/cases.json": "a51f8327dcb46456fa70f552268e4b62b44fc0df398d67b154ea9447c24af82d",
+    "v1/window-union/TASK.md": "496e39e40ae8941b920d3942b16f834a255fd2719548d1e37952d7926fb8fbec",
+    "v1/window-union/starter.py": "adc21a59d4ab05ebda2f0f4c680fd6093f7c096726099e4aad5a9dc7a3db11a8",
+    "v1/window-union/cases.json": "e342f7c63d701c004e0d412fe70b55f8aa934e24f2a5566a4844e7454d697d39"
+  }
+}

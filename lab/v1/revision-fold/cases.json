@@ -1,0 +1,143 @@
+[
+  {
+    "id": "empty",
+    "input": [],
+    "expected": {
+      "version": 0,
+      "value": null,
+      "missing": null
+    }
+  },
+  {
+    "id": "contiguous",
+    "input": [
+      {
+        "rev": 2,
+        "value": "b"
+      },
+      {
+        "rev": 1,
+        "value": "a"
+      }
+    ],
+    "expected": {
+      "version": 2,
+      "value": "b",
+      "missing": null
+    }
+  },
+  {
+    "id": "gap",
+    "input": [
+      {
+        "rev": 4,
+        "value": "d"
+      },
+      {
+        "rev": 1,
+        "value": "a"
+      }
+    ],
+    "expected": {
+      "version": 1,
+      "value": "a",
+      "missing": 2
+    }
+  },
+  {
+    "id": "starts-late",
+    "input": [
+      {
+        "rev": 2,
+        "value": "b"
+      }
+    ],
+    "expected": {
+      "version": 0,
+      "value": null,
+      "missing": 1
+    }
+  },
+  {
+    "id": "duplicate",
+    "input": [
+      {
+        "rev": 1,
+        "value": "a"
+      },
+      {
+        "rev": 1,
+        "value": "a"
+      }
+    ],
+    "expected": {
+      "version": 1,
+      "value": "a",
+      "missing": null
+    }
+  },
+  {
+    "id": "conflict",
+    "input": [
+      {
+        "rev": 4,
+        "value": "a"
+      },
+      {
+        "rev": 4,
+        "value": "c"
+      }
+    ],
+    "expected": {
+      "error": "conflict",
+      "rev": 4
+    }
+  },
+  {
+    "id": "min-conflict",
+    "input": [
+      {
+        "rev": 3,
+        "value": "c"
+      },
+      {
+        "rev": 3,
+        "value": "z"
+      },
+      {
+        "rev": 1,
+        "value": "a"
+      },
+      {
+        "rev": 1,
+        "value": "x"
+      }
+    ],
+    "expected": {
+      "error": "conflict",
+      "rev": 1
+    }
+  },
+  {
+    "id": "sparse",
+    "input": [
+      {
+        "rev": 1,
+        "value": ""
+      },
+      {
+        "rev": 2,
+        "value": "new"
+      },
+      {
+        "rev": 5,
+        "value": "more"
+      }
+    ],
+    "expected": {
+      "version": 2,
+      "value": "new",
+      "missing": 3
+    }
+  }
+]

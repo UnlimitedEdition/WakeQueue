@@ -1,0 +1,111 @@
+[
+  {
+    "id": "empty",
+    "input": {
+      "supported": [
+        "de",
+        "en"
+      ],
+      "requested": []
+    },
+    "expected": "de"
+  },
+  {
+    "id": "exact",
+    "input": {
+      "supported": [
+        "sr",
+        "ro"
+      ],
+      "requested": [
+        "hu",
+        "ro"
+      ]
+    },
+    "expected": "ro"
+  },
+  {
+    "id": "case",
+    "input": {
+      "supported": [
+        "en",
+        "pt-BR"
+      ],
+      "requested": [
+        "PT-br"
+      ]
+    },
+    "expected": "pt-BR"
+  },
+  {
+    "id": "truncation",
+    "input": {
+      "supported": [
+        "en",
+        "sr",
+        "sr-Latn"
+      ],
+      "requested": [
+        "sr-Latn-RS"
+      ]
+    },
+    "expected": "sr-Latn"
+  },
+  {
+    "id": "one-first",
+    "input": {
+      "supported": [
+        "de",
+        "en",
+        "ro"
+      ],
+      "requested": [
+        "ro-RO",
+        "en"
+      ]
+    },
+    "expected": "ro"
+  },
+  {
+    "id": "no-sibling",
+    "input": {
+      "supported": [
+        "fr",
+        "en-US",
+        "de"
+      ],
+      "requested": [
+        "en-GB",
+        "de"
+      ]
+    },
+    "expected": "de"
+  },
+  {
+    "id": "wildcard",
+    "input": {
+      "supported": [
+        "de",
+        "en"
+      ],
+      "requested": [
+        "*",
+        "en"
+      ]
+    },
+    "expected": "de"
+  },
+  {
+    "id": "unrelated",
+    "input": {
+      "supported": [
+        "ro",
+        "hu"
+      ],
+      "requested": [
+        "jp"
+      ]
+    },
+    "expected": "ro"
+  }
+]

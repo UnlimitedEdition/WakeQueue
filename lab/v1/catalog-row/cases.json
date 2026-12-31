@@ -1,0 +1,72 @@
+[
+  {
+    "id": "empty",
+    "input": "",
+    "expected": {
+      "cells": [
+        ""
+      ]
+    }
+  },
+  {
+    "id": "trailing",
+    "input": "A,,",
+    "expected": {
+      "cells": [
+        "A",
+        "",
+        ""
+      ]
+    }
+  },
+  {
+    "id": "quoted-comma",
+    "input": "\"A,B\",C",
+    "expected": {
+      "cells": [
+        "A,B",
+        "C"
+      ]
+    }
+  },
+  {
+    "id": "embedded-quote",
+    "input": "\"a\"\"b\"",
+    "expected": {
+      "cells": [
+        "a\"b"
+      ]
+    }
+  },
+  {
+    "id": "quoted-empty",
+    "input": "\"\",\" Č \"",
+    "expected": {
+      "cells": [
+        "",
+        " Č "
+      ]
+    }
+  },
+  {
+    "id": "naked",
+    "input": "ab\"c,d",
+    "expected": {
+      "error": "invalid_row"
+    }
+  },
+  {
+    "id": "unclosed",
+    "input": "\"a,b",
+    "expected": {
+      "error": "invalid_row"
+    }
+  },
+  {
+    "id": "suffix",
+    "input": "\"x\" ,y",
+    "expected": {
+      "error": "invalid_row"
+    }
+  }
+]

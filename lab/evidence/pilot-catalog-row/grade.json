@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "suite": "wakequeue-lab-v1",
+  "suite_sha256": "3198e20ae89b86b721bf641579b22104dece3fba79d9a030b46e735202e72c47",
+  "task": "catalog-row",
+  "input_sha256": "badc18dd9f32af6b66eec686a7bb85ebf782e129344060632d9c34c005a16918",
+  "answers_sha256": "5f0e50ced324c9ee6fb5c189192f5e8972fa35d6549029a1a764bbb68b42d292",
+  "cases_passed": 8,
+  "cases_total": 8,
+  "outcome": "passed",
+  "cases": [
+    {
+      "case": "c01",
+      "criterion": "empty",
+      "status": "pass"
+    },
+    {
+      "case": "c02",
+      "criterion": "trailing",
+      "status": "pass"
+    },
+    {
+      "case": "c03",
+      "criterion": "quoted-comma",
+      "status": "pass"
+    },
+    {
+      "case": "c04",
+      "criterion": "embedded-quote",
+      "status": "pass"
+    },
+    {
+      "case": "c05",
+      "criterion": "quoted-empty",
+      "status": "pass"
+    },
+    {
+      "case": "c06",
+      "criterion": "naked",
+      "status": "pass"
+    },
+    {
+      "case": "c07",
+      "criterion": "unclosed",
+      "status": "pass"
+    },
+    {
+      "case": "c08",
+      "criterion": "suffix",
+      "status": "pass"
+    }
+  ]
+}

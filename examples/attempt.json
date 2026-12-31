@@ -1,0 +1,17 @@
+{
+  "model": "demo-model-v1",
+  "recorded_at": "2026-12-29T09:00:00Z",
+  "outcome": "failed",
+  "evidence_kind": "demo",
+  "duration_ms": 1800,
+  "cost_micros": null,
+  "tokens": null,
+  "summary": "Illustrative failed attempt; no model was executed.",
+  "evidence": [
+    {
+      "name": "Illustrative example result (not a real run)",
+      "sha256": null,
+      "location": "demo/illustrative-result"
+    }
+  ]
+}

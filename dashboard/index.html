@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wake work when evidence says it’s ready. Inspect deferred coding tasks and recorded attempts, entirely on your device.">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>WakeQueue · Review desk</title>
+  <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="sample-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to queue</a>
+  <header class="topbar" id="top">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="WakeQueue review desk, top of page">
+        <img src="../assets/logo.svg" width="42" height="42" alt="">
+        <span class="brand-text"><strong>WakeQueue</strong><span>Review desk</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="local-chip"><span class="signal"></span> Local report</span>
+        <button class="button button-secondary" type="button" id="reset-sample" hidden>Open demo</button>
+        <button class="button button-primary" type="button" id="import-report">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v5h16v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Import report
+        </button>
+        <input id="report-file" class="visually-hidden" aria-label="Choose WakeQueue JSON report" type="file" accept=".json,application/json" tabindex="-1">
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> EVIDENCE OVER ASSUMPTION</p>
+        <h1 id="page-title">Wake the right work.</h1>
+        <p class="hero-description">Defer deliberately. Reattempt with evidence. Decide what deserves human review.</p>
+      </div>
+      <aside class="report-card" aria-label="Report metadata">
+        <div class="report-card-head"><span class="report-tag" id="source-kind">Illustrative demo</span><span class="mono" id="schema-version">v1</span></div>
+        <dl><div><dt>Evaluated for</dt><dd id="report-model">—</dd></div><div><dt>Decision date</dt><dd id="report-date">—</dd></div><div id="report-scope-row" hidden><dt>Task scope</dt><dd id="report-scope">—</dd></div></dl>
+        <p class="report-source" id="report-source">Built-in sample</p>
+      </aside>
+    </section>
+
+    <aside class="notice" id="data-notice" aria-live="polite">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5m0-9h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p><strong>Illustrative data.</strong> This sample explains the workflow. It does not measure any real model or claim a saving.</p>
+    </aside>
+    <p class="error-message" id="import-error" role="alert" hidden></p>
+
+    <section class="overview" aria-labelledby="queue-summary-heading">
+      <div class="section-head summary-heading"><h2 id="queue-summary-heading">Decision overview</h2><p id="summary-total">0 tasks</p></div>
+      <div class="metrics" id="metrics">
+        <button class="metric metric-now" type="button" data-group="now" aria-pressed="false"><div class="metric-heading"><span class="metric-indicator"></span><span>Now</span><svg class="metric-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong class="metric-value" data-count="now">0</strong><span class="metric-caption">Ready, retry or due</span></button>
+        <button class="metric metric-wait" type="button" data-group="wait" aria-pressed="false"><div class="metric-heading"><span class="metric-indicator"></span><span>Wait</span><svg class="metric-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong class="metric-value" data-count="wait">0</strong><span class="metric-caption">Not yet eligible</span></button>
+        <button class="metric metric-review" type="button" data-group="review" aria-pressed="false"><div class="metric-heading"><span class="metric-indicator"></span><span>Ready for review</span><svg class="metric-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong class="metric-value" data-count="review">0</strong><span class="metric-caption">Human decision required</span></button>
+        <button class="metric metric-blocked" type="button" data-group="blocked" aria-pressed="false"><div class="metric-heading"><span class="metric-indicator"></span><span>Blocked</span><svg class="metric-arrow" viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true"><path d="M4 12 12 4m-6 0h6v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><strong class="metric-value" data-count="blocked">0</strong><span class="metric-caption">Action outside the queue</span></button>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel queue-panel" aria-labelledby="queue-heading">
+        <div class="panel-top">
+          <div class="section-head"><div><p class="eyebrow">01 / WORK QUEUE</p><h2 id="queue-heading">Tracked tasks</h2></div><span class="count-chip" id="queue-count" aria-live="polite">0 tasks</span></div>
+          <div class="searchbox">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <label class="visually-hidden" for="search">Search tasks</label><input type="search" id="search" placeholder="Search by name or ID" autocomplete="off">
+            <span class="keyboard-hint" aria-hidden="true">/</span>
+          </div>
+          <div class="filter-controls">
+            <div><label for="decision-filter">Decision</label><select id="decision-filter"><option value="all">All decisions</option><option value="now">Now</option><option value="wait">Wait</option><option value="review">Ready for review</option><option value="blocked">Blocked</option></select></div>
+            <div><label for="risk-filter">Risk</label><select id="risk-filter"><option value="all">All risk levels</option><option value="critical">Critical</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></div>
+            <div><label for="data-filter">Provenance</label><select id="data-filter"><option value="all">All records</option><option value="demo">Demo only</option><option value="actual">Non-demo</option></select></div>
+          </div>
+          <button type="button" class="text-button" id="clear-filters" hidden>Clear filters</button>
+        </div>
+        <div id="task-list" class="task-list" aria-label="Tasks"></div>
+        <p class="empty-list" id="empty-list" hidden>No task matches these filters.</p>
+        <div class="panel-bottom" id="pagination" hidden><p class="small" id="visible-count"></p><button type="button" class="button button-secondary" id="show-more">Show more</button></div>
+      </section>
+      <section class="panel detail-panel" id="detail-panel" tabindex="-1" aria-labelledby="detail-heading">
+        <div class="panel-top detail-top"><div class="section-head"><div><p class="eyebrow">02 / TASK INSPECTOR</p><h2 id="detail-heading">Task details</h2></div><span class="inspector-symbol" aria-hidden="true">⌖</span></div></div>
+        <div id="task-detail"><p class="detail-empty">Select a task to inspect its requirements, history and evidence.</p></div>
+      </section>
+    </div>
+
+    <section class="principles" aria-label="Review desk guarantees">
+      <div><span class="principle-icon" aria-hidden="true">01</span><p><strong>Local and private</strong><span>Reports stay on this device. The viewer makes no external requests.</span></p></div>
+      <div><span class="principle-icon" aria-hidden="true">02</span><p><strong>Evidence has a label</strong><span>Measured, reported and demo records are not interchangeable.</span></p></div>
+      <div><span class="principle-icon" aria-hidden="true">03</span><p><strong>Nothing merges itself</strong><span>Review proposed results. Urgent work must not wait for a model.</span></p></div>
+    </section>
+  </main>
+  <footer class="footer container"><div><span class="footer-brand">WakeQueue</span><span> · Open-source review desk</span></div><div><a href="https://github.com/UnlimitedEdition/WakeQueue" target="_blank" rel="noopener noreferrer">Source on GitHub</a></div></footer>
+  <template id="task-row-template"><button type="button" class="task-row" aria-pressed="false"><span class="row-main"><span class="row-meta"><span class="row-id mono"></span><span class="row-provenance"></span></span><strong class="row-title"></strong><span class="row-reason"></span></span><span class="row-side"><span class="decision-pill"></span><span class="risk-pill"></span></span><span class="chevron" aria-hidden="true">›</span></button></template>
+  <noscript><p class="noscript">This local dashboard needs JavaScript to display a report. The CLI works without it.</p></noscript>
+</body>
+</html>

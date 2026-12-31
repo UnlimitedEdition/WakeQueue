@@ -1,0 +1,17 @@
+{
+  "model": "demo-model-v2",
+  "recorded_at": "2026-12-31T09:00:00Z",
+  "outcome": "passed",
+  "evidence_kind": "demo",
+  "duration_ms": 1500,
+  "cost_micros": null,
+  "tokens": null,
+  "summary": "Illustrative pass; independent review would still be required.",
+  "evidence": [
+    {
+      "name": "Illustrative example result (not a real run)",
+      "sha256": null,
+      "location": "demo/illustrative-result"
+    }
+  ]
+}

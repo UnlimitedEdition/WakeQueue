@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "comparison.schema.json",
+  "title": "WakeQueue v1 observational comparison",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_for": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "baseline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "candidate": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "include_demo": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate",
+        "date",
+        "include_demo"
+      ]
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "total_tasks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "included_tasks": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "excluded_demo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "included_demo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "pairs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "pass_after_fail": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "fail_after_pass": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "both_passed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "both_failed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "mixed_evidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "missing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "total_tasks",
+        "included_tasks",
+        "excluded_demo",
+        "included_demo",
+        "pairs",
+        "pass_after_fail",
+        "fail_after_pass",
+        "both_passed",
+        "both_failed",
+        "unresolved",
+        "mixed_evidence",
+        "missing"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "base_revision": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+          },
+          "demo": {
+            "type": "boolean"
+          },
+          "baseline": {
+            "anyOf": [
+              {
+                "$ref": "attempt.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidate": {
+            "anyOf": [
+              {
+                "$ref": "attempt.schema.json"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "classification": {
+            "enum": [
+              "pass_after_fail",
+              "fail_after_pass",
+              "both_passed",
+              "both_failed",
+              "unresolved",
+              "mixed_evidence",
+              "missing"
+            ]
+          },
+          "duration_delta_ms": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cost_delta_micros": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tokens_delta": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "task_id",
+          "title",
+          "base_revision",
+          "demo",
+          "baseline",
+          "candidate",
+          "classification",
+          "duration_delta_ms",
+          "cost_delta_micros",
+          "tokens_delta"
+        ]
+      },
+      "maxItems": 10000
+    },
+    "interpretation": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  },
+  "required": [
+    "schema_version",
+    "generated_for",
+    "summary",
+    "tasks",
+    "interpretation"
+  ]
+}

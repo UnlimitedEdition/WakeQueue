@@ -1,0 +1,168 @@
+[
+  {
+    "id": "empty",
+    "input": [],
+    "expected": {
+      "balances": {}
+    }
+  },
+  {
+    "id": "simple",
+    "input": [
+      {
+        "id": "a",
+        "bin": "E",
+        "delta": 4
+      },
+      {
+        "id": "b",
+        "bin": "W",
+        "delta": -2
+      }
+    ],
+    "expected": {
+      "balances": {
+        "E": 4,
+        "W": -2
+      }
+    }
+  },
+  {
+    "id": "duplicate",
+    "input": [
+      {
+        "id": "a",
+        "bin": "A",
+        "delta": 9
+      },
+      {
+        "id": "a",
+        "bin": "A",
+        "delta": 9
+      }
+    ],
+    "expected": {
+      "balances": {
+        "A": 9
+      }
+    }
+  },
+  {
+    "id": "conflict-bin",
+    "input": [
+      {
+        "id": "a",
+        "bin": "A",
+        "delta": 3
+      },
+      {
+        "id": "a",
+        "bin": "B",
+        "delta": 3
+      }
+    ],
+    "expected": {
+      "error": "conflict",
+      "id": "a"
+    }
+  },
+  {
+    "id": "conflict-delta",
+    "input": [
+      {
+        "id": "x",
+        "bin": "J",
+        "delta": 20
+      },
+      {
+        "id": "z",
+        "bin": "J",
+        "delta": -20
+      },
+      {
+        "id": "x",
+        "bin": "J",
+        "delta": 21
+      }
+    ],
+    "expected": {
+      "error": "conflict",
+      "id": "x"
+    }
+  },
+  {
+    "id": "zero-and-repeat",
+    "input": [
+      {
+        "id": "a",
+        "bin": "A",
+        "delta": 4
+      },
+      {
+        "id": "b",
+        "bin": "A",
+        "delta": -4
+      },
+      {
+        "id": "c",
+        "bin": "Z",
+        "delta": 0
+      }
+    ],
+    "expected": {
+      "balances": {
+        "A": 0,
+        "Z": 0
+      }
+    }
+  },
+  {
+    "id": "same-value",
+    "input": [
+      {
+        "id": "x",
+        "bin": "A",
+        "delta": 7
+      },
+      {
+        "id": "y",
+        "bin": "A",
+        "delta": 7
+      }
+    ],
+    "expected": {
+      "balances": {
+        "A": 14
+      }
+    }
+  },
+  {
+    "id": "first-conflict",
+    "input": [
+      {
+        "id": "x",
+        "bin": "Q",
+        "delta": 1
+      },
+      {
+        "id": "y",
+        "bin": "Q",
+        "delta": 9
+      },
+      {
+        "id": "y",
+        "bin": "Q",
+        "delta": 2
+      },
+      {
+        "id": "x",
+        "bin": "Q",
+        "delta": 2
+      }
+    ],
+    "expected": {
+      "error": "conflict",
+      "id": "y"
+    }
+  }
+]

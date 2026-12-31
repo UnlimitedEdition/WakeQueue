@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task": {
+        "id": "access-control",
+        "title": "Review access control",
+        "description": "Illustrative urgent security issue; requires immediate owner triage.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Illustrative only; no real repository or model is represented."
+        ],
+        "acceptance_criteria": [
+          "The explicitly specified fixture checks must pass."
+        ],
+        "risk": "critical",
+        "review_on": "2027-01-01",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": []
+    },
+    {
+      "task": {
+        "id": "optional-theme",
+        "title": "Optional theme improvements",
+        "description": "Illustrative optional UI enhancement.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Illustrative only; no real repository or model is represented."
+        ],
+        "acceptance_criteria": [
+          "The explicitly specified fixture checks must pass."
+        ],
+        "risk": "low",
+        "review_on": "2027-01-10",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": []
+    },
+    {
+      "task": {
+        "id": "preview-layout",
+        "title": "Improve preview layout",
+        "description": "Illustrative prior recorded pass; human review is still required.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Illustrative only; no real repository or model is represented."
+        ],
+        "acceptance_criteria": [
+          "The explicitly specified fixture checks must pass."
+        ],
+        "risk": "medium",
+        "review_on": "2026-12-20",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": [
+        {
+          "model": "demo-model-v1",
+          "recorded_at": "2026-12-29T09:00:00Z",
+          "outcome": "failed",
+          "evidence_kind": "demo",
+          "duration_ms": 1800,
+          "cost_micros": null,
+          "tokens": null,
+          "summary": "Illustrative failed attempt; no model was executed.",
+          "evidence": [
+            {
+              "name": "Illustrative example result (not a real run)",
+              "sha256": null,
+              "location": "demo/illustrative-result"
+            }
+          ]
+        },
+        {
+          "model": "demo-model-v2",
+          "recorded_at": "2026-12-31T09:00:00Z",
+          "outcome": "passed",
+          "evidence_kind": "demo",
+          "duration_ms": 1500,
+          "cost_micros": null,
+          "tokens": null,
+          "summary": "Illustrative pass; independent review would still be required.",
+          "evidence": [
+            {
+              "name": "Illustrative example result (not a real run)",
+              "sha256": null,
+              "location": "demo/illustrative-result"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "refresh-documentation",
+        "title": "Refresh project documentation",
+        "description": "Illustrative routine documentation task.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Illustrative only; no real repository or model is represented."
+        ],
+        "acceptance_criteria": [
+          "The explicitly specified fixture checks must pass."
+        ],
+        "risk": "low",
+        "review_on": "2026-12-27",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": []
+    },
+    {
+      "task": {
+        "id": "retry-parser",
+        "title": "Improve the configuration parser",
+        "description": "Illustrative task: accept quoted values without losing escaped delimiters.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Preserve existing configuration behavior.",
+          "Support quoted values."
+        ],
+        "acceptance_criteria": [
+          "All existing parser tests pass.",
+          "New tests cover quoted delimiters and malformed values."
+        ],
+        "risk": "low",
+        "review_on": "2026-12-30",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": [
+        {
+          "model": "demo-model-v1",
+          "recorded_at": "2026-12-29T09:00:00Z",
+          "outcome": "failed",
+          "evidence_kind": "demo",
+          "duration_ms": 1800,
+          "cost_micros": null,
+          "tokens": null,
+          "summary": "Illustrative failed attempt; no model was executed.",
+          "evidence": [
+            {
+              "name": "Illustrative example result (not a real run)",
+              "sha256": null,
+              "location": "demo/illustrative-result"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "same-candidate",
+        "title": "Investigate persistent regression",
+        "description": "Illustrative failed run with current candidate; wait for another candidate or manually reassess.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Illustrative only; no real repository or model is represented."
+        ],
+        "acceptance_criteria": [
+          "The explicitly specified fixture checks must pass."
+        ],
+        "risk": "low",
+        "review_on": "2026-12-29",
+        "deadline": null,
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": [
+        {
+          "model": "demo-model-v1",
+          "recorded_at": "2026-12-29T09:00:00Z",
+          "outcome": "failed",
+          "evidence_kind": "demo",
+          "duration_ms": 1800,
+          "cost_micros": null,
+          "tokens": null,
+          "summary": "Illustrative failed attempt; no model was executed.",
+          "evidence": [
+            {
+              "name": "Illustrative example result (not a real run)",
+              "sha256": null,
+              "location": "demo/illustrative-result"
+            }
+          ]
+        },
+        {
+          "model": "demo-model-v2",
+          "recorded_at": "2026-12-29T09:00:00Z",
+          "outcome": "failed",
+          "evidence_kind": "demo",
+          "duration_ms": 1800,
+          "cost_micros": null,
+          "tokens": null,
+          "summary": "Illustrative failed attempt; no model was executed.",
+          "evidence": [
+            {
+              "name": "Illustrative example result (not a real run)",
+              "sha256": null,
+              "location": "demo/illustrative-result"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": {
+        "id": "submission-deadline",
+        "title": "Review required deliverable",
+        "description": "Illustrative time-critical work with a reached deadline.",
+        "base_revision": "1111111111111111111111111111111111111111",
+        "requirements": [
+          "Illustrative only; no real repository or model is represented."
+        ],
+        "acceptance_criteria": [
+          "The explicitly specified fixture checks must pass."
+        ],
+        "risk": "medium",
+        "review_on": "2026-12-15",
+        "deadline": "2026-12-31",
+        "budget": {
+          "max_runtime_seconds": 120,
+          "max_cost_micros": 500000,
+          "max_tokens": 12000
+        },
+        "demo": true
+      },
+      "attempts": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+//! Local queue, validated data contracts, and explainable review decisions.
+//! No model calls, repository modifications, or network requests are made.
+pub mod comparison;
+pub mod decision;
+pub mod model;
+pub mod store;
+pub mod verifier;

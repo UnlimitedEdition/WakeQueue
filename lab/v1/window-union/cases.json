@@ -1,0 +1,161 @@
+[
+  {
+    "id": "empty",
+    "input": {
+      "bounds": [
+        0,
+        60
+      ],
+      "windows": []
+    },
+    "expected": 0
+  },
+  {
+    "id": "clipped",
+    "input": {
+      "bounds": [
+        10,
+        20
+      ],
+      "windows": [
+        [
+          0,
+          12
+        ],
+        [
+          18,
+          99
+        ]
+      ]
+    },
+    "expected": 4
+  },
+  {
+    "id": "overlap",
+    "input": {
+      "bounds": [
+        0,
+        100
+      ],
+      "windows": [
+        [
+          3,
+          11
+        ],
+        [
+          7,
+          20
+        ]
+      ]
+    },
+    "expected": 17
+  },
+  {
+    "id": "nested",
+    "input": {
+      "bounds": [
+        -8,
+        8
+      ],
+      "windows": [
+        [
+          -5,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          -5,
+          7
+        ]
+      ]
+    },
+    "expected": 12
+  },
+  {
+    "id": "touching",
+    "input": {
+      "bounds": [
+        0,
+        20
+      ],
+      "windows": [
+        [
+          5,
+          10
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          10,
+          10
+        ]
+      ]
+    },
+    "expected": 10
+  },
+  {
+    "id": "shuffled",
+    "input": {
+      "bounds": [
+        0,
+        12
+      ],
+      "windows": [
+        [
+          9,
+          15
+        ],
+        [
+          -2,
+          5
+        ],
+        [
+          3,
+          10
+        ]
+      ]
+    },
+    "expected": 12
+  },
+  {
+    "id": "no-window",
+    "input": {
+      "bounds": [
+        3,
+        3
+      ],
+      "windows": [
+        [
+          0,
+          50
+        ]
+      ]
+    },
+    "expected": 0
+  },
+  {
+    "id": "long",
+    "input": {
+      "bounds": [
+        0,
+        10000000000
+      ],
+      "windows": [
+        [
+          0,
+          10000000000
+        ],
+        [
+          1,
+          100
+        ]
+      ]
+    },
+    "expected": 10000000000
+  }
+]

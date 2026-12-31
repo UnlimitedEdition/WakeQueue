@@ -1,0 +1,33 @@
+name: WakeQueue report
+description: Build a read-only queue report on an explicitly selected Linux runner.
+author: Milan Tošić
+branding:
+  icon: clock
+  color: purple
+inputs:
+  queue:
+    description: Path to a queue JSON file, relative to the checkout.
+    required: false
+    default: .wakequeue/queue.json
+  model:
+    description: Candidate model identifier used to evaluate wake conditions.
+    required: true
+  date:
+    description: Optional UTC evaluation date in YYYY-MM-DD format.
+    required: false
+    default: ''
+outputs:
+  report:
+    description: Absolute path to the generated local JSON report. Never uploaded by this action.
+    value: ${{ steps.report.outputs.report }}
+runs:
+  using: composite
+  steps:
+    - name: Read queue and generate report
+      id: report
+      shell: bash
+      env:
+        WQ_INPUT_QUEUE: ${{ inputs.queue }}
+        WQ_INPUT_MODEL: ${{ inputs.model }}
+        WQ_INPUT_DATE: ${{ inputs.date }}
+      run: python3 -I "$GITHUB_ACTION_PATH/scripts/ci_report.py"

@@ -1,0 +1,16 @@
+# Local working state and generated reports (tracked samples belong in examples/).
+/.wakequeue/
+**/.wakequeue/
+/report.json
+/target/
+/dist/
+*.tmp
+*.lock.tmp
+*.swp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example

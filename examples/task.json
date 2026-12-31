@@ -1,0 +1,23 @@
+{
+  "id": "retry-parser",
+  "title": "Improve the configuration parser",
+  "description": "Illustrative task: accept quoted values without losing escaped delimiters.",
+  "base_revision": "1111111111111111111111111111111111111111",
+  "requirements": [
+    "Preserve existing configuration behavior.",
+    "Support quoted values."
+  ],
+  "acceptance_criteria": [
+    "All existing parser tests pass.",
+    "New tests cover quoted delimiters and malformed values."
+  ],
+  "risk": "low",
+  "review_on": "2026-12-30",
+  "deadline": null,
+  "budget": {
+    "max_runtime_seconds": 120,
+    "max_cost_micros": 500000,
+    "max_tokens": 12000
+  },
+  "demo": true
+}

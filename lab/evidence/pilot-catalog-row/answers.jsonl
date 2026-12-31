@@ -1,0 +1,8 @@
+{"case": "c01", "value": {"cells": [""]}}
+{"case": "c02", "value": {"cells": ["A", "", ""]}}
+{"case": "c03", "value": {"cells": ["A,B", "C"]}}
+{"case": "c04", "value": {"cells": ["a\"b"]}}
+{"case": "c05", "value": {"cells": ["", " \u010c "]}}
+{"case": "c06", "value": {"error": "invalid_row"}}
+{"case": "c07", "value": {"error": "invalid_row"}}
+{"case": "c08", "value": {"error": "invalid_row"}}

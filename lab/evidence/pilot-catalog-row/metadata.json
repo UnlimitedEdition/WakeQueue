@@ -1,0 +1,24 @@
+{
+  "task": "catalog-row",
+  "model_identifier": "gpt-6.2-astra",
+  "reasoning_effort": "ultra",
+  "attempts": 1,
+  "selection": "one pilot task selected after suite creation; not a randomized sample",
+  "prompt_variant": "compact task description and starter; fresh isolated conversation, no grader/fixtures provided; requested no external tools",
+  "solution_sha256": "dbd61f676d32c693f6724361e7af437b8ff689c284a9a7e62c5c863b443295dc",
+  "inputs_sha256": "badc18dd9f32af6b66eec686a7bb85ebf782e129344060632d9c34c005a16918",
+  "answers_sha256": "5f0e50ced324c9ee6fb5c189192f5e8972fa35d6549029a1a764bbb68b42d292",
+  "grade_sha256": "7048e23f752084ba4d23bf54b61a7e3deab9f6da3ed4329bb25e8093f1504fa2",
+  "execution_wall_ns": 21717791,
+  "grading_exit_code": 0,
+  "model_usage_tokens": null,
+  "model_cost_micros": null,
+  "model_wall_duration_ms": null,
+  "environment": {
+    "python": "3.12.16",
+    "system": "Linux",
+    "architecture": "x86_64"
+  },
+  "recorded_at": "2026-12-31T00:27:19.220598+00:00",
+  "scope": "Output graded on 8 public acceptance cases only; no inter-model or causal claim. Execution timing excludes model response. Tool abstention requested, not independently audited. Model output reviewed before running in disposable local folder."
+}
