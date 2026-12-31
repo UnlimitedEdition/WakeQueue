@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "baseline_locale": "en",
+  "locales": [
+    {
+      "locale": "en",
+      "fallback": null,
+      "messages": {
+        "greeting": "Hello, {person}",
+        "count": "{count} seats",
+        "repeat": "{person}: {n} / {n}",
+        "literal": "Open"
+      }
+    },
+    {
+      "locale": "sr",
+      "fallback": "en",
+      "messages": {
+        "greeting": "Zdravo, {person}",
+        "greeting": "Dobar dan, {person}",
+        "count": "{number} mesta",
+        "literal": "Otvori",
+        "obsolete": "Neaktivan"
+      }
+    },
+    {
+      "locale": "de",
+      "fallback": "sr",
+      "messages": {
+        "repeat": "{person}: {n}",
+        "literal": "Öffnen"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "baseline_locale": "en",
+  "locales": [
+    {
+      "locale": "en",
+      "fallback": null,
+      "messages": {
+        "seats": "{count, plural, one {One seat} other {Many seats}}"
+      }
+    },
+    {
+      "locale": "de",
+      "fallback": null,
+      "messages": {
+        "seats": "{count, plural, one {Ein Sitz} other {Viele Sitze}}"
+      }
+    }
+  ]
+}

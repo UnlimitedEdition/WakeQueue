@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.3 — development preview
+
+- Analyze imported dependency graphs and propose ready ordinals without running tasks.
+- Add scoped offline locale dictionary, Cargo lock-graph, LCOV and declared price/discount reference evaluators. No live collector or actual billing is supplied.
+
 ## 0.2.0-alpha.2 — development preview
 
 - Compare two validated imported declarations with exact context and expected-case mapping, without promoting trust.

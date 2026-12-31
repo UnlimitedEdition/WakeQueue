@@ -1,0 +1,1001 @@
+{
+  "cases": [
+    {
+      "case_id": "stack-percent-then-fixed",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "pct",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 2000
+        },
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "fixed",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 2,
+        "discount_minor": 700,
+        "ignored_coupons": 0,
+        "net_minor": 2300,
+        "status": "priced",
+        "subtotal_minor": 3000,
+        "tax_minor": 460,
+        "total_minor": 2760
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 3,
+      "unit_minor": 1000
+    },
+    {
+      "case_id": "stack-fixed-then-percent",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "fixed",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        },
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "pct",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 2000
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 2,
+        "discount_minor": 680,
+        "ignored_coupons": 0,
+        "net_minor": 2320,
+        "status": "priced",
+        "subtotal_minor": 3000,
+        "tax_minor": 464,
+        "total_minor": 2784
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 3,
+      "unit_minor": 1000
+    },
+    {
+      "case_id": "exclusive-tax-half-up",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 5,
+        "status": "priced",
+        "subtotal_minor": 5,
+        "tax_minor": 1,
+        "total_minor": 6
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 1000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 5
+    },
+    {
+      "case_id": "exclusive-tax-half-even-zero",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 5,
+        "status": "priced",
+        "subtotal_minor": 5,
+        "tax_minor": 0,
+        "total_minor": 5
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_even",
+        "tax_basis_points": 1000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 5
+    },
+    {
+      "case_id": "exclusive-tax-half-even-two",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 15,
+        "status": "priced",
+        "subtotal_minor": 15,
+        "tax_minor": 2,
+        "total_minor": 17
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_even",
+        "tax_basis_points": 1000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 15
+    },
+    {
+      "case_id": "inclusive-tax-half-up",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 2,
+        "status": "priced",
+        "subtotal_minor": 5,
+        "tax_minor": 3,
+        "total_minor": 5
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 10000,
+        "tax_mode": "inclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 5
+    },
+    {
+      "case_id": "inclusive-tax-half-even",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 3,
+        "status": "priced",
+        "subtotal_minor": 5,
+        "tax_minor": 2,
+        "total_minor": 5
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_even",
+        "tax_basis_points": 10000,
+        "tax_mode": "inclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 5
+    },
+    {
+      "case_id": "percentage-tie-up",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "half",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 1000
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 1,
+        "ignored_coupons": 0,
+        "net_minor": 4,
+        "status": "priced",
+        "subtotal_minor": 5,
+        "tax_minor": 0,
+        "total_minor": 4
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 5
+    },
+    {
+      "case_id": "percentage-tie-even",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "half",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 1000
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 5,
+        "status": "priced",
+        "subtotal_minor": 5,
+        "tax_minor": 0,
+        "total_minor": 5
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_even",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 5
+    },
+    {
+      "case_id": "zero-quantity",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "large",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 500
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 0,
+        "status": "priced",
+        "subtotal_minor": 0,
+        "tax_minor": 0,
+        "total_minor": 0
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 0,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "zero-price",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 0,
+        "status": "priced",
+        "subtotal_minor": 0,
+        "tax_minor": 0,
+        "total_minor": 0
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 5,
+      "unit_minor": 0
+    },
+    {
+      "case_id": "zero-percent",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "zero",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 0
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 500,
+        "status": "priced",
+        "subtotal_minor": 500,
+        "tax_minor": 0,
+        "total_minor": 500
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "complete-discount",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "all",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 10000
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 2000,
+        "ignored_coupons": 0,
+        "net_minor": 0,
+        "status": "priced",
+        "subtotal_minor": 2000,
+        "tax_minor": 0,
+        "total_minor": 0
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 2,
+      "unit_minor": 1000
+    },
+    {
+      "case_id": "expiry-start-boundaries",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2030-01-01T00:00:00Z",
+          "id": "expires-now",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        },
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "starts-later",
+          "kind": "percentage",
+          "valid_from": "2030-02-01T00:00:00Z",
+          "value": 1000
+        },
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "starts-now",
+          "kind": "amount",
+          "valid_from": "2030-01-01T00:00:00Z",
+          "value": 50
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 50,
+        "ignored_coupons": 2,
+        "net_minor": 450,
+        "status": "priced",
+        "subtotal_minor": 500,
+        "tax_minor": 0,
+        "total_minor": 450
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "expired-rejected",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2030-01-01T00:00:00Z",
+          "id": "expires-now",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "reason": "inactive_coupon",
+        "status": "rejected"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "reject",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "expired-before-now",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2029-12-31T23:59:59Z",
+          "id": "expired",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 1
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 1,
+        "net_minor": 500,
+        "status": "priced",
+        "subtotal_minor": 500,
+        "tax_minor": 0,
+        "total_minor": 500
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "one-second-before-expiry",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2030-01-01T00:00:01Z",
+          "id": "still-valid",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 1
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 1,
+        "ignored_coupons": 0,
+        "net_minor": 499,
+        "status": "priced",
+        "subtotal_minor": 500,
+        "tax_minor": 0,
+        "total_minor": 499
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "duplicate-rejected",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "pct",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 2000
+        },
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "pct",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 2000
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "reason": "duplicate_coupon",
+        "status": "rejected"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 1000
+    },
+    {
+      "case_id": "duplicate-before-inactive",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2030-01-01T00:00:00Z",
+          "id": "expires-now",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        },
+        {
+          "currency": "EUR",
+          "expires_at": "2030-01-01T00:00:00Z",
+          "id": "expires-now",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "reason": "duplicate_coupon",
+        "status": "rejected"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "reject",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 1000
+    },
+    {
+      "case_id": "noncombinable-active",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "pct",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 2000
+        },
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "fixed",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "reason": "multiple_active_coupons",
+        "status": "rejected"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "single_active",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 1000
+    },
+    {
+      "case_id": "single-active-with-inactive",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2030-01-01T00:00:00Z",
+          "id": "expires-now",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        },
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "starts-now",
+          "kind": "amount",
+          "valid_from": "2030-01-01T00:00:00Z",
+          "value": 50
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 50,
+        "ignored_coupons": 1,
+        "net_minor": 450,
+        "status": "priced",
+        "subtotal_minor": 500,
+        "tax_minor": 0,
+        "total_minor": 450
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "single_active",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 500
+    },
+    {
+      "case_id": "amount-capped",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "large",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 500
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 200,
+        "ignored_coupons": 0,
+        "net_minor": 0,
+        "status": "priced",
+        "subtotal_minor": 200,
+        "tax_minor": 0,
+        "total_minor": 0
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 200
+    },
+    {
+      "case_id": "amount-rejected",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "large",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 500
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "reason": "amount_exceeds_balance",
+        "status": "rejected"
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "reject",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 200
+    },
+    {
+      "case_id": "inclusive-discount",
+      "coupons": [
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "off",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 10
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 1,
+        "discount_minor": 10,
+        "ignored_coupons": 0,
+        "net_minor": 100,
+        "status": "priced",
+        "subtotal_minor": 130,
+        "tax_minor": 20,
+        "total_minor": 120
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "inclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 130
+    },
+    {
+      "case_id": "maximum-supported-amount",
+      "coupons": [],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 0,
+        "discount_minor": 0,
+        "ignored_coupons": 0,
+        "net_minor": 1000000000000,
+        "status": "priced",
+        "subtotal_minor": 1000000000000,
+        "tax_minor": 0,
+        "total_minor": 1000000000000
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 0,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 1,
+      "unit_minor": 1000000000000
+    }
+  ],
+  "schema_version": 1
+}

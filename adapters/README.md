@@ -12,8 +12,12 @@ laboratory remain separate work.
 | --- | --- | --- |
 | [postgres](postgres/README.md) | projected index metadata, execution plan shape, correlated query-growth candidates | no actual PostgreSQL collector; candidate does not mean change an index |
 | [api-workflows](api-workflows/README.md) | captured synthetic HTTP response plus independent before/after row states | no real API or DB; both captures must match the full frozen plan |
+| [i18n](i18n/README.md) | declared dictionary keys, placeholders and fallback graph | no runtime or natural-language validation |
+| [cargo-lock](cargo-lock/README.md) | declared Cargo lock-graph changes | no package execution or authenticated source |
+| [coverage](coverage/README.md) | LCOV record consistency and supplied counts | no instrumentation or total-repository coverage claim |
+| [pricing](pricing/README.md) | declared integer money, tax and coupon arithmetic | no legal advice or real billing |
 
-From the source checkout run the two built-in offline test suites:
+From the source checkout run the built-in offline test suites with Python 3.11+:
 
 ```sh
 python3 -B scripts/check_offline_adapters.py

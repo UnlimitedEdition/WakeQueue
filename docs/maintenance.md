@@ -65,3 +65,7 @@ install tools or packages as part of the gate. Platform-specific unsupported
 conformance probes cause a final exit code 2 (incomplete), after remaining
 checks execute. A nonzero failure remains a failure; a skipped FIFO probe on
 Windows is not a verified Unix file-boundary test.
+
+Full optional offline adapter gate currently requires Python 3.11+ for the
+standard-library TOML reader. This requirement applies to development tests,
+not to the Rust executable. Missing support yields an incomplete gate.

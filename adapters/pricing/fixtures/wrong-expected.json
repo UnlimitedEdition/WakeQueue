@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "case_id": "stack-percent-then-fixed",
+      "coupons": [
+        {
+          "currency": null,
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "pct",
+          "kind": "percentage",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 2000
+        },
+        {
+          "currency": "EUR",
+          "expires_at": "2031-01-01T00:00:00Z",
+          "id": "fixed",
+          "kind": "amount",
+          "valid_from": "2029-01-01T00:00:00Z",
+          "value": 100
+        }
+      ],
+      "currency": "EUR",
+      "expected": {
+        "applied_coupons": 2,
+        "discount_minor": 699,
+        "ignored_coupons": 0,
+        "net_minor": 2301,
+        "status": "priced",
+        "subtotal_minor": 3000,
+        "tax_minor": 460,
+        "total_minor": 2761
+      },
+      "now": "2030-01-01T00:00:00Z",
+      "policy": {
+        "amount_over_balance": "cap",
+        "coupon_combination": "stack",
+        "currency": "EUR",
+        "discount_order": "declared_order",
+        "discount_scope": "line_price_basis",
+        "duplicate_coupon_policy": "reject",
+        "inactive_coupon_policy": "ignore",
+        "minor_unit_exponent": 2,
+        "rounding": "half_up",
+        "tax_basis_points": 2000,
+        "tax_mode": "exclusive",
+        "validity_window": "start_inclusive_end_exclusive"
+      },
+      "quantity": 3,
+      "unit_minor": 1000
+    }
+  ],
+  "schema_version": 1
+}

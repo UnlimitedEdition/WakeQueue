@@ -5,10 +5,13 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTERS = ("postgres", "api-workflows")
+ADAPTERS = ("postgres", "api-workflows", "i18n", "cargo-lock", "coverage", "pricing")
 
 
 def main():
+    if sys.version_info < (3, 11):
+        print("Full offline adapter gate requires installed Python 3.11+ (tomllib).", file=sys.stderr)
+        raise SystemExit(2)
     for name in ADAPTERS:
         location = ROOT / "adapters" / name
         print(f"Offline adapter tests: {name}", flush=True)

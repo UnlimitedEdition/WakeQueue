@@ -94,6 +94,11 @@ enum Commands {
         #[arg(long)]
         right: PathBuf,
     },
+    /// Analyze declared dependencies without executing or completing tasks.
+    DependencyGraph {
+        #[arg(long)]
+        input: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -275,6 +280,10 @@ fn execute(cli: Cli) -> Result<i32> {
         }
         Commands::CheckCompare { left, right } => {
             let summary = wakequeue::check_import::compare_files(&left, &right)?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::DependencyGraph { input } => {
+            let summary = wakequeue::check_import::import_dependencies(&input)?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {

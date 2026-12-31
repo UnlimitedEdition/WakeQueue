@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "nodes": [
+    {"id": "setup", "state": "completed", "depends_on": []},
+    {"id": "check", "state": "pending", "depends_on": ["setup"]},
+    {"id": "review", "state": "pending", "depends_on": ["check"]}
+  ]
+}

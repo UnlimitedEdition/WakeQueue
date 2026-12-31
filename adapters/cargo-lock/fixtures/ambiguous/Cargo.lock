@@ -1,0 +1,29 @@
+# Synthetic fixture; package and source names are fictional.
+version = 4
+
+[[package]]
+name = "project"
+version = "1.0.0"
+dependencies = ["direct-crate"]
+
+[[package]]
+name = "direct-crate"
+version = "2.0.0"
+source = "registry+https://synthetic.invalid/index"
+checksum = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+dependencies = ["leaf-crate"]
+
+[[package]]
+name = "leaf-crate"
+version = "1.0.0"
+source = "registry+https://synthetic.invalid/index"
+checksum = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+
+[[package]]
+name = "workspace-other"
+version = "1.0.0"
+
+[[package]]
+name = "leaf-crate"
+version = "1.1.0"
+source = "registry+https://synthetic.invalid/index"

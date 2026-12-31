@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "baseline_locale": "en",
+  "locales": [
+    {
+      "locale": "sr-Latn-RS",
+      "fallback": "en",
+      "messages": {
+        "welcome": "Zdravo, {person}!",
+        "counter": "{count} prijava za {person}. Ukupno: {count}.",
+        "escaped": "Primer {{name}} i {{value}}",
+        "action": "Sačuvaj"
+      }
+    },
+    {
+      "locale": "en",
+      "fallback": null,
+      "messages": {
+        "welcome": "Hello, {person}!",
+        "counter": "{person} has {count} entries. Total: {count}.",
+        "escaped": "Example {{name}} and {{value}}",
+        "action": "Save"
+      }
+    },
+    {
+      "locale": "hu",
+      "fallback": "sr-Latn-RS",
+      "messages": {
+        "welcome": "Szia, {person}!",
+        "counter": "{count} bejegyzés: {person}. Összesen: {count}.",
+        "escaped": "Példa {{name}} és {{value}}",
+        "action": "Mentés"
+      }
+    }
+  ]
+}

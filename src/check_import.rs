@@ -1,6 +1,9 @@
 //! Import-only file boundary for check reports. No commands, network or queue writes.
 use crate::check_comparison::{compare_declared, CheckComparison};
 use crate::checks::{evaluate_run, parse_run, CheckRun, CheckSummary};
+use crate::dependency_graph::{
+    analyze_dependency_graph, parse_dependency_manifest, DependencySummary, MAX_DEPENDENCY_BYTES,
+};
 use anyhow::{ensure, Result};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
@@ -27,7 +30,20 @@ pub fn compare_files(left: &Path, right: &Path) -> Result<CheckComparison> {
     operation().map_err(|_| anyhow::anyhow!(REJECTED))
 }
 
+/// Summarize an explicitly supplied dependency declaration without running tasks.
+pub fn import_dependencies(path: &Path) -> Result<DependencySummary> {
+    let operation = || -> Result<DependencySummary> {
+        let bytes = read_bounded(path, MAX_DEPENDENCY_BYTES as u64)?;
+        analyze_dependency_graph(&parse_dependency_manifest(&bytes)?)
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable dependency manifest"))
+}
+
 fn load(path: &Path) -> Result<CheckRun> {
+    parse_run(&read_bounded(path, INPUT_LIMIT)?)
+}
+
+fn read_bounded(path: &Path, limit: u64) -> Result<Vec<u8>> {
     #[cfg(windows)]
     {
         use std::path::{Component, Prefix};
@@ -39,7 +55,7 @@ fn load(path: &Path) -> Result<CheckRun> {
     }
     let initial = fs::symlink_metadata(path)?;
     ensure!(
-        initial.file_type().is_file() && initial.len() <= INPUT_LIMIT,
+        initial.file_type().is_file() && initial.len() <= limit,
         REJECTED
     );
     let mut options = OpenOptions::new();
@@ -63,7 +79,7 @@ fn load(path: &Path) -> Result<CheckRun> {
     }
     let file = options.open(path)?;
     let opened = file.metadata()?;
-    ensure!(opened.is_file() && opened.len() <= INPUT_LIMIT, REJECTED);
+    ensure!(opened.is_file() && opened.len() <= limit, REJECTED);
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;
@@ -82,7 +98,7 @@ fn load(path: &Path) -> Result<CheckRun> {
         );
     }
     let mut bytes = Vec::new();
-    file.take(INPUT_LIMIT + 1).read_to_end(&mut bytes)?;
-    ensure!(bytes.len() as u64 <= INPUT_LIMIT, REJECTED);
-    parse_run(&bytes)
+    file.take(limit + 1).read_to_end(&mut bytes)?;
+    ensure!(bytes.len() as u64 <= limit, REJECTED);
+    Ok(bytes)
 }
