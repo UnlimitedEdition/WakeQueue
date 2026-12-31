@@ -43,7 +43,7 @@ fn scoped_env(command: &mut Command) {
     }
 }
 
-fn git_output(cwd: &Path, args: &[&str]) -> Result<Output> {
+pub(crate) fn git_output(cwd: &Path, args: &[&str]) -> Result<Output> {
     let mut command = Command::new("git");
     scoped_env(&mut command);
     command
@@ -86,7 +86,7 @@ fn normalize_path(path: &str) -> Result<&str> {
     Ok(trimmed)
 }
 
-fn repository_root(repo: &Path) -> Result<PathBuf> {
+pub(crate) fn repository_root(repo: &Path) -> Result<PathBuf> {
     let output = git_output(repo, &["rev-parse", "--show-toplevel"])?;
     ensure!(
         output.status.success(),
@@ -98,7 +98,7 @@ fn repository_root(repo: &Path) -> Result<PathBuf> {
 }
 
 /// Returns the full commit ID for `revision`, or `None` when it is not present.
-fn resolve_commit(root: &Path, revision: &str) -> Result<Option<String>> {
+pub(crate) fn resolve_commit(root: &Path, revision: &str) -> Result<Option<String>> {
     let spec = format!("{revision}^{{commit}}");
     let output = git_output(root, &["rev-parse", "--verify", "--quiet", &spec])?;
     if !output.status.success() {

@@ -1,27 +1,74 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="WakeQueue: deferred is not forgotten" width="100%">
+</p>
+
 # WakeQueue
 
-WakeQueue is a local-first Rust CLI for coding tasks you **deliberately deferred**.
-It keeps each task's starting commit, acceptance criteria, attempts, and budget.
-Given a candidate model and a review date, it says which tasks may be retried,
-which stay parked, and which need a person now. It does not call a model provider,
-read private repositories, merge patches, or decide that a change should ship.
+**Your TODO list goes stale. WakeQueue shows which items the code has moved under.**
 
-## Install and build
+Point it at a Markdown plan in a Git repository. For every open `- [ ]` item that
+names a file, it finds the commit that wrote the item and lists what has happened
+to that file since. No setup, no config, no account, no network.
 
-Requires Rust 1.85 or newer, Cargo, and Git.
+```console
+$ wakequeue plan TODO.md
+TODO.md: 4 open items: 2 changed, 1 unchanged, 1 without files
 
-```sh
-git clone https://github.com/UnlimitedEdition/WakeQueue.git
-cd WakeQueue
-cargo install --path . --locked
+Changed since written
+  line 3    Expire idle sessions (`src/auth/session.rs`)
+            1 commit, latest 2026-11-20 a4243f7 Log out after 30 minutes of inactivity
+  line 4    Sticky header in `Table.tsx`
+            1 commit, latest 2026-12-04 d27406d Rework table layout for small screens
+
+Unchanged
+  line 5    Split the vendor chunk in `vite.config.ts`
+
+No tracked file named
+  line 6    Better onboarding copy
 ```
 
-Run the tests from the repository root with `cargo test --locked`.
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list.
+A "changed" item may already be done and never ticked off. Start there.
 
-## Quick start
+## Install
 
-Runs offline, with no API key and no model tokens. The task and attempts are
+Requires Rust 1.85 or newer, Cargo, and Git. Linux and Windows are tested.
+
+```sh
+cargo install --git https://github.com/UnlimitedEdition/WakeQueue --locked
+```
+
+## Write items it can check
+
+Name files in backticks on the item line or on indented lines below it:
+
+```markdown
+- [ ] Expire idle sessions (`src/auth/session.rs`)
+- [ ] Sticky header in `Table.tsx`
+- [ ] Drop the old handlers in `src/api/v1/`
+```
+
+A short name such as `Table.tsx` works when only one tracked file has it.
+Checked items (`- [x]`) and fenced code blocks are ignored.
+
+| Option | Effect |
+| --- | --- |
+| `--since <rev>` | Compare every item with one revision, for example a release tag |
+| `--repo <dir>` | Check a repository other than the one holding the plan |
+| `--json` | Machine-readable output |
+
+**What a result means.** "Changed" means the file has new commits, not that the
+task is done. "Unchanged" means these files have none; the work may still have
+happened elsewhere. Only commits count, and editing an item's first line restarts
+its clock. The command only reads.
+
+## Deferred task queue
+
+When a plan line is not enough, freeze a task with its starting commit,
+acceptance criteria and budget, record who tried it, and ask what may be retried
+with a given model. It does not call a model provider, merge patches, or decide
+that a change should ship.
+
+The example below runs offline, with no API key and no model tokens. The task and attempts are
 synthetic examples from `examples/`.
 
 ```sh
@@ -71,7 +118,7 @@ python3 lab/wqlab.py grade catalog-row lab/evidence/pilot-catalog-row/answers.js
 
 See the [lab guide](lab/README.md) and the [experiment protocol](docs/experiment-protocol.md).
 
-## Limits
+## Limits of the queue
 
 - `wakequeue verify` runs a test command you choose, in your checkout. **It is not a sandbox.** Do not run an untrusted command or checkout on a machine with credentials.
 - A passing check answers only whether the check passed. A maintainer decides whether the patch is acceptable.

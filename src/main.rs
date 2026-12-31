@@ -3,6 +3,7 @@ use clap::{Parser, Subcommand};
 use jiff::{civil::Date, tz::TimeZone, Timestamp};
 use std::io::{self, Write};
 use std::path::PathBuf;
+use wakequeue::plan::{self, PlanReport, Status};
 use wakequeue::{
     changes, comparison, decision,
     model::{Attempt, Outcome, Task, MAX_REPORT_BYTES},
@@ -25,6 +26,19 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Show which open `- [ ]` items of a Markdown plan have new commits.
+    Plan {
+        /// Plan file, for example TODO.md.
+        file: PathBuf,
+        /// Repository to check; defaults to the one containing the plan.
+        #[arg(long)]
+        repo: Option<PathBuf>,
+        /// Compare every item with this revision instead of the commit that wrote it.
+        #[arg(long)]
+        since: Option<String>,
+        #[arg(long)]
+        json: bool,
+    },
     /// Create an empty local queue; refuses to overwrite an existing file.
     Init,
     /// Freeze a task from a validated JSON file.
@@ -129,6 +143,76 @@ fn display_path(path: &str) -> String {
         .collect()
 }
 
+fn print_plan(report: &PlanReport) {
+    let groups = [
+        (Status::Changed, "changed", "Changed since written"),
+        (Status::Unchanged, "unchanged", "Unchanged"),
+        (
+            Status::Uncommitted,
+            "not committed yet",
+            "Not committed yet",
+        ),
+        (Status::NoFiles, "without files", "No tracked file named"),
+    ];
+    let of = |status| {
+        report
+            .items
+            .iter()
+            .filter(move |item| item.status == status)
+    };
+    let counts: Vec<String> = groups
+        .iter()
+        .filter_map(|(status, label, _)| {
+            let count = of(*status).count();
+            (count > 0).then(|| format!("{count} {label}"))
+        })
+        .collect();
+    let total = report.items.len();
+    let noun = if total == 1 { "item" } else { "items" };
+    let detail = if counts.is_empty() {
+        String::new()
+    } else {
+        format!(": {}", counts.join(", "))
+    };
+    println!(
+        "{}: {total} open {noun}{detail}",
+        display_path(&report.plan)
+    );
+    for (status, _, heading) in groups {
+        if of(status).next().is_none() {
+            continue;
+        }
+        println!("\n{heading}");
+        for item in of(status) {
+            let mut text: String = item.text.chars().take(100).collect();
+            if text.len() < item.text.len() {
+                text.push_str("...");
+            }
+            println!("  line {:<4} {}", item.line, display_path(&text));
+            if let (Status::Changed, Some(latest)) = (item.status, &item.latest) {
+                let noun = if item.commits == 1 {
+                    "commit"
+                } else {
+                    "commits"
+                };
+                println!(
+                    "            {} {noun}, latest {} {} {}",
+                    item.commits,
+                    latest.date,
+                    latest.id,
+                    display_path(&latest.subject)
+                );
+            }
+            for name in &item.ambiguous {
+                println!(
+                    "            {} matches several files; add its directory",
+                    display_path(name)
+                );
+            }
+        }
+    }
+}
+
 /// One indented line describing committed changes for a task's listed paths.
 /// Returns the line and whether the check failed.
 fn change_line(repo: &std::path::Path, task: &Task) -> (String, bool) {
@@ -200,6 +284,23 @@ fn execute(cli: Cli) -> Result<i32> {
             let model = attempt.model.clone();
             store::mutate(&queue_path, |queue| queue.record(&task_id, attempt, true))?;
             println!("Recorded evidence for {task_id} ({model})");
+        }
+        Commands::Plan {
+            file,
+            repo,
+            since,
+            json,
+        } => {
+            let repo = repo.unwrap_or_else(|| match file.parent() {
+                Some(parent) if !parent.as_os_str().is_empty() => parent.to_path_buf(),
+                _ => PathBuf::from("."),
+            });
+            let report = plan::check_plan(&repo, &file, since.as_deref())?;
+            if json {
+                stdout(&store::json_bytes_with_limit(&report, MAX_REPORT_BYTES)?)?;
+            } else {
+                print_plan(&report);
+            }
         }
         Commands::Wake {
             model,

@@ -4,5 +4,6 @@ pub mod changes;
 pub mod comparison;
 pub mod decision;
 pub mod model;
+pub mod plan;
 pub mod store;
 pub mod verifier;

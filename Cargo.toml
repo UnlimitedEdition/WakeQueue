@@ -3,7 +3,7 @@ name = "wakequeue"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
-description = "Local-first, evidence-driven deferred work queue for software projects"
+description = "Find stale TODO items: see which tasks in a Markdown plan have new commits, and queue deferred work"
 license = "MIT"
 repository = "https://github.com/UnlimitedEdition/WakeQueue"
 authors = ["Milan Tošić"]
@@ -19,7 +19,7 @@ include = [
   "/docs/performance.md", "/docs/roadmap.md", "/docs/security-model.md",
   "/assets/banner.svg", "/assets/logo.svg", "/assets/review-desk.png"
 ]
-keywords = ["github", "developer-tools", "evaluation", "task-queue", "automation"]
+keywords = ["todo", "markdown", "git", "developer-tools", "task-queue"]
 categories = ["command-line-utilities", "development-tools"]
 
 [dependencies]

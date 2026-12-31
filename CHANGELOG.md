@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `wakequeue plan <file>` reports which open `- [ ]` items of a Markdown plan name
+  files that have new commits since the item was written.
 - Optional task `paths` and `wake --repo` report committed changes since each task's base revision.
 
 ## 0.1.0 — 2026-12-31 (first public preview)
