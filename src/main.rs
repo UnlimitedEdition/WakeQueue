@@ -99,6 +99,11 @@ enum Commands {
         #[arg(long)]
         input: PathBuf,
     },
+    /// Assess declared evidence freshness without reading artifacts or executing checks.
+    EvidenceFreshness {
+        #[arg(long)]
+        input: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -284,6 +289,10 @@ fn execute(cli: Cli) -> Result<i32> {
         }
         Commands::DependencyGraph { input } => {
             let summary = wakequeue::check_import::import_dependencies(&input)?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::EvidenceFreshness { input } => {
+            let summary = wakequeue::check_import::import_freshness(&input)?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {

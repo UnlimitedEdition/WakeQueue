@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "as_of": "2027-01-01T00:00:00Z",
+  "max_snapshot_age_seconds": 86400,
+  "snapshot": {
+    "schema_version": 1,
+    "source_kind": "synthetic",
+    "captured_at": "2026-12-31T00:00:00Z",
+    "coverage": [
+      {
+        "ecosystem": "cargo",
+        "claim": "declared_complete"
+      },
+      {
+        "ecosystem": "npm",
+        "claim": "declared_partial"
+      }
+    ],
+    "advisories": [
+      {
+        "id": "fixture-advisory-001",
+        "ecosystem": "cargo",
+        "affected": [
+          {
+            "name": "fixture-lib",
+            "versions": [
+              "1.0.0",
+              "1.1.0"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fixture-advisory-002",
+        "ecosystem": "npm",
+        "affected": [
+          {
+            "name": "@fixture/tool",
+            "versions": [
+              "2.0.0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "lock": {
+    "schema_version": 1,
+    "packages": [
+      {
+        "ecosystem": "cargo",
+        "name": "fixture-lib",
+        "version": "1.0.0"
+      },
+      {
+        "ecosystem": "cargo",
+        "name": "fixture-lib",
+        "version": "1.0.1"
+      },
+      {
+        "ecosystem": "npm",
+        "name": "@fixture/tool",
+        "version": "2.0.0"
+      },
+      {
+        "ecosystem": "npm",
+        "name": "@fixture/tool",
+        "version": "2.0.1"
+      },
+      {
+        "ecosystem": "pypi",
+        "name": "fixture-other",
+        "version": "3.0.0"
+      }
+    ]
+  }
+}

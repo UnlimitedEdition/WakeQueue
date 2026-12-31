@@ -16,6 +16,8 @@ laboratory remain separate work.
 | [cargo-lock](cargo-lock/README.md) | declared Cargo lock-graph changes | no package execution or authenticated source |
 | [coverage](coverage/README.md) | LCOV record consistency and supplied counts | no instrumentation or total-repository coverage claim |
 | [pricing](pricing/README.md) | declared integer money, tax and coupon arithmetic | no legal advice or real billing |
+| [advisories](advisories/README.md) | exact literal match against a supplied synthetic advisory list | no present-day security or safety claim |
+| [calendar](calendar/README.md) | declared recurrence and time-zone arithmetic | no actual job scheduling or frozen time-zone database |
 
 From the source checkout run the built-in offline test suites with Python 3.11+:
 

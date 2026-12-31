@@ -1,0 +1,269 @@
+{
+  "cases": [
+    {
+      "anchor_utc": "2024-03-30T11:00:00Z",
+      "case_id": "spring-day-23-hours",
+      "expected": {
+        "fold": 0,
+        "local": "2024-03-31T12:00:00",
+        "offset_seconds": 7200,
+        "status": "occurrence",
+        "utc": "2024-03-31T10:00:00Z"
+      },
+      "schedule_id": "noon"
+    }
+  ],
+  "schedules": [
+    {
+      "policy": {
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "12:00:00"
+      },
+      "schedule_id": "noon",
+      "search_periods": 10,
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "02:30:00"
+      },
+      "schedule_id": "daily-earlier",
+      "search_periods": 10,
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "policy": {
+        "ambiguous": "later",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "02:30:00"
+      },
+      "schedule_id": "daily-later",
+      "search_periods": 10,
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "policy": {
+        "ambiguous": "reject",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "02:30:00"
+      },
+      "schedule_id": "daily-ambiguity-reject",
+      "search_periods": 10,
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "reject"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "02:30:00"
+      },
+      "schedule_id": "daily-gap-reject",
+      "search_periods": 10,
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "last_day",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 31,
+        "kind": "monthly_day",
+        "local_time": "10:00:00"
+      },
+      "schedule_id": "monthly-clamp",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 31,
+        "kind": "monthly_day",
+        "local_time": "10:00:00"
+      },
+      "schedule_id": "monthly-skip",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "reject",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 31,
+        "kind": "monthly_day",
+        "local_time": "10:00:00"
+      },
+      "schedule_id": "monthly-reject",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 29,
+        "kind": "yearly_month_day",
+        "local_time": "12:00:00",
+        "month": 2
+      },
+      "schedule_id": "leap-skip",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "last_day",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 29,
+        "kind": "yearly_month_day",
+        "local_time": "12:00:00",
+        "month": 2
+      },
+      "schedule_id": "leap-clamp",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "reject",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 29,
+        "kind": "yearly_month_day",
+        "local_time": "12:00:00",
+        "month": 2
+      },
+      "schedule_id": "leap-reject",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "day": 29,
+        "kind": "yearly_month_day",
+        "local_time": "12:00:00",
+        "month": 2
+      },
+      "schedule_id": "leap-limited",
+      "search_periods": 4,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "21:00:00"
+      },
+      "schedule_id": "new-york-evening",
+      "search_periods": 10,
+      "timezone": "America/New_York"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "01:00:00"
+      },
+      "schedule_id": "belgrade-one",
+      "search_periods": 10,
+      "timezone": "Europe/Belgrade"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "00:00:00"
+      },
+      "schedule_id": "utc-daily",
+      "search_periods": 10,
+      "timezone": "UTC"
+    },
+    {
+      "policy": {
+        "ambiguous": "earlier",
+        "anchor": "strictly_after",
+        "invalid_date": "skip",
+        "nonexistent": "skip"
+      },
+      "rule": {
+        "kind": "daily",
+        "local_time": "00:00:00"
+      },
+      "schedule_id": "utc-limited",
+      "search_periods": 1,
+      "timezone": "UTC"
+    }
+  ],
+  "schema_version": 1
+}

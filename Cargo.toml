@@ -1,6 +1,6 @@
 [package]
 name = "wakequeue"
-version = "0.2.0-alpha.3"
+version = "0.2.0-alpha.4"
 edition = "2021"
 rust-version = "1.85"
 description = "Local-first, evidence-driven deferred work queue for software projects"
@@ -12,13 +12,13 @@ include = [
   "/Cargo.toml", "/Cargo.lock", "/src/**/*.rs", "/tests/**/*.rs",
   "/schemas/*.schema.json",
   "/examples/task.json", "/examples/attempt.json", "/examples/attempt-passed.json",
-  "/examples/demo/queue.json", "/examples/check-run.json", "/examples/dependency-manifest.json", "/README.md", "/LICENSE", "/CHANGELOG.md",
+  "/examples/demo/queue.json", "/examples/check-run.json", "/examples/dependency-manifest.json", "/examples/evidence-freshness.json", "/README.md", "/LICENSE", "/CHANGELOG.md",
   "/SECURITY.md", "/CONTRIBUTING.md", "/CODE_OF_CONDUCT.md",
   "/docs/architecture.md", "/docs/decision-policy.md", "/docs/experiment-protocol.md",
   "/docs/getting-started.md", "/docs/github-integration.md", "/docs/maintenance.md",
   "/docs/performance.md", "/docs/roadmap.md", "/docs/security-model.md",
-  "/docs/check-evidence.md", "/docs/check-comparison.md", "/docs/dependency-graph.md", "/docs/development-plan.md", "/docs/development-catalog.csv",
-  "/docs/development-evidence-w1.md", "/docs/development-evidence-w2-prep.md", "/docs/development-evidence-alpha3.md",
+  "/docs/check-evidence.md", "/docs/check-comparison.md", "/docs/dependency-graph.md", "/docs/evidence-freshness.md", "/docs/native-windows-alpha2.md", "/docs/development-plan.md", "/docs/development-catalog.csv",
+  "/docs/development-evidence-w1.md", "/docs/development-evidence-w2-prep.md", "/docs/development-evidence-alpha3.md", "/docs/development-evidence-alpha4.md",
   "/docs/decisions/*.md", "/scripts/check_development_catalog.py",
   "/scripts/check_offline_adapters.py", "/adapters/README.md",
   "/adapters/postgres/*.py", "/adapters/postgres/*.md", "/adapters/postgres/fixtures/*.json", "/adapters/postgres/tests/*.py",
@@ -27,6 +27,8 @@ include = [
   "/adapters/cargo-lock/*.py", "/adapters/cargo-lock/*.md", "/adapters/cargo-lock/fixtures/**/Cargo.lock", "/adapters/cargo-lock/tests/*.py",
   "/adapters/coverage/*.py", "/adapters/coverage/*.md", "/adapters/coverage/fixtures/*.info", "/adapters/coverage/tests/*.py",
   "/adapters/pricing/*.py", "/adapters/pricing/*.md", "/adapters/pricing/fixtures/*.json", "/adapters/pricing/tests/*.py",
+  "/adapters/advisories/*.py", "/adapters/advisories/*.md", "/adapters/advisories/fixtures/*.json", "/adapters/advisories/tests/*.py",
+  "/adapters/calendar/*.py", "/adapters/calendar/*.md", "/adapters/calendar/fixtures/*.json", "/adapters/calendar/tests/*.py",
   "/dashboard/index.html", "/dashboard/styles.css", "/dashboard/app.js",
   "/dashboard/sample-data.js", "/dashboard/sample-report.json", "/dashboard/sample-queue.json",
   "/dashboard/checks/index.html", "/dashboard/checks/styles.css", "/dashboard/checks/app.js",

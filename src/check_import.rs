@@ -4,6 +4,9 @@ use crate::checks::{evaluate_run, parse_run, CheckRun, CheckSummary};
 use crate::dependency_graph::{
     analyze_dependency_graph, parse_dependency_manifest, DependencySummary, MAX_DEPENDENCY_BYTES,
 };
+use crate::evidence_freshness::{
+    evaluate_freshness, parse_freshness_manifest, FreshnessSummary, MAX_FRESHNESS_BYTES,
+};
 use anyhow::{ensure, Result};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
@@ -37,6 +40,15 @@ pub fn import_dependencies(path: &Path) -> Result<DependencySummary> {
         analyze_dependency_graph(&parse_dependency_manifest(&bytes)?)
     };
     operation().map_err(|_| anyhow::anyhow!("invalid or unreadable dependency manifest"))
+}
+
+/// Compare frozen dependency digests with current declarations only.
+pub fn import_freshness(path: &Path) -> Result<FreshnessSummary> {
+    let operation = || -> Result<FreshnessSummary> {
+        let bytes = read_bounded(path, MAX_FRESHNESS_BYTES as u64)?;
+        evaluate_freshness(&parse_freshness_manifest(&bytes)?)
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable freshness manifest"))
 }
 
 fn load(path: &Path) -> Result<CheckRun> {

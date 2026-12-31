@@ -6,6 +6,7 @@ pub mod checks;
 pub mod comparison;
 pub mod decision;
 pub mod dependency_graph;
+pub mod evidence_freshness;
 pub mod model;
 pub mod store;
 pub mod verifier;

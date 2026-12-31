@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "id": "schema",
+      "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "prior-check",
+      "scope": "declared",
+      "dependencies": [
+        {
+          "artifact_id": "schema",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ]
+    },
+    {
+      "id": "other-check",
+      "scope": "unknown",
+      "dependencies": []
+    }
+  ]
+}

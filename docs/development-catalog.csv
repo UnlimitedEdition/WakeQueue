@@ -23,7 +23,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 22,Technical SEO and structured data,E,W3,91;92;94,,planned
 23,Translation consistency,E,W3,91;92;94,,partial
 24,End-to-end user workflows,E,W2,81;84;85;87;89;106;105;107,91;94,planned
-25,Dependency vulnerability advisories,D,W3,91;92;94,77;107,planned
+25,Dependency vulnerability advisories,D,W3,91;92;94,77;107,partial
 26,Secret exposure review,D,W3,91;92;94,,planned
 27,Dead and duplicate code,F,W3,91;92;94,,planned
 28,Complexity metrics,F,W3,91;92;94,,planned
@@ -94,7 +94,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 93,Reconciliation across ledgers,B,W3,91;92;94,59;91,planned
 94,Side effect accounting,C,W2,81;84;85;87;89;106;105;107,91,partial
 95,Scheduled job omissions,C,W4,91;92;94,96,planned
-96,Controlled time boundaries,C,W3,91;92;94,,planned
+96,Controlled time boundaries,C,W3,91;92;94,,partial
 97,Queue progress,C,W4,91;92;94,15;96,planned
 98,Out of order events,C,W4,91;92;94,13,planned
 99,Cancellation and cleanup,C,W4,91;92;94,94;105,planned

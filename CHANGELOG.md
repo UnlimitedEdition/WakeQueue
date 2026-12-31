@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.4 — development preview
+
+- Summarize declared evidence freshness, preserving stale and indeterminate results.
+- Add synthetic exact advisory-list matching and calendar-rule reference checks; no live vulnerability scanning or scheduling.
+- Record the separate alpha.2 Windows native conformance outcome.
+
 ## 0.2.0-alpha.3 — development preview
 
 - Analyze imported dependency graphs and propose ready ordinals without running tasks.
