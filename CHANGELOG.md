@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.11 — development preview
+
+- Add declared data-purpose references and fictional canary observations, without actual data or secret scanning.
+- Add fixed browser-mapping native projection control.
+- Preserve Rust legacy plaintext copyright and license records during local package assembly.
+
 ## 0.2.0-alpha.10 — development preview
 
 - Compose existing review policy, declared freshness and graph readiness in a read-only retry advisory.

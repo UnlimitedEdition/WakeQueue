@@ -36,6 +36,8 @@ laboratory remain separate work.
 | [distribution-integrity](distribution-integrity/README.md) | supplied synthetic bytes hash/size versus declared manifest | no actual artifact collection, authenticity or release certification |
 | [visual-regression](visual-regression/README.md) | explicit small RGBA arrays, masks and exact integer pixel thresholds | no screenshot capture, actual device comparison, perceptual or visual-quality claim |
 | [lock-observation](lock-observation/README.md) | declared transaction/wait chronology and threshold bounds | no database monitor, root-cause/deadlock diagnosis or operational commands |
+| [data-purpose](data-purpose/README.md) | declared field-purpose and lifecycle documentation references | no actual data discovery, lifecycle execution or legal compliance determination |
+| [secret-observation](secret-observation/README.md) | fictional reserved canary observation and policy counting | no real secret scan, credentials, provider patterns or exposure assessment |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

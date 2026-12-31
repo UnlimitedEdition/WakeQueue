@@ -127,6 +127,76 @@ class Packaging(unittest.TestCase):
             self.assertEqual(package.bundle(Path(d), "test", self.files, True)[1], digest)
 
 
+    def test_rust_legacy_notice_layout_preserves_exact_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            records = {"COPYRIGHT": b"legacy index", "LICENSE-APACHE": b"apache", "LICENSE-MIT": b"mit"}
+            for name, data in records.items():
+                (root / name).write_bytes(data)
+            files = {name: data for name, data, _ in package.license_files({"packages": []}, root, root)}
+            for name, data in records.items():
+                self.assertEqual(files["licenses/rust/" + name], data)
+            self.assertIn(b"licenses/rust/COPYRIGHT", files["THIRD-PARTY-NOTICES.txt"])
+
+    def test_rust_legacy_incomplete_or_empty_notice_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "COPYRIGHT").write_bytes(b"legacy")
+            (root / "LICENSE-APACHE").write_bytes(b"apache")
+            with self.assertRaisesRegex(ValueError, "legacy license text missing"):
+                package.license_files({"packages": []}, root, root)
+            (root / "LICENSE-MIT").write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "legacy license text missing"):
+                package.license_files({"packages": []}, root, root)
+
+    def test_rust_modern_attribution_precedes_legacy_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "COPYRIGHT-library.html").write_bytes(b"library attribution")
+            (root / "COPYRIGHT").write_bytes(b"legacy")
+            (root / "licenses").mkdir()
+            (root / "licenses" / "extra.txt").write_bytes(b"notice")
+            files = {name: data for name, data, _ in package.license_files({"packages": []}, root, root)}
+            self.assertEqual(files["licenses/rust/COPYRIGHT-library.html"], b"library attribution")
+            self.assertEqual(files["licenses/rust/licenses/extra.txt"], b"notice")
+            self.assertNotIn("licenses/rust/COPYRIGHT", files)
+
+    def test_invalid_modern_notice_never_silently_falls_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "COPYRIGHT-library.html").write_bytes(b"")
+            (root / "COPYRIGHT").write_bytes(b"legacy")
+            with self.assertRaisesRegex(ValueError, "invalid Rust standard-library"):
+                package.license_files({"packages": []}, root, root)
+            (root / "COPYRIGHT-library.html").write_bytes(b"html")
+            (root / "LICENSE-MIT").write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "invalid Rust top-level"):
+                package.license_files({"packages": []}, root, root)
+            (root / "LICENSE-MIT").unlink()
+            (root / "licenses").mkdir()
+            (root / "licenses" / "empty.txt").write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "invalid or unsupported Rust notice"):
+                package.license_files({"packages": []}, root, root)
+
+    def test_rust_notice_directory_must_not_be_regular_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "COPYRIGHT-library.html").write_bytes(b"library attribution")
+            (root / "licenses").write_bytes(b"not a directory")
+            with self.assertRaisesRegex(ValueError, "invalid Rust notice directory"):
+                package.license_files({"packages": []}, root, root)
+
+    def test_rust_linked_notice_directory_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "COPYRIGHT-library.html").write_bytes(b"library attribution")
+            original = Path.is_symlink
+            def simulated(path):
+                return path == root / "licenses" or original(path)
+            with patch.object(Path, "is_symlink", simulated):
+                with self.assertRaisesRegex(ValueError, "linked Rust notice directory"):
+                    package.license_files({"packages": []}, root, root)
+
     def test_lab_bundle_contains_only_named_inputs_and_validated_fixtures(self):
         names = [name for name, _, _ in package.lab_content(ROOT)]
         self.assertEqual(len(names), len(set(names)))

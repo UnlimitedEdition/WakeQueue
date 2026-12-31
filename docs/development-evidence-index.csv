@@ -14,6 +14,7 @@ id,evidence_file,implemented_slice,remaining_evidence
 22,docs/development-evidence-alpha5.md,Static SSR and technical SEO declarations,Live HTTP/search indexing and broader structured-data validation
 23,docs/development-evidence-alpha3.md,Dictionary parity and simple placeholder grammar,Actual localized application traversal and language review
 25,docs/development-evidence-alpha4.md,Exact supplied advisory list matching,Current trustworthy advisory collection and range semantics
+26,docs/development-evidence-alpha11.md,Fictional reserved canary declarations and policy accounting,Authorized actual source and history review with private evidence and false-positive handling
 30,docs/development-evidence-alpha3.md,LCOV supplied source and count consistency,Actual instrumentation and selected code coverage
 31,docs/development-evidence-alpha6.md,Declared license/notice checks,Full dependency/asset provenance and legal review
 32,docs/development-evidence-alpha6.md,Local documentation manifest link checking,Real documentation target verification and full grammar
@@ -22,6 +23,7 @@ id,evidence_file,implemented_slice,remaining_evidence
 57,docs/development-evidence-alpha3.md,Declared exact integer tax/price arithmetic,Actual business policy and billing reconciliation
 58,docs/development-evidence-alpha3.md,Declared exact discount and coupon arithmetic,"Actual business policy, eligibility and billing evidence"
 65,docs/development-evidence-alpha7.md,Normalized declared documentation and schema snapshots,Real authorized metadata collection and normalization
+66,docs/development-evidence-alpha11.md,Declared field-purpose and lifecycle documentation reference inventory,"Authorized actual inventory, handler verification and separate legal review"
 71,docs/development-evidence-alpha5.md,Offline normalized row disposition,Actual isolated import flow and full data quality policy
 76,docs/development-evidence-alpha9.md,Supplied synthetic bytes integrity versus declared reference,"Real artifact acquisition, signed provenance and actual release verification"
 77,docs/development-evidence-alpha3.md,Declared Cargo lock graph transitions,Resolved target/features and trustworthy dependency collection

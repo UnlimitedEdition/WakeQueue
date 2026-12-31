@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "canaries": [
+    {
+      "id": "demo-a",
+      "token": "WQ-FICT-CANARY-000000000001",
+      "kind": "restricted_canary"
+    },
+    {
+      "id": "demo-b",
+      "token": "WQ-FICT-CANARY-000000000002",
+      "kind": "public_canary"
+    },
+    {
+      "id": "demo-c",
+      "token": "WQ-FICT-CANARY-000000000003",
+      "kind": "restricted_canary"
+    },
+    {
+      "id": "demo-d",
+      "token": "WQ-FICT-CANARY-000000000004",
+      "kind": "unknown"
+    }
+  ],
+  "expected_surfaces": [
+    {
+      "id": "fixture-client",
+      "kind": "client_bundle",
+      "required": true
+    },
+    {
+      "id": "fixture-repo",
+      "kind": "repo_snapshot",
+      "required": false
+    },
+    {
+      "id": "fixture-log",
+      "kind": "runtime_log",
+      "required": true
+    },
+    {
+      "id": "fixture-private",
+      "kind": "private_fixture",
+      "required": true
+    },
+    {
+      "id": "fixture-unclassified",
+      "kind": "unknown",
+      "required": true
+    },
+    {
+      "id": "fixture-blocked",
+      "kind": "runtime_log",
+      "required": true
+    },
+    {
+      "id": "fixture-missing",
+      "kind": "repo_snapshot",
+      "required": false
+    },
+    {
+      "id": "fixture-empty",
+      "kind": "client_bundle",
+      "required": true
+    },
+    {
+      "id": "fixture-skipped",
+      "kind": "repo_snapshot",
+      "required": true
+    },
+    {
+      "id": "fixture-partial",
+      "kind": "private_fixture",
+      "required": false
+    }
+  ],
+  "observations": [
+    {
+      "surface_id": "fixture-client",
+      "capture": "complete",
+      "tokens": [
+        "WQ-FICT-CANARY-000000000001",
+        "WQ-FICT-CANARY-000000000001",
+        "WQ-FICT-CANARY-000000000002"
+      ]
+    },
+    {
+      "surface_id": "fixture-repo",
+      "capture": "partial",
+      "tokens": [
+        "WQ-FICT-CANARY-000000000001",
+        "WQ-FICT-CANARY-000000000005"
+      ]
+    },
+    {
+      "surface_id": "fixture-log",
+      "capture": "complete",
+      "tokens": [
+        "WQ-FICT-CANARY-000000000003"
+      ]
+    },
+    {
+      "surface_id": "fixture-private",
+      "capture": "complete",
+      "tokens": [
+        "WQ-FICT-CANARY-000000000001",
+        "WQ-FICT-CANARY-000000000002"
+      ]
+    },
+    {
+      "surface_id": "fixture-unclassified",
+      "capture": "complete",
+      "tokens": [
+        "WQ-FICT-CANARY-000000000003",
+        "WQ-FICT-CANARY-000000000004"
+      ]
+    },
+    {
+      "surface_id": "fixture-blocked",
+      "capture": "blocked",
+      "tokens": null
+    },
+    {
+      "surface_id": "fixture-empty",
+      "capture": "complete",
+      "tokens": []
+    },
+    {
+      "surface_id": "fixture-skipped",
+      "capture": "not_run",
+      "tokens": null
+    },
+    {
+      "surface_id": "fixture-partial",
+      "capture": "partial",
+      "tokens": null
+    }
+  ]
+}

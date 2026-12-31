@@ -76,16 +76,44 @@ def license_files(metadata, root, rust_docs):
                 raise ValueError("license path outside crate: " + pkg["name"])
             dest = f"licenses/{crate}/{p.relative_to(directory).as_posix()}"
             files.append((dest, p.read_bytes(), False))
-    std = rust_docs / "COPYRIGHT-library.html"
-    if not std.is_file():
-        # Older toolchains provide the full distribution copyright index only.
-        std = rust_docs / "COPYRIGHT.html"
-    if not std.is_file():
+    # Preserve upstream bytes from known Rust toolchain layouts. The legacy
+    # plaintext index references the two top-level license texts explicitly.
+    # Missing/empty/symlink records must not become a successful package.
+    def notice_file(path):
+        return not path.is_symlink() and path.is_file() and path.stat().st_size > 0
+
+    std = None
+    for name in ("COPYRIGHT-library.html", "COPYRIGHT.html", "COPYRIGHT"):
+        candidate = rust_docs / name
+        if candidate.exists() or candidate.is_symlink():
+            if not notice_file(candidate):
+                raise ValueError("invalid Rust standard-library copyright record")
+            std = candidate
+            break
+    if std is None:
         raise ValueError("Rust standard-library copyright record missing from toolchain")
-    files.append(("licenses/rust/" + std.name, std.read_bytes(), False))
-    for p in sorted((rust_docs / "licenses").glob("*")):
-        if p.is_file() and not p.is_symlink():
-            files.append(("licenses/rust/" + p.name, p.read_bytes(), False))
+    rust_notices = {std.name: std}
+    for name in ("LICENSE-APACHE", "LICENSE-MIT"):
+        path = rust_docs / name
+        if notice_file(path):
+            rust_notices[name] = path
+        elif std.name == "COPYRIGHT":
+            raise ValueError("Rust legacy license text missing from toolchain")
+        elif path.exists() or path.is_symlink():
+            raise ValueError("invalid Rust top-level license text")
+    license_directory = rust_docs / "licenses"
+    if license_directory.is_symlink():
+        raise ValueError("linked Rust notice directory")
+    if license_directory.exists() and not license_directory.is_dir():
+        raise ValueError("invalid Rust notice directory")
+    for path in sorted(license_directory.glob("*")):
+        if not notice_file(path):
+            raise ValueError("invalid or unsupported Rust notice directory entry")
+        # Keep the upstream subdirectory so equal basenames never hide
+        # distinct notices and relative links in the index remain useful.
+        rust_notices["licenses/" + path.name] = path
+    files.extend(("licenses/rust/" + name, path.read_bytes(), False)
+                 for name, path in sorted(rust_notices.items()))
     index += ["", "Rust standard-library attribution: licenses/rust/" + std.name,
               "WakeQueue's own license: LICENSE", ""]
     files.append(("THIRD-PARTY-NOTICES.txt", "\n".join(index).encode(), False))
@@ -273,7 +301,7 @@ def build_package(out_dir, requested_target=None, toolchain_notices=None, test_t
                  "docs/development-evidence-alpha3.md", "docs/development-evidence-alpha4.md",
                  "docs/development-evidence-alpha5.md", "docs/development-evidence-alpha6.md",
                  "docs/development-evidence-alpha7.md", "docs/development-evidence-alpha8.md",
-                 "docs/development-evidence-alpha9.md", "docs/development-evidence-alpha10.md",
+                 "docs/development-evidence-alpha9.md", "docs/development-evidence-alpha10.md", "docs/development-evidence-alpha11.md",
                  "docs/decisions/0001-import-only-check-evidence.md", "docs/decisions/0002-import-only-check-boundary.md",
                  "assets/logo.svg", "assets/banner.svg", "assets/review-desk.png",
                  "schemas/queue.schema.json", "schemas/attempt.schema.json",

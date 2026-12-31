@@ -1,0 +1,244 @@
+{
+  "controls": {
+    "coverage": "complete",
+    "entries": [
+      {
+        "id": "retention_a",
+        "kind": "retention"
+      },
+      {
+        "id": "export_a",
+        "kind": "export"
+      },
+      {
+        "id": "erasure_a",
+        "kind": "erasure"
+      }
+    ],
+    "scope_id": "synthetic_scope"
+  },
+  "inventory": {
+    "coverage": "complete",
+    "entries": [
+      {
+        "category": "declared_personal",
+        "id": "a",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "erasure_a"
+            ]
+          },
+          "export": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "export_a"
+            ]
+          },
+          "purpose": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "purpose_a"
+            ]
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "retention_a"
+            ]
+          }
+        }
+      },
+      {
+        "category": "declared_personal",
+        "id": "b",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "not_applicable",
+            "references": []
+          },
+          "export": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "purpose": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": []
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "export_a"
+            ]
+          }
+        }
+      },
+      {
+        "category": "declared_personal",
+        "id": "c",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "unknown",
+            "references": [
+              "erasure_a"
+            ]
+          },
+          "export": {
+            "coverage": "partial",
+            "expectation": "required",
+            "references": [
+              "export_a",
+              "unlisted_export"
+            ]
+          },
+          "purpose": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "purpose_a",
+              "unlisted_purpose"
+            ]
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "unlisted_retention"
+            ]
+          }
+        }
+      },
+      {
+        "category": "declared_non_personal",
+        "id": "d",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "not_applicable",
+            "references": []
+          },
+          "export": {
+            "coverage": "complete",
+            "expectation": "not_applicable",
+            "references": []
+          },
+          "purpose": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "purpose_a"
+            ]
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "not_applicable",
+            "references": []
+          }
+        }
+      },
+      {
+        "category": "unknown",
+        "id": "e",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "export": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "purpose": {
+            "coverage": "complete",
+            "expectation": "required",
+            "references": [
+              "purpose_a"
+            ]
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          }
+        }
+      },
+      {
+        "category": "declared_non_personal",
+        "id": "f",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "export": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "purpose": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          }
+        }
+      },
+      {
+        "category": "declared_non_personal",
+        "id": "g",
+        "slots": {
+          "erasure": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "export": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          },
+          "purpose": {
+            "coverage": "partial",
+            "expectation": "required",
+            "references": [
+              "purpose_a"
+            ]
+          },
+          "retention": {
+            "coverage": "complete",
+            "expectation": "optional",
+            "references": []
+          }
+        }
+      }
+    ],
+    "scope_id": "synthetic_scope"
+  },
+  "purposes": {
+    "coverage": "partial",
+    "entries": [
+      "purpose_a"
+    ],
+    "scope_id": "synthetic_scope"
+  },
+  "schema_version": 1,
+  "scope_id": "synthetic_scope",
+  "source": "synthetic"
+}
