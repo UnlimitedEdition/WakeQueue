@@ -16,6 +16,7 @@ cargo test --workspace --locked --all-targets
 cargo test --workspace --locked --doc
 printf '\n[4/6] Integration boundaries, archives and evidence\n'
 python3 -B scripts/check_development_catalog.py
+python3 -B scripts/check_offline_adapters.py
 python3 -B -I scripts/ci_tests.py
 python3 -B -m unittest discover -s lab -p test_wqlab.py -v
 python3 -B lab/wqlab.py check

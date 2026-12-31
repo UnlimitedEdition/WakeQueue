@@ -87,6 +87,13 @@ enum Commands {
         #[arg(long)]
         input: PathBuf,
     },
+    /// Compare two imported declarations; matching metadata is not proof of fair conditions.
+    CheckCompare {
+        #[arg(long)]
+        left: PathBuf,
+        #[arg(long)]
+        right: PathBuf,
+    },
     /// Execute an explicit, trusted local test command (NOT a sandbox).
     Verify {
         task_id: String,
@@ -264,6 +271,10 @@ fn execute(cli: Cli) -> Result<i32> {
             // Do not propagate parser or I/O details: input is untrusted and may contain
             // secrets even in syntactically valid identifiers or file names.
             let summary = wakequeue::check_import::import(&input)?;
+            stdout(&store::json_bytes(&summary)?)?;
+        }
+        Commands::CheckCompare { left, right } => {
+            let summary = wakequeue::check_import::compare_files(&left, &right)?;
             stdout(&store::json_bytes(&summary)?)?;
         }
         Commands::Verify {

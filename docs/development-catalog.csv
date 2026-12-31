@@ -1,13 +1,13 @@
 id,title,owner,wave,wave_gate_ids,collaboration_ids,status
-1,Index catalog analysis,B,W2,81;84;85;87;89;106;105;107,2;91,planned
-2,SQL execution plans,B,W2,81;84;85;87;89;106;105;107,91,planned
+1,Index catalog analysis,B,W2,81;84;85;87;89;106;105;107,2;91,partial
+2,SQL execution plans,B,W2,81;84;85;87;89;106;105;107,91,partial
 3,RLS and tenant isolation,B,W2,81;84;85;87;89;106;105;107,85;91,planned
 4,Data integrity and invariants,B,W3,91;92;94,,planned
 5,Migration compatibility,B,W3,91;92;94,91,planned
 6,Backup and isolated restore,B,W3,91;92;94,47;91,planned
 7,Lock and transaction analysis,B,W3,91;92;94,,planned
 8,Database growth,B,W3,91;92;94,,planned
-9,API contracts,C,W2,81;84;85;87;89;106;105;107,84;91;94,planned
+9,API contracts,C,W2,81;84;85;87;89;106;105;107,84;91;94,partial
 10,Server input validation,C,W2,81;84;85;87;89;106;105;107,,planned
 11,Role authorization,C,W2,81;84;85;87;89;106;105;107,,planned
 12,Concurrent requests,C,W3,91;92;94,91;94,planned
@@ -90,9 +90,9 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 89,Stale evidence detection,A,W1,79,85;87,partial
 90,Independent reproduction,A,W4,91;92;94,87;107;108,planned
 91,Disposable laboratory,B,W2,81;84;85;87;89;106;105;107,105;106,planned
-92,Request to SQL correlation,B,W2,81;84;85;87;89;106;105;107,9;91,planned
+92,Request to SQL correlation,B,W2,81;84;85;87;89;106;105;107,9;91,partial
 93,Reconciliation across ledgers,B,W3,91;92;94,59;91,planned
-94,Side effect accounting,C,W2,81;84;85;87;89;106;105;107,91,planned
+94,Side effect accounting,C,W2,81;84;85;87;89;106;105;107,91,partial
 95,Scheduled job omissions,C,W4,91;92;94,96,planned
 96,Controlled time boundaries,C,W3,91;92;94,,planned
 97,Queue progress,C,W4,91;92;94,15;96,planned

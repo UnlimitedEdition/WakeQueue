@@ -27,6 +27,12 @@ test('CheckSummary inspector in Chromium', async (t) => {
   t.after(() => browser.close());
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   const page = await context.newPage();
+  // Arm the browser's native filechooser interception before any navigation
+  // or input. Playwright subscribes asynchronously on the first listener;
+  // subscribing only immediately before Enter can miss the browser event.
+  // The persistent observer keeps the subscription active across subtests.
+  let fileChooserEvents = 0;
+  page.on('filechooser', () => { fileChooserEvents += 1; });
   const errors = [];
   const external = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -129,9 +135,13 @@ test('CheckSummary inspector in Chromium', async (t) => {
     assert.equal(await page.evaluate(() => document.activeElement.id), 'main');
     await page.keyboard.press('Tab');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'import-button');
-    const chooserPromise = page.waitForEvent('filechooser');
-    await page.keyboard.press('Enter');
-    const chooser = await chooserPromise;
+    const priorChooserEvents = fileChooserEvents;
+    const [chooser] = await Promise.all([
+      page.waitForEvent('filechooser'),
+      page.keyboard.press('Enter'),
+    ]);
+    assert.equal(fileChooserEvents, priorChooserEvents + 1);
+    assert.equal(await chooser.element().getAttribute('id'), 'summary-file');
     await chooser.setFiles({
       name: 'keyboard.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture)),
     });

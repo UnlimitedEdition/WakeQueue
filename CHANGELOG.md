@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-alpha.2 — development preview
+
+- Compare two validated imported declarations with exact context and expected-case mapping, without promoting trust.
+- Add independent offline PostgreSQL metadata and API snapshot reference evaluators using synthetic fixtures. No database collector or external runner is enabled.
+
 ## 0.2.0-alpha.1 — development preview
 
 - Add a strictly bounded import-only check contract, independent conformance cases and a separate local check summary viewer. Imported evidence never opens a verified gate.

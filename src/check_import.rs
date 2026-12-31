@@ -1,5 +1,6 @@
 //! Import-only file boundary for check reports. No commands, network or queue writes.
-use crate::checks::{evaluate_run, parse_run, CheckSummary};
+use crate::check_comparison::{compare_declared, CheckComparison};
+use crate::checks::{evaluate_run, parse_run, CheckRun, CheckSummary};
 use anyhow::{ensure, Result};
 use std::fs::{self, OpenOptions};
 use std::io::Read;
@@ -11,10 +12,22 @@ const REJECTED: &str = "invalid or unreadable check report";
 /// Load one explicitly selected regular file and return only a structured summary.
 /// Report content, path and parser diagnostics are deliberately not returned.
 pub fn import(path: &Path) -> Result<CheckSummary> {
-    read_and_evaluate(path).map_err(|_| anyhow::anyhow!(REJECTED))
+    load(path)
+        .and_then(|run| evaluate_run(&run))
+        .map_err(|_| anyhow::anyhow!(REJECTED))
 }
 
-fn read_and_evaluate(path: &Path) -> Result<CheckSummary> {
+/// Compare two explicitly supplied declarations without exposing their context values.
+pub fn compare_files(left: &Path, right: &Path) -> Result<CheckComparison> {
+    let operation = || -> Result<CheckComparison> {
+        let left = load(left)?;
+        let right = load(right)?;
+        compare_declared(&left, &right)
+    };
+    operation().map_err(|_| anyhow::anyhow!(REJECTED))
+}
+
+fn load(path: &Path) -> Result<CheckRun> {
     #[cfg(windows)]
     {
         use std::path::{Component, Prefix};
@@ -71,5 +84,5 @@ fn read_and_evaluate(path: &Path) -> Result<CheckSummary> {
     let mut bytes = Vec::new();
     file.take(INPUT_LIMIT + 1).read_to_end(&mut bytes)?;
     ensure!(bytes.len() as u64 <= INPUT_LIMIT, REJECTED);
-    evaluate_run(&parse_run(&bytes)?)
+    parse_run(&bytes)
 }

@@ -26,6 +26,7 @@ try {
     Invoke-Checked "cargo" @("test", "--workspace", "--locked", "--all-targets")
     Invoke-Checked "cargo" @("test", "--workspace", "--locked", "--doc")
     Invoke-Checked $python ($pythonArgs + @("-B", "scripts/check_development_catalog.py"))
+    Invoke-Checked $python ($pythonArgs + @("-B", "scripts/check_offline_adapters.py"))
     Invoke-Checked $python ($pythonArgs + @("-B", "-I", "scripts/ci_tests.py"))
     Invoke-Checked $python ($pythonArgs + @("-B", "-m", "unittest", "discover", "-s", "lab", "-p", "test_wqlab.py", "-v"))
     Invoke-Checked $python ($pythonArgs + @("-B", "lab/wqlab.py", "check"))

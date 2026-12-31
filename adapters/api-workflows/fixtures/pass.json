@@ -1,0 +1,107 @@
+{
+  "after": {
+    "capture_status": "captured",
+    "fixture_sha256": "febd69fbb1157f790dd3e76f6dec9437654e70e5774e343ebe45c83966777d1c",
+    "phase": "after",
+    "plan_sha256": "1cec2545e5cea7bcb887b12497700369f44fd4623df110b8acd3dd0816c532b7",
+    "request_id": "request-001",
+    "rows": [
+      {
+        "asset_id": "asset-a",
+        "counter_id": "counter-a",
+        "hours_hundredths": 40000,
+        "reading_id": "reading-existing-a",
+        "tenant_id": "tenant-a"
+      },
+      {
+        "asset_id": "asset-a",
+        "counter_id": "counter-b",
+        "hours_hundredths": 20000,
+        "reading_id": "reading-other-counter",
+        "tenant_id": "tenant-a"
+      },
+      {
+        "asset_id": "asset-b",
+        "counter_id": "counter-c",
+        "hours_hundredths": 15000,
+        "reading_id": "reading-other-tenant",
+        "tenant_id": "tenant-b"
+      },
+      {
+        "asset_id": "asset-a",
+        "counter_id": "counter-a",
+        "hours_hundredths": 43314,
+        "reading_id": "reading-new",
+        "tenant_id": "tenant-a"
+      }
+    ],
+    "scope": "synthetic_fixture_full",
+    "source": "synthetic_database_capture",
+    "target": {
+      "asset_id": "asset-a",
+      "counter_id": "counter-a",
+      "tenant_id": "tenant-a"
+    }
+  },
+  "before": {
+    "capture_status": "captured",
+    "fixture_sha256": "febd69fbb1157f790dd3e76f6dec9437654e70e5774e343ebe45c83966777d1c",
+    "phase": "before",
+    "plan_sha256": "1cec2545e5cea7bcb887b12497700369f44fd4623df110b8acd3dd0816c532b7",
+    "request_id": "request-001",
+    "rows": [
+      {
+        "asset_id": "asset-a",
+        "counter_id": "counter-a",
+        "hours_hundredths": 40000,
+        "reading_id": "reading-existing-a",
+        "tenant_id": "tenant-a"
+      },
+      {
+        "asset_id": "asset-a",
+        "counter_id": "counter-b",
+        "hours_hundredths": 20000,
+        "reading_id": "reading-other-counter",
+        "tenant_id": "tenant-a"
+      },
+      {
+        "asset_id": "asset-b",
+        "counter_id": "counter-c",
+        "hours_hundredths": 15000,
+        "reading_id": "reading-other-tenant",
+        "tenant_id": "tenant-b"
+      }
+    ],
+    "scope": "synthetic_fixture_full",
+    "source": "synthetic_database_capture",
+    "target": {
+      "asset_id": "asset-a",
+      "counter_id": "counter-a",
+      "tenant_id": "tenant-a"
+    }
+  },
+  "evidence_kind": "synthetic_snapshot",
+  "response": {
+    "body": {
+      "accepted": true,
+      "asset_id": "asset-a",
+      "counter_id": "counter-a",
+      "hours_hundredths": 43314,
+      "reading_id": "reading-new",
+      "tenant_id": "tenant-a"
+    },
+    "capture_status": "captured",
+    "fixture_sha256": "febd69fbb1157f790dd3e76f6dec9437654e70e5774e343ebe45c83966777d1c",
+    "plan_sha256": "1cec2545e5cea7bcb887b12497700369f44fd4623df110b8acd3dd0816c532b7",
+    "request_id": "request-001",
+    "source": "synthetic_api_capture",
+    "status": 200,
+    "target": {
+      "asset_id": "asset-a",
+      "counter_id": "counter-a",
+      "tenant_id": "tenant-a"
+    }
+  },
+  "run_status": "provided",
+  "schema_version": 1
+}

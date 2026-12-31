@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "check_id": "synthetic.reading.insert",
+  "fixture_id": "readings-v1",
+  "request_id": "request-001",
+  "target": {"tenant_id": "tenant-a", "asset_id": "asset-a", "counter_id": "counter-a"},
+  "expected_status": 200,
+  "expected_body": {"accepted": true, "reading_id": "reading-new", "tenant_id": "tenant-a", "asset_id": "asset-a", "counter_id": "counter-a", "hours_hundredths": 43314},
+  "before_rows": [
+    {"reading_id": "reading-existing-a", "tenant_id": "tenant-a", "asset_id": "asset-a", "counter_id": "counter-a", "hours_hundredths": 40000},
+    {"reading_id": "reading-other-counter", "tenant_id": "tenant-a", "asset_id": "asset-a", "counter_id": "counter-b", "hours_hundredths": 20000},
+    {"reading_id": "reading-other-tenant", "tenant_id": "tenant-b", "asset_id": "asset-b", "counter_id": "counter-c", "hours_hundredths": 15000}
+  ],
+  "expected_insert": {"reading_id": "reading-new", "tenant_id": "tenant-a", "asset_id": "asset-a", "counter_id": "counter-a", "hours_hundredths": 43314}
+}

@@ -104,6 +104,11 @@ See [check evidence](docs/check-evidence.md) and the
 [development program](docs/development-plan.md) and
 [local preview evidence](docs/development-evidence-w1.md).
 
+Compare declared contexts with [check-compare](docs/check-comparison.md) and try
+the separately scoped [offline adapter prototypes](adapters/). These are
+source-checkout tools, not a live server/database auditing interface.
+See [offline preparation evidence](docs/development-evidence-w2-prep.md).
+
 ## The boundary
 
 WakeQueue does not call a model provider, ingest private repositories, merge

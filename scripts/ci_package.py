@@ -257,7 +257,7 @@ def build_package(out_dir, requested_target=None, toolchain_notices=None, test_t
                  "dashboard/checks/index.html", "dashboard/checks/styles.css",
                  "dashboard/checks/app.js", "dashboard/checks/summary.js",
                  "examples/check-run.json", "schemas/check-run.schema.json",
-                 "docs/check-evidence.md", "docs/development-plan.md", "docs/development-catalog.csv",
+                 "docs/check-evidence.md", "docs/check-comparison.md", "docs/development-plan.md", "docs/development-catalog.csv",
                  "docs/development-evidence-w1.md",
                  "docs/decisions/0001-import-only-check-evidence.md", "docs/decisions/0002-import-only-check-boundary.md",
                  "assets/logo.svg", "assets/banner.svg", "assets/review-desk.png",

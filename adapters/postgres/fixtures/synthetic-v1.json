@@ -1,0 +1,1752 @@
+{
+  "catalog": {
+    "indexes": [
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "dup_a",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "dup_b",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "reverse_order",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "different_sort",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "first",
+            "opclass_id": "int8_ops",
+            "order": "desc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "partial",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": "active_predicate",
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "expression",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "normalized_expression",
+            "kind": "expression",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "included",
+        "includes": [
+          "extra_field"
+        ],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "other_opclass",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "example_operator_class",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "other_collation",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": "example_collation",
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "different_options",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "different_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "unique_plain",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": true,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "unique_nulls",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": true,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "assets",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": true,
+        "valid": true
+      },
+      {
+        "constraint": "unique",
+        "definition_complete": true,
+        "id": "constraint_owned",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "protected",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": true,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "constraint_peer",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "protected",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": true,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "invalid_index",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "invalid_relation",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": false
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "invalid_peer",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "invalid_relation",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "short_observation",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "new_table",
+        "stats": {
+          "aligned": true,
+          "scans": 0,
+          "window_seconds": 10
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "uncertain_stats",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "unknown_window",
+        "stats": {
+          "aligned": false,
+          "scans": 0,
+          "window_seconds": null
+        },
+        "unique": false,
+        "valid": true
+      },
+      {
+        "constraint": "none",
+        "definition_complete": true,
+        "id": "active_reads",
+        "includes": [],
+        "keys": [
+          {
+            "collation_id": null,
+            "identity": "company",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          },
+          {
+            "collation_id": null,
+            "identity": "asset",
+            "kind": "column",
+            "nulls": "last",
+            "opclass_id": "int8_ops",
+            "order": "asc"
+          }
+        ],
+        "live": true,
+        "method": "btree",
+        "nulls_not_distinct": false,
+        "options_id": "default_opts",
+        "predicate_id": null,
+        "ready": true,
+        "relation_id": "active_table",
+        "stats": {
+          "aligned": true,
+          "scans": 25,
+          "window_seconds": 604800
+        },
+        "unique": false,
+        "valid": true
+      }
+    ],
+    "min_window_seconds": 604800,
+    "normalization": "opaque-catalog-v1",
+    "server_major": 16
+  },
+  "plans": [
+    {
+      "divergence_ratio": 10,
+      "id": "estimate_only",
+      "min_row_difference": 100,
+      "mode": "estimated",
+      "root": {
+        "Actual Loops": null,
+        "Actual Rows": null,
+        "Node Type": "Seq Scan",
+        "Plan Rows": 10000,
+        "Plans": []
+      }
+    },
+    {
+      "divergence_ratio": 10,
+      "id": "measured_example",
+      "min_row_difference": 100,
+      "mode": "observed",
+      "root": {
+        "Actual Loops": 1,
+        "Actual Rows": 1000,
+        "Node Type": "Nested Loop",
+        "Plan Rows": 1,
+        "Plans": [
+          {
+            "Actual Loops": 100,
+            "Actual Rows": 25,
+            "Node Type": "Index Scan",
+            "Plan Rows": 25,
+            "Plans": []
+          },
+          {
+            "Actual Loops": 0,
+            "Actual Rows": 0,
+            "Node Type": "Seq Scan",
+            "Plan Rows": 300,
+            "Plans": []
+          },
+          {
+            "Actual Loops": 1,
+            "Actual Rows": 151,
+            "Node Type": "Seq Scan",
+            "Plan Rows": 150,
+            "Plans": []
+          }
+        ]
+      }
+    }
+  ],
+  "schema_version": 1,
+  "source": "synthetic",
+  "traces": [
+    {
+      "context_id": "synthetic_profile_v1",
+      "id": "repeated",
+      "large_rows": 60,
+      "policy": {
+        "min_growth_per_row": 0.8,
+        "min_large_calls": 20,
+        "min_replicates": 2,
+        "min_row_delta": 50
+      },
+      "requests": [
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "repeated_r10_1",
+          "queries": [
+            {
+              "invocation_id": "repeated_r10_1_q0",
+              "query_id": "list_base",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q1",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q2",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q3",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q4",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q5",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q6",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q7",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q8",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q9",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            },
+            {
+              "invocation_id": "repeated_r10_1_q10",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_1"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 10,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "repeated_r10_2",
+          "queries": [
+            {
+              "invocation_id": "repeated_r10_2_q0",
+              "query_id": "list_base",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q1",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q2",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q3",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q4",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q5",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q6",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q7",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q8",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q9",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            },
+            {
+              "invocation_id": "repeated_r10_2_q10",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r10_2"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 10,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "repeated_r60_1",
+          "queries": [
+            {
+              "invocation_id": "repeated_r60_1_q0",
+              "query_id": "list_base",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q1",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q2",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q3",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q4",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q5",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q6",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q7",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q8",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q9",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q10",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q11",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q12",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q13",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q14",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q15",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q16",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q17",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q18",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q19",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q20",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q21",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q22",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q23",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q24",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q25",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q26",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q27",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q28",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q29",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q30",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q31",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q32",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q33",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q34",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q35",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q36",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q37",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q38",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q39",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q40",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q41",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q42",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q43",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q44",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q45",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q46",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q47",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q48",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q49",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q50",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q51",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q52",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q53",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q54",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q55",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q56",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q57",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q58",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q59",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            },
+            {
+              "invocation_id": "repeated_r60_1_q60",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_1"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 60,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "repeated_r60_2",
+          "queries": [
+            {
+              "invocation_id": "repeated_r60_2_q0",
+              "query_id": "list_base",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q1",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q2",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q3",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q4",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q5",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q6",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q7",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q8",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q9",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q10",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q11",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q12",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q13",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q14",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q15",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q16",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q17",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q18",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q19",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q20",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q21",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q22",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q23",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q24",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q25",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q26",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q27",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q28",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q29",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q30",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q31",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q32",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q33",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q34",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q35",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q36",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q37",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q38",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q39",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q40",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q41",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q42",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q43",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q44",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q45",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q46",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q47",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q48",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q49",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q50",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q51",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q52",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q53",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q54",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q55",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q56",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q57",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q58",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q59",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            },
+            {
+              "invocation_id": "repeated_r60_2_q60",
+              "query_id": "detail_lookup",
+              "request_id": "repeated_r60_2"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 60,
+          "success": true
+        }
+      ],
+      "route_id": "assets_list",
+      "small_rows": 10
+    },
+    {
+      "context_id": "synthetic_profile_v1",
+      "id": "constant",
+      "large_rows": 60,
+      "policy": {
+        "min_growth_per_row": 0.8,
+        "min_large_calls": 20,
+        "min_replicates": 2,
+        "min_row_delta": 50
+      },
+      "requests": [
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "constant_r10_1",
+          "queries": [
+            {
+              "invocation_id": "constant_r10_1_q0",
+              "query_id": "list_base",
+              "request_id": "constant_r10_1"
+            },
+            {
+              "invocation_id": "constant_r10_1_q1",
+              "query_id": "detail_lookup",
+              "request_id": "constant_r10_1"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 10,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "constant_r10_2",
+          "queries": [
+            {
+              "invocation_id": "constant_r10_2_q0",
+              "query_id": "list_base",
+              "request_id": "constant_r10_2"
+            },
+            {
+              "invocation_id": "constant_r10_2_q1",
+              "query_id": "detail_lookup",
+              "request_id": "constant_r10_2"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 10,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "constant_r60_1",
+          "queries": [
+            {
+              "invocation_id": "constant_r60_1_q0",
+              "query_id": "list_base",
+              "request_id": "constant_r60_1"
+            },
+            {
+              "invocation_id": "constant_r60_1_q1",
+              "query_id": "detail_lookup",
+              "request_id": "constant_r60_1"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 60,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "constant_r60_2",
+          "queries": [
+            {
+              "invocation_id": "constant_r60_2_q0",
+              "query_id": "list_base",
+              "request_id": "constant_r60_2"
+            },
+            {
+              "invocation_id": "constant_r60_2_q1",
+              "query_id": "detail_lookup",
+              "request_id": "constant_r60_2"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 60,
+          "success": true
+        }
+      ],
+      "route_id": "assets_list",
+      "small_rows": 10
+    },
+    {
+      "context_id": "synthetic_profile_v1",
+      "id": "bad_correlation",
+      "large_rows": 60,
+      "policy": {
+        "min_growth_per_row": 0.8,
+        "min_large_calls": 20,
+        "min_replicates": 2,
+        "min_row_delta": 50
+      },
+      "requests": [
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "bad_correlation_r10_1",
+          "queries": [
+            {
+              "invocation_id": "bad_correlation_r10_1_q0",
+              "query_id": "list_base",
+              "request_id": "unrelated_request"
+            },
+            {
+              "invocation_id": "bad_correlation_r10_1_q1",
+              "query_id": "detail_lookup",
+              "request_id": "bad_correlation_r10_1"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 10,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "bad_correlation_r10_2",
+          "queries": [
+            {
+              "invocation_id": "bad_correlation_r10_2_q0",
+              "query_id": "list_base",
+              "request_id": "bad_correlation_r10_2"
+            },
+            {
+              "invocation_id": "bad_correlation_r10_2_q1",
+              "query_id": "detail_lookup",
+              "request_id": "bad_correlation_r10_2"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 10,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "bad_correlation_r60_1",
+          "queries": [
+            {
+              "invocation_id": "bad_correlation_r60_1_q0",
+              "query_id": "list_base",
+              "request_id": "bad_correlation_r60_1"
+            },
+            {
+              "invocation_id": "bad_correlation_r60_1_q1",
+              "query_id": "detail_lookup",
+              "request_id": "bad_correlation_r60_1"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 60,
+          "success": true
+        },
+        {
+          "complete": true,
+          "context_id": "synthetic_profile_v1",
+          "id": "bad_correlation_r60_2",
+          "queries": [
+            {
+              "invocation_id": "bad_correlation_r60_2_q0",
+              "query_id": "list_base",
+              "request_id": "bad_correlation_r60_2"
+            },
+            {
+              "invocation_id": "bad_correlation_r60_2_q1",
+              "query_id": "detail_lookup",
+              "request_id": "bad_correlation_r60_2"
+            }
+          ],
+          "route_id": "assets_list",
+          "rows_returned": 60,
+          "success": true
+        }
+      ],
+      "route_id": "assets_list",
+      "small_rows": 10
+    }
+  ]
+}
