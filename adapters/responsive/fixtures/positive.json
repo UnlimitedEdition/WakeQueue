@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "policy": {
+    "document_overflow_tolerance_px": 1,
+    "primary_clip_tolerance_px": 0,
+    "minimum_touch_width_px": 44,
+    "minimum_touch_height_px": 44
+  },
+  "expected": [
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 320,
+      "height_px": 844,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 360,
+      "height_px": 844,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 390,
+      "height_px": 844,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 768,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1024,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1280,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1440,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1920,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 2560,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 3440,
+      "height_px": 900,
+      "required": false,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 3840,
+      "height_px": 900,
+      "required": false,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    }
+  ],
+  "observations": [
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 320,
+      "height_px": 844,
+      "capture": "recorded",
+      "viewport_width_px": 320,
+      "viewport_height_px": 844,
+      "document_client_width_px": 308,
+      "document_scroll_width_px": 308,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 360,
+      "height_px": 844,
+      "capture": "recorded",
+      "viewport_width_px": 360,
+      "viewport_height_px": 844,
+      "document_client_width_px": 348,
+      "document_scroll_width_px": 348,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 390,
+      "height_px": 844,
+      "capture": "recorded",
+      "viewport_width_px": 390,
+      "viewport_height_px": 844,
+      "document_client_width_px": 378,
+      "document_scroll_width_px": 378,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 768,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 768,
+      "viewport_height_px": 900,
+      "document_client_width_px": 756,
+      "document_scroll_width_px": 756,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1024,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 1024,
+      "viewport_height_px": 900,
+      "document_client_width_px": 1012,
+      "document_scroll_width_px": 1012,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1280,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 1280,
+      "viewport_height_px": 900,
+      "document_client_width_px": 1268,
+      "document_scroll_width_px": 1268,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1440,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 1440,
+      "viewport_height_px": 900,
+      "document_client_width_px": 1428,
+      "document_scroll_width_px": 1428,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 1920,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 1920,
+      "viewport_height_px": 900,
+      "document_client_width_px": 1908,
+      "document_scroll_width_px": 1908,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 2560,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 2560,
+      "viewport_height_px": 900,
+      "document_client_width_px": 2548,
+      "document_scroll_width_px": 2548,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 3440,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 3440,
+      "viewport_height_px": 900,
+      "document_client_width_px": 3428,
+      "document_scroll_width_px": 3428,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 3840,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 3840,
+      "viewport_height_px": 900,
+      "document_client_width_px": 3828,
+      "document_scroll_width_px": 3828,
+      "primary_action": {
+        "visible": true,
+        "clipped": false,
+        "obstructed": false,
+        "rectangle": {
+          "x_px": 20.25,
+          "y_px": 100,
+          "width_px": 126,
+          "height_px": 48
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 44,
+          "height_px": 44
+        },
+        {
+          "ordinal": 2,
+          "width_px": 52,
+          "height_px": 48
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "intentional",
+          "client_width_px": 180,
+          "scroll_width_px": 360
+        }
+      ],
+      "sticky_overlap": false
+    }
+  ]
+}

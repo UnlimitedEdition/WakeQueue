@@ -6,7 +6,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 5,Migration compatibility,B,W3,91;92;94,91,planned
 6,Backup and isolated restore,B,W3,91;92;94,47;91,planned
 7,Lock and transaction analysis,B,W3,91;92;94,,planned
-8,Database growth,B,W3,91;92;94,,planned
+8,Database growth,B,W3,91;92;94,,partial
 9,API contracts,C,W2,81;84;85;87;89;106;105;107,84;91;94,partial
 10,Server input validation,C,W2,81;84;85;87;89;106;105;107,,planned
 11,Role authorization,C,W2,81;84;85;87;89;106;105;107,,planned
@@ -16,7 +16,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 15,Dependency failure resilience,C,W3,91;92;94,,planned
 16,Bounded load testing,C,W3,91;92;94,91;105,planned
 17,Route coverage,E,W3,91;92;94,85;91;105,planned
-18,Responsive coverage,E,W3,91;92;94,,planned
+18,Responsive coverage,E,W3,91;92;94,,partial
 19,Visual regressions,E,W3,91;92;94,,planned
 20,Accessibility checks,E,W3,91;92;94,,planned
 21,Console and link checks,E,W3,91;92;94,,planned
@@ -29,12 +29,12 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 28,Complexity metrics,F,W3,91;92;94,,planned
 29,Architecture boundaries,F,W3,91;92;94,85,planned
 30,Code coverage,F,W3,91;92;94,84;85,partial
-31,Distribution licenses,D,W3,91;92;94,,planned
-32,Documentation verification,F,W3,91;92;94,,planned
+31,Distribution licenses,D,W3,91;92;94,,partial
+32,Documentation verification,F,W3,91;92;94,,partial
 33,Model comparison,A,W4,91;92;94,87;88,planned
 34,Implementation language comparison,A,W4,91;92;94,,planned
 35,Development costs,A,W4,91;92;94,,planned
-36,Technical debt triage,A,W4,91;92;94,,planned
+36,Technical debt triage,A,W4,91;92;94,,partial
 37,Deferred retry recommendations,A,W4,91;92;94,89;102,planned
 38,Independent review evidence,A,W4,91;92;94,,planned
 39,Performance across revisions,A,W4,91;92;94,,planned
@@ -93,7 +93,7 @@ id,title,owner,wave,wave_gate_ids,collaboration_ids,status
 92,Request to SQL correlation,B,W2,81;84;85;87;89;106;105;107,9;91,partial
 93,Reconciliation across ledgers,B,W3,91;92;94,59;91,planned
 94,Side effect accounting,C,W2,81;84;85;87;89;106;105;107,91,partial
-95,Scheduled job omissions,C,W4,91;92;94,96,planned
+95,Scheduled job omissions,C,W4,91;92;94,96,partial
 96,Controlled time boundaries,C,W3,91;92;94,,partial
 97,Queue progress,C,W4,91;92;94,15;96,planned
 98,Out of order events,C,W4,91;92;94,13,planned

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "files": [
+    "docs/target.txt",
+    "docs/index.md"
+  ],
+  "documents": [
+    {
+      "path": "docs/index.md",
+      "markdown": "- [Target 1](target.txt)\n- [Target 2](target.txt)\n- [Target 3](target.txt)\n- [Target 4](target.txt)\n- [Target 5](target.txt)\n- [Target 6](target.txt)\n- [Target 7](target.txt)\n- [Target 8](target.txt)\n- [Target 9](target.txt)\n- [Target 10](target.txt)\n- [Target 11](target.txt)\n- [Target 12](target.txt)\n- [Target 13](target.txt)\n- [Target 14](target.txt)\n- [Target 15](target.txt)\n- [Target 16](target.txt)\n- [Target 17](target.txt)\n- [Target 18](target.txt)\n- [Target 19](target.txt)\n- [Target 20](target.txt)\n- [Target 21](target.txt)\n- [Target 22](target.txt)\n- [Target 23](target.txt)\n- [Target 24](target.txt)\n- [Target 25](target.txt)\n- [Target 26](target.txt)\n- [Target 27](target.txt)\n- [Target 28](target.txt)\n- [Target 29](target.txt)\n- [Target 30](target.txt)\n- [Target 31](target.txt)\n- [Target 32](target.txt)\n- [Target 33](target.txt)\n- [Target 34](target.txt)\n- [Target 35](target.txt)\n- [Target 36](target.txt)\n- [Target 37](target.txt)\n- [Target 38](target.txt)\n- [Target 39](target.txt)\n- [Target 40](target.txt)\n- [Target 41](target.txt)\n- [Target 42](target.txt)\n- [Target 43](target.txt)\n- [Target 44](target.txt)\n- [Target 45](target.txt)\n- [Target 46](target.txt)\n- [Target 47](target.txt)\n- [Target 48](target.txt)\n- [Target 49](target.txt)\n- [Target 50](target.txt)\n- [Target 51](target.txt)\n- [Target 52](target.txt)\n- [Target 53](target.txt)\n- [Target 54](target.txt)\n- [Target 55](target.txt)\n- [Target 56](target.txt)\n- [Target 57](target.txt)\n- [Target 58](target.txt)\n- [Target 59](target.txt)\n- [Target 60](target.txt)\n- [Target 61](target.txt)\n- [Target 62](target.txt)\n- [Target 63](target.txt)\n- [Target 64](target.txt)\n- [Target 65](target.txt)\n- [Target 66](target.txt)\n- [Target 67](target.txt)\n- [Target 68](target.txt)\n- [Target 69](target.txt)\n- [Target 70](target.txt)\n- [Target 71](target.txt)\n- [Target 72](target.txt)\n- [Target 73](target.txt)\n- [Target 74](target.txt)\n- [Target 75](target.txt)\n- [Target 76](target.txt)\n- [Target 77](target.txt)\n- [Target 78](target.txt)\n- [Target 79](target.txt)\n- [Target 80](target.txt)"
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 //! Import-only file boundary for check reports. No commands, network or queue writes.
 use crate::check_comparison::{compare_declared, CheckComparison};
 use crate::checks::{evaluate_run, parse_run, CheckRun, CheckSummary};
+use crate::debt_triage::{evaluate_triage, parse_triage_manifest, TriageSummary, MAX_TRIAGE_BYTES};
 use crate::dependency_graph::{
     analyze_dependency_graph, parse_dependency_manifest, DependencySummary, MAX_DEPENDENCY_BYTES,
 };
@@ -49,6 +50,15 @@ pub fn import_freshness(path: &Path) -> Result<FreshnessSummary> {
         evaluate_freshness(&parse_freshness_manifest(&bytes)?)
     };
     operation().map_err(|_| anyhow::anyhow!("invalid or unreadable freshness manifest"))
+}
+
+/// Rank explicitly declared work for human triage, never for automatic execution.
+pub fn import_triage(path: &Path) -> Result<TriageSummary> {
+    let operation = || -> Result<TriageSummary> {
+        let bytes = read_bounded(path, MAX_TRIAGE_BYTES as u64)?;
+        evaluate_triage(&parse_triage_manifest(&bytes)?)
+    };
+    operation().map_err(|_| anyhow::anyhow!("invalid or unreadable triage manifest"))
 }
 
 fn load(path: &Path) -> Result<CheckRun> {

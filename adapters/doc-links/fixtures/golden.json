@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "files": [
+    "README.md",
+    "docs/guide.md",
+    "docs/missing-snapshot.md",
+    "docs/complex.markdown",
+    "assets/chart.svg",
+    "LICENSE"
+  ],
+  "documents": [
+    {
+      "path": "README.md",
+      "markdown": "# Synthetic project\n[Guide](docs/guide.md) [License](LICENSE)\n[Missing](docs/absent.md)\n[Outside](../private.md)\n[External](https://example.test/reference)\n[Anchor](docs/guide.md#intro)\n[Directory](docs/)\n[Encoded](docs/my%20guide.md)\n[Omitted snapshot](docs/missing-snapshot.md)\n```text\n[not a link](fake-target.md)\n```\nExample `[not a link](ignore.md)`"
+    },
+    {
+      "path": "docs/guide.md",
+      "markdown": "# Guide\n[Home](../README.md)\n[Image file](../assets/chart.svg)\n[Current](./guide.md)\n[Root escape](../../not-allowed.md)\n[Wrong case](Guide.md)"
+    },
+    {
+      "path": "docs/complex.markdown",
+      "markdown": "[Ordinary](guide.md)\n[Reference][key]\n\n[key]: guide.md"
+    }
+  ]
+}

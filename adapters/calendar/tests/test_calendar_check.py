@@ -1,12 +1,13 @@
 """Historical synthetic calendar examples and bounded private reports."""
 from copy import deepcopy
+from datetime import timezone
 import json
 from pathlib import Path
 import subprocess
 import sys
 import unittest
 from unittest.mock import patch
-from zoneinfo import ZoneInfoNotFoundError
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
@@ -18,6 +19,20 @@ def encode(value):
     return json.dumps(value,sort_keys=True).encode()
 
 
+def zone_available(name):
+    """Probe only the supplied local timezone database."""
+    try:
+        ZoneInfo(name)
+    except (ZoneInfoNotFoundError, OSError, ValueError):
+        return False
+    return True
+
+
+def utc_reference_zone(name):
+    """Test-only UTC arithmetic reference, never a runtime fallback."""
+    return timezone.utc if name == 'UTC' else ZoneInfo(name)
+
+
 class CalendarTests(unittest.TestCase):
     def setUp(self):
         self.data=fixtures.manifest()
@@ -25,6 +40,32 @@ class CalendarTests(unittest.TestCase):
         self.cases={c['case_id']:c for c in self.data['cases']}
         self.base={'schema_version':1,'schedules':[deepcopy(self.data['schedules'][0])],
                    'cases':[deepcopy(self.data['cases'][0])]}
+        self.utc_base={'schema_version':1,'schedules':[deepcopy(self.schedules['utc-daily'])],
+                       'cases':[deepcopy(self.cases['utc-anchor-excluded'])]}
+        self.available_zones={name:zone_available(name) for name in
+                              ('UTC','Europe/Belgrade','America/New_York')}
+        # On installations without even the UTC ZoneInfo file we can still
+        # exercise Gregorian/UTC arithmetic against the built-in UTC tzinfo.
+        # The full real-zone fixture is separately skipped and the missing
+        # runtime data path is checked unmocked below.
+        if not self.available_zones['UTC']:
+            reference=patch('calendar_check.ZoneInfo',side_effect=utc_reference_zone)
+            reference.start()
+            self.addCleanup(reference.stop)
+
+    def require_zone_data(self, *names):
+        if any(not self.available_zones[name] for name in names):
+            self.skipTest('required local ZoneInfo test data unavailable')
+
+    def wrong_expected_manifest(self):
+        if self.available_zones['Europe/Belgrade']:
+            return json.loads((ROOT/'fixtures/wrong-expected.json').read_bytes())
+        # The discrepancy and report tests do not require named-zone rules.
+        # Use a coherent but wrong independent UTC expectation when absent.
+        value=deepcopy(self.utc_base)
+        value['cases'][0]['expected']=fixtures.occurrence(
+            '2025-01-01T00:01:00Z','2025-01-01T00:01:00',0)
+        return value
 
     def case_result(self, name):
         case=self.cases[name]
@@ -33,6 +74,7 @@ class CalendarTests(unittest.TestCase):
     def test_independent_known_fixture(self):
         data=(ROOT/'fixtures/known-cases.json').read_bytes()
         self.assertEqual(json.loads(data),self.data)
+        self.require_zone_data('UTC','Europe/Belgrade','America/New_York')
         result=app.evaluate(data)
         self.assertEqual(result['verdict'],'pass')
         self.assertEqual(result['case_counts'],{'pass':25,'fail':0,'indeterminate':0,'blocked':0})
@@ -40,15 +82,20 @@ class CalendarTests(unittest.TestCase):
     def test_individual_expected_values(self):
         for case in self.data['cases']:
             with self.subTest(case=case['case_id']):
+                zone=self.schedules[case['schedule_id']]['timezone']
+                if zone != 'UTC':
+                    self.require_zone_data(zone)
                 self.assertEqual(self.case_result(case['case_id']),case['expected'])
 
     def test_wall_clock_days_23_and_25_utc_hours(self):
+        self.require_zone_data('Europe/Belgrade')
         for name,hours in [('spring-day-23-hours',23),('autumn-day-25-hours',25)]:
             anchor=app.date_stamp(self.cases[name]['anchor_utc'],True)
             result=app.date_stamp(self.case_result(name)['utc'],True)
             self.assertEqual((result-anchor).days*24+(result-anchor).seconds//3600,hours)
 
     def test_ambiguous_instants_and_fold(self):
+        self.require_zone_data('Europe/Belgrade')
         a=self.case_result('autumn-earlier-fold');b=self.case_result('autumn-later-fold')
         self.assertEqual(a['local'],b['local'])
         self.assertEqual((a['fold'],b['fold']),(0,1))
@@ -56,11 +103,13 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(self.case_result('autumn-reject-fold')['reason'],'ambiguous_local_time')
 
     def test_gap_does_not_shift_implicitly(self):
+        self.require_zone_data('Europe/Belgrade')
         self.assertEqual(self.case_result('spring-gap-skip')['local'],'2024-04-01T02:30:00')
         self.assertEqual(self.case_result('spring-gap-reject')['reason'],'nonexistent_local_time')
         self.assertEqual(self.case_result('past-spring-gap')['local'],'2024-04-01T02:30:00')
 
     def test_anchor_between_folds_respects_nominal_choice(self):
+        self.require_zone_data('Europe/Belgrade')
         self.assertEqual(self.case_result('earlier-already-past')['local'],'2024-10-28T02:30:00')
         self.assertEqual(self.case_result('later-still-upcoming')['fold'],1)
         self.assertEqual(self.case_result('reject-between-folds')['reason'],'ambiguous_local_time')
@@ -86,9 +135,19 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(report['case_counts']['blocked'],1)
         self.assertEqual(report['findings'][0]['codes'],['timezone_data_unavailable'])
         with patch('calendar_check.ZoneInfo',side_effect=ZoneInfoNotFoundError('synthetic-private-marker')):
-            blocked=app.evaluate(encode(self.base))
-        self.assertEqual(blocked['case_counts']['blocked'],1)
-        self.assertNotIn('synthetic-private-marker',json.dumps(blocked))
+            for base in (self.base,self.utc_base):
+                blocked=app.evaluate(encode(base))
+                self.assertEqual(blocked['case_counts']['blocked'],1)
+                self.assertEqual(blocked['findings'][0]['codes'],['timezone_data_unavailable'])
+                self.assertNotIn('synthetic-private-marker',json.dumps(blocked))
+        # Explicitly check real unavailable local UTC if the installation
+        # lacks it, without the test-only reference used for arithmetic.
+        if not self.available_zones['UTC']:
+            with patch('calendar_check.ZoneInfo',ZoneInfo):
+                actual=app.evaluate(encode(self.utc_base))
+            self.assertEqual(actual['verdict'],'indeterminate')
+            self.assertEqual(actual['case_counts']['blocked'],1)
+            self.assertEqual(actual['findings'][0]['codes'],['timezone_data_unavailable'])
 
     def test_duplicate_schedule_ids_rejected_even_identical(self):
         value=deepcopy(self.base);value['schedules'].append(deepcopy(value['schedules'][0]))
@@ -130,7 +189,7 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(app.evaluate(encode(value))['findings'][0]['codes'],['expected_occurrence_not_after_anchor'])
 
     def test_wrong_coherent_expected_time_detected(self):
-        report=app.evaluate((ROOT/'fixtures/wrong-expected.json').read_bytes())
+        report=app.evaluate(encode(self.wrong_expected_manifest()))
         self.assertEqual(report['verdict'],'fail')
         self.assertEqual(report['findings'],[{'case':1,'verdict':'fail','codes':['local_mismatch','utc_mismatch']}])
 
@@ -153,16 +212,20 @@ class CalendarTests(unittest.TestCase):
             with self.subTest(code=code): self.assertEqual(app.evaluate(raw)['reason_code'],code)
 
     def test_private_metadata_and_raw_times_not_echoed(self):
-        value=deepcopy(self.base);s=value['schedules'][0];c=value['cases'][0]
+        wrong=self.wrong_expected_manifest()
+        c=deepcopy(wrong['cases'][0])
+        s=deepcopy(next(schedule for schedule in wrong['schedules']
+                        if schedule['schedule_id']==c['schedule_id']))
+        value={'schema_version':1,'schedules':[s],'cases':[c]}
         s['schedule_id']='synthetic-private-schedule';c['schedule_id']=s['schedule_id'];c['case_id']='synthetic-private-case'
-        c['expected']=fixtures.occurrence('2024-03-31T10:01:00Z','2024-03-31T12:01:00',7200)
         report=json.dumps(app.evaluate(encode(value)))
-        for marker in ('synthetic-private','Europe/Belgrade','2024-','12:01:00','10:01:00'):
+        for marker in ('synthetic-private','Europe/Belgrade','UTC','2024-','2025-',
+                       '12:01:00','10:01:00','00:01:00'):
             self.assertNotIn(marker,report)
         self.assertEqual(json.loads(report)['verdict'],'fail')
 
     def test_partial_report_keeps_definite_discrepancy(self):
-        mixed=json.loads((ROOT/'fixtures/wrong-expected.json').read_bytes()); missing=deepcopy(mixed['cases'][0])
+        mixed=self.wrong_expected_manifest(); missing=deepcopy(mixed['cases'][0])
         missing['case_id']='missing-case';missing['schedule_id']='unknown'
         mixed['cases'].append(missing)
         report=app.evaluate(encode(mixed))
@@ -170,13 +233,23 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(report['case_counts']['indeterminate'],1)
 
     def test_cli_errors_do_not_echo_and_exit0_only_evaluation(self):
-        args=[sys.executable,'-B',str(ROOT/'calendar_check.py')]
+        args=[sys.executable,'-B']
+        if sys.flags.no_site:
+            args.append('-S')
+        args.append(str(ROOT/'calendar_check.py'))
         result=subprocess.run(args+['PRIVATE-ARG'],capture_output=True,timeout=5)
         self.assertEqual(result.returncode,2);self.assertNotIn(b'PRIVATE-ARG',result.stdout+result.stderr)
         result=subprocess.run(args,input=b'{"PRIVATE-UNFINISHED',capture_output=True,timeout=5)
         self.assertEqual(result.returncode,1);self.assertNotIn(b'PRIVATE-UNFINISHED',result.stdout+result.stderr)
         result=subprocess.run(args,input=(ROOT/'fixtures/wrong-expected.json').read_bytes(),capture_output=True,timeout=5)
-        self.assertEqual(result.returncode,0);self.assertEqual(json.loads(result.stdout)['verdict'],'fail')
+        self.assertEqual(result.returncode,0)
+        report=json.loads(result.stdout)
+        if self.available_zones['Europe/Belgrade']:
+            self.assertEqual(report['verdict'],'fail')
+        else:
+            self.assertEqual(report['verdict'],'indeterminate')
+            self.assertEqual(report['case_counts']['blocked'],1)
+            self.assertEqual(report['findings'][0]['codes'],['timezone_data_unavailable'])
 
 
 if __name__=='__main__':

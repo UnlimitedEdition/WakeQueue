@@ -19,8 +19,17 @@ python3 -B -m unittest discover -s tests -v
 The historical 2024 DST examples require local `Europe/Belgrade`,
 `America/New_York` and `UTC` ZoneInfo data. If a requested zone is not locally
 available, that case is `blocked` with `timezone_data_unavailable`; there is
-no fallback, download, or conversion using a guessed offset. Record the
-actual local tzdata version for independent future comparisons where possible;
+no runtime fallback, download, or conversion using a guessed offset. Some
+Windows Python installations have no local IANA data, including the `UTC`
+ZoneInfo file. The unit suite probes the three required zone names locally
+and explicitly skips tests/subtests whose named-zone assertions cannot be
+checked, including the complete real-zone fixture. UTC-only arithmetic is
+still checked using the built-in `datetime.timezone.utc` reference in tests
+if the `UTC` ZoneInfo file itself is absent. This test-only substitution is
+not a runtime fallback or evidence of real timezone data; separate tests
+always check that missing zones produce `blocked`. A suite with skips is
+incomplete, not a passing release gate. No installation is attempted.
+Record the actual local tzdata version for independent future comparisons where possible;
 this prototype does not attest its version or correctness. Timezone data can
 change, especially for future dates. Historical and Gregorian synthetic
 controls are not promises about future government time rules.

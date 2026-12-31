@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "source_kind": "synthetic",
+  "inventory": {
+    "schema_version": 1,
+    "completeness": "declared_complete",
+    "components": [
+      {
+        "name": "demo-core",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "license_expression": "Demo-License-A",
+        "license_choice": null,
+        "notice_required": true
+      },
+      {
+        "name": "demo-font",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "font",
+        "license_expression": "Demo-License-A OR Demo-License-B",
+        "license_choice": "Demo-License-B",
+        "notice_required": true
+      },
+      {
+        "name": "demo-image",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "image",
+        "license_expression": "Demo-License-A OR Demo-License-B",
+        "license_choice": null,
+        "notice_required": true
+      },
+      {
+        "name": "demo-audio",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "audio",
+        "license_expression": null,
+        "license_choice": null,
+        "notice_required": null
+      },
+      {
+        "name": "demo-tool",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "tool",
+        "license_expression": "Demo-License-A AND Demo-License-B",
+        "license_choice": "Demo-License-A",
+        "notice_required": true
+      },
+      {
+        "name": "demo-data",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "data",
+        "license_expression": "Demo-License-B",
+        "license_choice": "Demo-License-A",
+        "notice_required": false
+      },
+      {
+        "name": "demo-lib",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": "origin-expected",
+        "asset_kind": null,
+        "license_expression": "Demo-License-A",
+        "license_choice": null,
+        "notice_required": true
+      },
+      {
+        "name": "demo-lib2",
+        "version": "1.0.0",
+        "supplier": "declared-supplier",
+        "source": null,
+        "asset_kind": null,
+        "license_expression": "Demo-License-A",
+        "license_choice": null,
+        "notice_required": true
+      },
+      {
+        "name": "demo-lib3",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "license_expression": "Demo-License-A",
+        "license_choice": null,
+        "notice_required": true
+      },
+      {
+        "name": "demo-lib4",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "license_expression": "NOASSERTION",
+        "license_choice": null,
+        "notice_required": false
+      },
+      {
+        "name": "demo-lib5",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": "correct",
+        "asset_kind": null,
+        "license_expression": "Demo-License-A",
+        "license_choice": null,
+        "notice_required": true
+      }
+    ]
+  },
+  "notices": {
+    "schema_version": 1,
+    "completeness": "declared_complete",
+    "records": [
+      {
+        "name": "demo-core",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-image",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "image",
+        "digest": null
+      },
+      {
+        "name": "demo-tool",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "tool",
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-lib",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": "origin-different",
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-lib2",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-lib3",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-lib3",
+        "version": "1.0.0",
+        "supplier": "maybe",
+        "source": null,
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-lib5",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": "different",
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-lib5",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": "correct",
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-orphan",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": null,
+        "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "demo-data",
+        "version": "1.0.0",
+        "supplier": null,
+        "source": null,
+        "asset_kind": "data",
+        "digest": null
+      }
+    ]
+  }
+}

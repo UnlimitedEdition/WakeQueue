@@ -20,6 +20,11 @@ laboratory remain separate work.
 | [calendar](calendar/README.md) | declared recurrence and time-zone arithmetic | no actual job scheduling or frozen time-zone database |
 | [data-quality](data-quality/README.md) | declared normalized-row and import policy evaluation | no live DB/import, schema inference or mutation |
 | [seo](seo/README.md) | technical crawl metadata and SSR/rendered snapshot comparison | no browser, crawler, HTTP header or index verification |
+| [db-growth](db-growth/README.md) | adjacent declared table/index size observations | no DB connection, telemetry or forecast |
+| [job-observation](job-observation/README.md) | expected job occurrences versus declared capture windows | no actual jobs, cron or observed live log |
+| [doc-links](doc-links/README.md) | relative Markdown links within a declared tree | no target filesystem reads, URLs, snippet execution or full Markdown grammar |
+| [license-inventory](license-inventory/README.md) | declared component/notice consistency | no SPDX validation or legal/redistribution approval |
+| [responsive](responsive/README.md) | declared viewport/overflow/touch/sticky measurements | no actual browser or every-width coverage claim |
 
 The [synthetic demo pack](demo-pack/README.md) runs a fixed set of known
 reviewed source scripts and bundled fixtures (with exact digests). It is not

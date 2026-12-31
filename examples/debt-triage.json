@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "evaluation_date": "2026-12-31",
+  "tasks": [
+    {"id": "urgent-review", "risk": "high", "status": "blocked", "urgency": "routine", "deadline": null, "impact": null, "blocking_dependencies": ["other-task"]},
+    {"id": "other-task", "risk": "low", "status": "open", "urgency": "soon", "deadline": "2027-01-10", "impact": "medium", "blocking_dependencies": []}
+  ]
+}

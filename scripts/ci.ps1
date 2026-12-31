@@ -1,5 +1,7 @@
 # Manual equivalent of ci.sh for a Windows PowerShell or pwsh terminal.
 $ErrorActionPreference = "Stop"
+# An expected native exit 2 is handled explicitly below, including in PowerShell 7.
+$PSNativeCommandUseErrorActionPreference = $false
 Set-StrictMode -Version Latest
 function Invoke-Checked([string]$Program, [string[]]$Arguments) {
     & $Program @Arguments
@@ -8,6 +10,7 @@ function Invoke-Checked([string]$Program, [string[]]$Arguments) {
 Push-Location (Join-Path $PSScriptRoot "..")
 $scratch = $null
 $conformanceIncomplete = $false
+$offlineAdaptersIncomplete = $false
 try {
     $workflows = ".github/workflows"
     if ((Test-Path $workflows) -and (Get-ChildItem $workflows -File -Recurse |
@@ -26,7 +29,14 @@ try {
     Invoke-Checked "cargo" @("test", "--workspace", "--locked", "--all-targets")
     Invoke-Checked "cargo" @("test", "--workspace", "--locked", "--doc")
     Invoke-Checked $python ($pythonArgs + @("-B", "scripts/check_development_catalog.py"))
-    Invoke-Checked $python ($pythonArgs + @("-B", "scripts/check_offline_adapters.py"))
+    $adapterArgs = $pythonArgs + @("-B", "scripts/check_offline_adapters.py")
+    & $python @adapterArgs
+    if ($LASTEXITCODE -eq 2) {
+        $offlineAdaptersIncomplete = $true
+        Write-Warning "Offline adapter verification is incomplete due to missing or skipped checks."
+    } elseif ($LASTEXITCODE -ne 0) {
+        throw "Offline adapter checks exited with code $LASTEXITCODE"
+    }
     Invoke-Checked $python ($pythonArgs + @("-B", "-I", "scripts/ci_tests.py"))
     Invoke-Checked $python ($pythonArgs + @("-B", "-m", "unittest", "discover", "-s", "lab", "-p", "test_wqlab.py", "-v"))
     Invoke-Checked $python ($pythonArgs + @("-B", "lab/wqlab.py", "check"))
@@ -69,8 +79,8 @@ try {
     $value = Get-Content -Raw -Encoding UTF8 $report | ConvertFrom-Json
     if ($null -eq $value) { throw "Missing JSON report" }
     Invoke-Checked "cargo" @("package", "--locked", "--list", "--allow-dirty")
-    if ($conformanceIncomplete) {
-        Write-Warning "All executed checks passed; full gate is incomplete due to platform-specific skips."
+    if ($conformanceIncomplete -or $offlineAdaptersIncomplete) {
+        Write-Warning "No unexpected failures; full gate is incomplete due to missing, skipped, empty or expected-failure checks."
     } else {
         Write-Host "Local quality gate passed. No hosted workflow or release was started."
     }
@@ -82,4 +92,4 @@ try {
     Pop-Location
 }
 
-if ($conformanceIncomplete) { exit 2 }
+if ($conformanceIncomplete -or $offlineAdaptersIncomplete) { exit 2 }

@@ -69,3 +69,8 @@ Windows is not a verified Unix file-boundary test.
 Full optional offline adapter gate currently requires Python 3.11+ for the
 standard-library TOML reader. This requirement applies to development tests,
 not to the Rust executable. Missing support yields an incomplete gate.
+
+The offline adapter gate also treats skipped tests or missing required runtime
+capabilities as incomplete (exit 2 after other groups/checks). Do not install
+time-zone data on an offline target; named-zone tests require an existing local
+IANA database. The calendar checker reports unavailable data as blocked.

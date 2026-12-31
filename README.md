@@ -112,11 +112,13 @@ Run the [synthetic demo pack](adapters/demo-pack/README.md) from the source chec
 to see fixed reference controls across six offline modules in one report.
 Analyze a declared task graph with [dependency-graph](docs/dependency-graph.md);
 ready ordinals are proposals only, never automatic execution.
-See [alpha 3 evidence](docs/development-evidence-alpha3.md).
+See [alpha 3 evidence](docs/development-evidence-alpha3.md) and
+[debt-triage](docs/debt-triage.md) for transparent declared human-review priorities.
 Use [evidence-freshness](docs/evidence-freshness.md) for explicit declared
 artifact digests, not real Git or file provenance. See
 [alpha 4 evidence](docs/development-evidence-alpha4.md) and
-[alpha 5 evidence](docs/development-evidence-alpha5.md).
+[alpha 5 evidence](docs/development-evidence-alpha5.md) and
+[alpha 6 evidence](docs/development-evidence-alpha6.md).
 
 ## The boundary
 

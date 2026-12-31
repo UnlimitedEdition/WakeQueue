@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0-alpha.6 — development preview
+
+- Add declared technical debt triage for human review, never automatic scheduling.
+- Add offline declared growth, job observation, documentation links, license notices and responsive measurement checks.
+- Distinguish skipped/incomplete local adapter and conformance gates from completed successful gates.
+
 ## 0.2.0-alpha.5 — development preview
 
 - Add bounded static technical SEO snapshot and normalized data-quality reference evaluators.

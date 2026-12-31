@@ -4,6 +4,7 @@ pub mod check_comparison;
 pub mod check_import;
 pub mod checks;
 pub mod comparison;
+pub mod debt_triage;
 pub mod decision;
 pub mod dependency_graph;
 pub mod evidence_freshness;

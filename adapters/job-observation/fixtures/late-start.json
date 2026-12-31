@@ -1,0 +1,325 @@
+{
+  "capture": {
+    "intervals": [
+      {
+        "completeness": "complete",
+        "end_utc": "2024-01-02T00:00:00Z",
+        "start_utc": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "records": [
+      {
+        "ended_utc": "2024-01-01T01:00:01Z",
+        "occurrence_id": "synthetic-occurrence-01",
+        "run_id": "synthetic-run-01",
+        "scheduled_utc": "2024-01-01T00:00:00Z",
+        "started_utc": "2024-01-01T01:00:00Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T01:02:00Z",
+        "occurrence_id": "synthetic-occurrence-02",
+        "run_id": "synthetic-run-02",
+        "scheduled_utc": "2024-01-01T01:00:00Z",
+        "started_utc": "2024-01-01T01:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T02:02:00Z",
+        "occurrence_id": "synthetic-occurrence-03",
+        "run_id": "synthetic-run-03",
+        "scheduled_utc": "2024-01-01T02:00:00Z",
+        "started_utc": "2024-01-01T02:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T03:02:00Z",
+        "occurrence_id": "synthetic-occurrence-04",
+        "run_id": "synthetic-run-04",
+        "scheduled_utc": "2024-01-01T03:00:00Z",
+        "started_utc": "2024-01-01T03:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T04:02:00Z",
+        "occurrence_id": "synthetic-occurrence-05",
+        "run_id": "synthetic-run-05",
+        "scheduled_utc": "2024-01-01T04:00:00Z",
+        "started_utc": "2024-01-01T04:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T05:02:00Z",
+        "occurrence_id": "synthetic-occurrence-06",
+        "run_id": "synthetic-run-06",
+        "scheduled_utc": "2024-01-01T05:00:00Z",
+        "started_utc": "2024-01-01T05:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T06:02:00Z",
+        "occurrence_id": "synthetic-occurrence-07",
+        "run_id": "synthetic-run-07",
+        "scheduled_utc": "2024-01-01T06:00:00Z",
+        "started_utc": "2024-01-01T06:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T08:02:00Z",
+        "occurrence_id": "synthetic-occurrence-09",
+        "run_id": "synthetic-run-09",
+        "scheduled_utc": "2024-01-01T08:00:00Z",
+        "started_utc": "2024-01-01T08:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T09:02:00Z",
+        "occurrence_id": "synthetic-occurrence-10",
+        "run_id": "synthetic-run-10",
+        "scheduled_utc": "2024-01-01T09:00:00Z",
+        "started_utc": "2024-01-01T09:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T10:02:00Z",
+        "occurrence_id": "synthetic-occurrence-11",
+        "run_id": "synthetic-run-11",
+        "scheduled_utc": "2024-01-01T10:00:00Z",
+        "started_utc": "2024-01-01T10:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T11:02:00Z",
+        "occurrence_id": "synthetic-occurrence-12",
+        "run_id": "synthetic-run-12",
+        "scheduled_utc": "2024-01-01T11:00:00Z",
+        "started_utc": "2024-01-01T11:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T12:02:00Z",
+        "occurrence_id": "synthetic-occurrence-13",
+        "run_id": "synthetic-run-13",
+        "scheduled_utc": "2024-01-01T12:00:00Z",
+        "started_utc": "2024-01-01T12:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T13:02:00Z",
+        "occurrence_id": "synthetic-occurrence-14",
+        "run_id": "synthetic-run-14",
+        "scheduled_utc": "2024-01-01T13:00:00Z",
+        "started_utc": "2024-01-01T13:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T14:02:00Z",
+        "occurrence_id": "synthetic-occurrence-15",
+        "run_id": "synthetic-run-15",
+        "scheduled_utc": "2024-01-01T14:00:00Z",
+        "started_utc": "2024-01-01T14:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T15:02:00Z",
+        "occurrence_id": "synthetic-occurrence-16",
+        "run_id": "synthetic-run-16",
+        "scheduled_utc": "2024-01-01T15:00:00Z",
+        "started_utc": "2024-01-01T15:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T16:02:00Z",
+        "occurrence_id": "synthetic-occurrence-17",
+        "run_id": "synthetic-run-17",
+        "scheduled_utc": "2024-01-01T16:00:00Z",
+        "started_utc": "2024-01-01T16:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T17:02:00Z",
+        "occurrence_id": "synthetic-occurrence-18",
+        "run_id": "synthetic-run-18",
+        "scheduled_utc": "2024-01-01T17:00:00Z",
+        "started_utc": "2024-01-01T17:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T18:02:00Z",
+        "occurrence_id": "synthetic-occurrence-19",
+        "run_id": "synthetic-run-19",
+        "scheduled_utc": "2024-01-01T18:00:00Z",
+        "started_utc": "2024-01-01T18:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T19:02:00Z",
+        "occurrence_id": "synthetic-occurrence-20",
+        "run_id": "synthetic-run-20",
+        "scheduled_utc": "2024-01-01T19:00:00Z",
+        "started_utc": "2024-01-01T19:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T20:02:00Z",
+        "occurrence_id": "synthetic-occurrence-21",
+        "run_id": "synthetic-run-21",
+        "scheduled_utc": "2024-01-01T20:00:00Z",
+        "started_utc": "2024-01-01T20:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T21:02:00Z",
+        "occurrence_id": "synthetic-occurrence-22",
+        "run_id": "synthetic-run-22",
+        "scheduled_utc": "2024-01-01T21:00:00Z",
+        "started_utc": "2024-01-01T21:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T22:02:00Z",
+        "occurrence_id": "synthetic-occurrence-23",
+        "run_id": "synthetic-run-23",
+        "scheduled_utc": "2024-01-01T22:00:00Z",
+        "started_utc": "2024-01-01T22:00:30Z",
+        "status": "succeeded"
+      },
+      {
+        "ended_utc": "2024-01-01T23:02:00Z",
+        "occurrence_id": "synthetic-occurrence-24",
+        "run_id": "synthetic-run-24",
+        "scheduled_utc": "2024-01-01T23:00:00Z",
+        "started_utc": "2024-01-01T23:00:30Z",
+        "status": "succeeded"
+      }
+    ],
+    "state": "provided"
+  },
+  "plan": {
+    "occurrences": [
+      {
+        "id": "synthetic-occurrence-01",
+        "scheduled_utc": "2024-01-01T00:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T01:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-02",
+        "scheduled_utc": "2024-01-01T01:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T02:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-03",
+        "scheduled_utc": "2024-01-01T02:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T03:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-04",
+        "scheduled_utc": "2024-01-01T03:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T04:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-05",
+        "scheduled_utc": "2024-01-01T04:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T05:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-06",
+        "scheduled_utc": "2024-01-01T05:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T06:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-07",
+        "scheduled_utc": "2024-01-01T06:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T07:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-08",
+        "scheduled_utc": "2024-01-01T07:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T08:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-09",
+        "scheduled_utc": "2024-01-01T08:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T09:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-10",
+        "scheduled_utc": "2024-01-01T09:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T10:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-11",
+        "scheduled_utc": "2024-01-01T10:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T11:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-12",
+        "scheduled_utc": "2024-01-01T11:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T12:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-13",
+        "scheduled_utc": "2024-01-01T12:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T13:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-14",
+        "scheduled_utc": "2024-01-01T13:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T14:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-15",
+        "scheduled_utc": "2024-01-01T14:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T15:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-16",
+        "scheduled_utc": "2024-01-01T15:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T16:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-17",
+        "scheduled_utc": "2024-01-01T16:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T17:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-18",
+        "scheduled_utc": "2024-01-01T17:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T18:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-19",
+        "scheduled_utc": "2024-01-01T18:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T19:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-20",
+        "scheduled_utc": "2024-01-01T19:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T20:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-21",
+        "scheduled_utc": "2024-01-01T20:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T21:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-22",
+        "scheduled_utc": "2024-01-01T21:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T22:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-23",
+        "scheduled_utc": "2024-01-01T22:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-01T23:00:00Z"
+      },
+      {
+        "id": "synthetic-occurrence-24",
+        "scheduled_utc": "2024-01-01T23:00:00Z",
+        "start_deadline_exclusive_utc": "2024-01-02T00:00:00Z"
+      }
+    ],
+    "window_end_utc": "2024-01-02T00:00:00Z",
+    "window_start_utc": "2024-01-01T00:00:00Z"
+  },
+  "schema_version": 1
+}

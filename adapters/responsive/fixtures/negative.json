@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "policy": {
+    "document_overflow_tolerance_px": 1,
+    "primary_clip_tolerance_px": 0,
+    "minimum_touch_width_px": 44,
+    "minimum_touch_height_px": 44
+  },
+  "expected": [
+    {
+      "route_id": "demo-private-route",
+      "state_id": "menu-open",
+      "width_px": 390,
+      "height_px": 844,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 2
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "menu-open",
+      "width_px": 1280,
+      "height_px": 900,
+      "required": false,
+      "primary_action_required": false,
+      "touch_target_count": 0,
+      "scroll_container_count": 0
+    }
+  ],
+  "observations": [
+    {
+      "route_id": "demo-private-route",
+      "state_id": "menu-open",
+      "width_px": 390,
+      "height_px": 844,
+      "capture": "recorded",
+      "viewport_width_px": 390,
+      "viewport_height_px": 844,
+      "document_client_width_px": 390,
+      "document_scroll_width_px": 420,
+      "primary_action": {
+        "visible": false,
+        "clipped": true,
+        "obstructed": true,
+        "rectangle": {
+          "x_px": 380,
+          "y_px": 95,
+          "width_px": 80,
+          "height_px": 44
+        }
+      },
+      "touch_targets": [
+        {
+          "ordinal": 1,
+          "width_px": 30,
+          "height_px": 40
+        }
+      ],
+      "scroll_containers": [
+        {
+          "ordinal": 1,
+          "kind": "unintentional",
+          "client_width_px": 100,
+          "scroll_width_px": 130
+        },
+        {
+          "ordinal": 2,
+          "kind": "intentional",
+          "client_width_px": 200,
+          "scroll_width_px": 400
+        }
+      ],
+      "sticky_overlap": true
+    },
+    {
+      "route_id": "demo-private-route",
+      "state_id": "menu-open",
+      "width_px": 1280,
+      "height_px": 900,
+      "capture": "recorded",
+      "viewport_width_px": 1280,
+      "viewport_height_px": 900,
+      "document_client_width_px": 1268,
+      "document_scroll_width_px": 1268,
+      "primary_action": null,
+      "touch_targets": [],
+      "scroll_containers": [],
+      "sticky_overlap": null
+    }
+  ]
+}

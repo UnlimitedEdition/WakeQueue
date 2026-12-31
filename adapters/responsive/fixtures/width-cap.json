@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source": "synthetic",
+  "policy": {
+    "document_overflow_tolerance_px": 1,
+    "primary_clip_tolerance_px": 0,
+    "minimum_touch_width_px": 44,
+    "minimum_touch_height_px": 44
+  },
+  "expected": [
+    {
+      "route_id": "demo-private-route",
+      "state_id": "loaded",
+      "width_px": 3841,
+      "height_px": 900,
+      "required": true,
+      "primary_action_required": true,
+      "touch_target_count": 2,
+      "scroll_container_count": 1
+    }
+  ],
+  "observations": []
+}
